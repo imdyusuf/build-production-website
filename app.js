@@ -135,7 +135,7 @@ for (const btn of document.querySelectorAll('[data-copy]')) {
       await navigator.clipboard.writeText(text.textContent)
       label.textContent = 'Copied'
       icon.setAttribute('href', '#check')
-      feedback.textContent = btn.dataset.copy === 'brief' ? 'Starter prompt copied.' : 'Installation commands copied.'
+      feedback.textContent = btn.dataset.copy === 'brief' ? 'Starter prompt copied.' : 'Install command copied.'
     } catch {
       const range = document.createRange()
       range.selectNodeContents(text)

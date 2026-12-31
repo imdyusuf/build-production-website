@@ -155,25 +155,23 @@
     <section id="install" class="section wrap" aria-labelledby="install-title">
       <div class="title-block">
         <p class="eyebrow mono">Installation</p>
-        <h2 id="install-title">Add the skill to your project.</h2>
+        <h2 id="install-title">Install in one command.</h2>
       </div>
       <div class="setup">
         <h3>Install for Codex</h3>
-        <p>Use Git and Node.js 24. Start in the folder that contains your project. Replace <code>my-site</code> with the name of your existing project folder.</p>
+        <p>Open a terminal in your site’s project folder. Run this command with Node.js 24, npm and Git.</p>
         <div class="snippet">
-          <div class="toolhead"><span><svg class="line" aria-hidden="true"><use href="#terminal"/></svg>Terminal</span><button type="button" data-copy="commands" class="text-btn" aria-label="Copy installation commands" hidden><svg class="line" aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
-          <pre><code id="commands">git clone --branch v0.1.0-rc.1 https://github.com/imdyusuf/build-production-website.git
-cd build-production-website
-node tools/install.mjs "../my-site"</code></pre>
+          <div class="toolhead"><span><svg class="line" aria-hidden="true"><use href="#terminal"/></svg>Terminal</span><button type="button" data-copy="commands" class="text-btn" aria-label="Copy install command" hidden><svg class="line" aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
+          <pre><code id="commands">npx skills add imdyusuf/build-production-website --skill build-production-website -a codex</code></pre>
         </div>
-        <p class="note">The installer copies the skill into <code>.agents/skills/</code> and leaves existing installations untouched. <a href="https://github.com/imdyusuf/build-production-website/blob/v0.1.0-rc.1/docs/install.md">Other agents and updates</a></p>
+        <p class="note">This installs the skill in <code>.agents/skills/</code> and writes <code>skills-lock.json</code> in your project. <a href="https://github.com/imdyusuf/build-production-website/blob/main/docs/install.md#choose-a-scope">Tagged release and other agents</a></p>
         <h3>Try a first prompt</h3>
         <p>Open your site project in a new Codex session and paste this brief.</p>
         <div class="snippet">
           <div class="toolhead"><span><svg class="line" aria-hidden="true"><use href="#terminal"/></svg>Prompt</span><button type="button" data-copy="brief" class="text-btn" aria-label="Copy starter prompt" hidden><svg class="line" aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
           <p id="brief">Use $build-production-website to build a print workshop site in TypeScript. Show the schedule without JavaScript. Let visitors reserve a seat, recover if the class fills up and find their confirmation after refresh. Test mobile and keyboard use. Show me what still blocks launch. Do not publish.</p>
         </div>
-        <p class="note">To run the bundled browser checks, <a href="https://github.com/imdyusuf/build-production-website/blob/v0.1.0-rc.1/docs/install.md#browser-checks">set up Playwright and Chromium</a> in the cloned repository.</p>
+        <p class="note">For the examples and browser tests, <a href="https://github.com/imdyusuf/build-production-website/blob/main/docs/install.md#browser-checks">set up Playwright and Chromium</a> in a separate checkout.</p>
         <p class="sr" role="status" id="feedback"></p>
       </div>
     </section>
