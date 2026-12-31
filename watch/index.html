@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0d0d">
+  <title>Did the booking stick? | Build Production Website</title>
+  <meta name="description" content="Watch two booking flows recover from a failed save. Check what survives a reload and reproduce the server test with Playwright.">
+  <link rel="canonical" href="https://imdyusuf.github.io/build-production-website/watch/">
+  <meta property="og:title" content="Did the booking stick? | Build Production Website">
+  <meta property="og:description" content="Both pages say Confirmed. See which reservation survives a reload.">
+  <meta property="og:type" content="video.other">
+  <meta property="og:url" content="https://imdyusuf.github.io/build-production-website/watch/">
+  <meta property="og:video" content="https://imdyusuf.github.io/build-production-website/watch/build-production-website.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1600">
+  <meta property="og:video:height" content="900">
+  <meta property="og:image" content="https://imdyusuf.github.io/build-production-website/watch/booking.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Two confirmed bookings. The first has zero saved records and the second has one.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://imdyusuf.github.io/build-production-website/watch/booking.jpg">
+  <meta name="twitter:image:alt" content="Two confirmed bookings. The first has zero saved records and the second has one.">
+  <link rel="icon" type="image/svg+xml" href="../icon.svg">
+  <link rel="stylesheet" href="../site.css?v=1.0.0-demo">
+  <link rel="stylesheet" href="watch.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to video</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="brand" viewBox="0 0 36 36">
+      <path d="M2 6H33M2 15H18M2 24H12" stroke="currentColor" stroke-width="4.5"/>
+      <path d="m17 24 5 5 12-13" fill="none" stroke="var(--lime)" stroke-width="4.5"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="../" class="brand"><svg aria-hidden="true"><use href="#brand"/></svg>Build Production Website</a>
+      <a class="github" aria-label="GitHub" href="https://github.com/imdyusuf/build-production-website"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="intro-row">
+      <h1>Did the booking <em>stick?</em></h1>
+      <a class="btn primary" href="../#demo">Try it yourself</a>
+    </div>
+    <video aria-label="Booking demo with a failed save, retry and reload" aria-describedby="description" controls playsinline preload="none" width="1600" height="900" poster="booking.jpg">
+      <source src="build-production-website.mp4" type="video/mp4">
+      <a href="build-production-website.mp4">Download the booking demo</a>
+    </video>
+    <div class="meta">
+      <span id="description">27 seconds · Silent video</span>
+      <a href="build-production-website.mp4" download>Download MP4 (2.5 MB)</a>
+    </div>
+    <details>
+      <summary>Read the transcript</summary>
+      <p><strong>00:00</strong> The brief asks for a pottery studio website where visitors can book a workshop seat. Alba Studio shows a class schedule and a reservation button.</p>
+      <p><strong>00:03</strong> In the interactive demo, we simulate a failed save and try to book a print workshop. The first page says “Confirmed.” The second says “Save failed.” Neither has a saved record.</p>
+      <p><strong>00:09</strong> We retry. Both pages say “Confirmed.” The first has zero saved records. The second has one. After a reload the first booking is gone. The second is still confirmed. This demo uses temporary tab storage.</p>
+      <p><strong>00:15</strong> A separate local test runs <code>npm run proof</code> against an in-memory server. The first example fails both checks. The second saves one reservation and passes both the initial booking and retry scenarios.</p>
+      <p><strong>00:19</strong> The three TypeScript examples show a Next.js workshop, an Astro catalog and a React budget dashboard. The closing screen links to the MIT-licensed GitHub project for Codex, Claude Code and Cursor.</p>
+    </details>
+    <nav aria-label="Explore the project">
+      <a href="https://github.com/imdyusuf/build-production-website#run-the-server-test-locally">Run the server test</a>
+      <a href="../#showcases">Explore three sites</a>
+      <a href="../#install">Install the skill</a>
+    </nav>
+  </main>
+</body>
+</html>

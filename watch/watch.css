@@ -1,0 +1,16 @@
+.bar{justify-content:space-between;flex-wrap:wrap;gap:.75rem;padding-block:.9rem}
+main.wrap{width:min(100% - var(--gutter) * 2,62rem);padding-block:clamp(1.8rem,4.6vw,4.1rem)}
+.intro-row,.meta{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:1rem}
+.intro-row{margin-bottom:1.8rem}
+h1{margin:0;font-size:clamp(2.2rem,4.2vw,3.85rem)}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--bg);border:1px solid #343a36;border-radius:.85rem}
+.meta{font-size:.96rem;color:var(--dim);gap:.5rem;padding-block:1.2rem}
+.meta a,main nav a{color:var(--fg);text-decoration:underline;text-underline-offset:.24em;text-decoration-color:#848e8a}
+.meta a:hover,main nav a:hover,summary:hover{color:var(--lime)}
+details{border-block:1px solid var(--line);font-size:1.07rem}
+summary{cursor:pointer;padding-block:1.2rem;font-weight:540}
+summary::marker,strong{color:var(--lime)}
+details p{max-width:46rem;color:#c3cac8;line-height:1.68;margin-bottom:1.3rem}
+strong{font:500 .95rem var(--mono);margin-right:.7rem}
+main nav{display:flex;position:static;flex-direction:row;flex-wrap:wrap;gap:.4rem 2rem;justify-content:flex-start;padding-top:1.2rem;background:transparent;border:0}
+@media(max-width:46rem){.bar .github{font-size:0;gap:0;padding:.52rem}.bar .brand{white-space:normal}main nav{align-items:flex-start;flex-direction:column}}
