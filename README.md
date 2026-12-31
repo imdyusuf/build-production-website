@@ -93,7 +93,7 @@ These are local demonstrations. Reservations live in memory until the server res
 | `npm run test:agents` | Project installs for Codex, Claude Code and Cursor, file comparisons, stack detection, removal and overwrite protection |
 | `npm run benchmark` | Both sites at 390 and 1440 CSS pixels, four rendering comparisons, eight journey scenarios and a last-seat race |
 | `npm run audit:examples` | The benchmark plus an interaction audit and three mobile Lighthouse loads per site |
-| `npm test` | Package checks, 9 installation tests, 54 framework and quality tests, the booking proof and the benchmark |
+| `npm test` | Package checks, 9 installation tests, 56 framework and quality tests, the booking proof and the benchmark |
 
 See [benchmark protocol](docs/benchmarks.md) for expected results and limitations. Browser checks run in a trusted test workspace. Use `CHROMIUM_PATH` to point to a compatible installed Chromium if necessary.
 
