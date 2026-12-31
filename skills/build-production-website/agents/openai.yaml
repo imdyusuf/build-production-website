@@ -1,8 +1,0 @@
-interface:
-  display_name: Build Production Website
-  short_description: Build a JS or TS site and test its main visitor journeys
-  default_prompt: Use $build-production-website to build a responsive website from my brief, verify its primary journey and prepare it for launch.
-  icon_small: ./assets/icon.svg
-  icon_large: ./assets/icon.svg
-policy:
-  allow_implicit_invocation: true

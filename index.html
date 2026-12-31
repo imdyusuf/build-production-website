@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c0d0e">
+  <title>Build Production Website | An open-source agent skill for JS and TS</title>
+  <meta name="description" content="Build a JavaScript or TypeScript site with your coding agent. Try the booking demo, see how browser checks catch false confirmations and install the open-source skill.">
+  <meta property="og:title" content="Build websites. Prove they work.">
+  <meta property="og:description" content="A frontend agent skill for building and testing complete websites. Try the interactive booking demo.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://imdyusuf.github.io/build-production-website/">
+  <meta property="og:url" content="https://imdyusuf.github.io/build-production-website/">
+  <meta property="og:image" content="https://imdyusuf.github.io/build-production-website/console.webp">
+  <meta property="og:image:alt" content="Pixel art computer with a bright green terminal prompt.">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="preload" as="font" type="font/woff2" href="geist.woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="brand" viewBox="0 0 36 36">
+      <path d="M2 6H33M2 15H18M2 24H12" stroke="currentColor" stroke-width="4.5"/>
+      <path d="m17 24 5 5 12-13" fill="none" stroke="var(--lime)" stroke-width="4.5"/>
+    </symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h8"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5q0-1.5 1.4-.7l12.5 7.4q1.2.8 0 1.6L7.4 20.2Q6 21 6 19.5Z"/></symbol>
+    <symbol id="tag" viewBox="0 0 24 24"><path d="M3 4q0-1 1-1h8l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.5"/></symbol>
+    <symbol id="redo" viewBox="0 0 24 24"><path d="M3 5v6h6M4 10a8.5 8.5 0 1 1 .5 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9q0 2 2 2"/></symbol>
+    <symbol id="spark" viewBox="0 0 13 13"><path d="M6 0h1v3h1v2h2v1h3v1h-3v1H8v2H7v3H6v-3H5V8H3V7H0V6h3V5h2V3h1Z"/></symbol>
+    <symbol id="plus" viewBox="0 0 9 9"><path d="M4 0h1v4h4v1H5v4H4V5H0V4h4Z"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M4 5h5l3 3h8q1 0 1 1v10H3V6q0-1 1-1Zm-1 6h18"/></symbol>
+    <symbol id="browser" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20M6 7h.1M10 7h.1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="badge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.7 16 4.7 16 0v-13M4 12c0 4.7 16 4.7 16 0"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="react" viewBox="0 0 24 24"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></symbol>
+    <symbol id="nextdotjs" viewBox="0 0 24 24"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></symbol>
+    <symbol id="vuedotjs" viewBox="0 0 24 24"><path d="M24,1.61H14.06L12,5.16,9.94,1.61H0L12,22.39ZM12,14.08,5.16,2.23H9.59L12,6.41l2.41-4.18h4.43Z"/></symbol>
+    <symbol id="angular" viewBox="0 0 24 24"><path d="M16.712 17.711H7.288l-1.204 2.916L12 24l5.916-3.373-1.204-2.916ZM14.692 0l7.832 16.855.814-12.856L14.692 0ZM9.308 0 .662 3.999l.814 12.856L9.308 0Zm-.405 13.93h6.198L12 6.396 8.903 13.93Z"/></symbol>
+    <symbol id="svelte" viewBox="0 0 24 24"><path d="M10.354 21.125a4.44 4.44 0 0 1-4.765-1.767 4.109 4.109 0 0 1-.703-3.107 3.898 3.898 0 0 1 .134-.522l.105-.321.287.21a7.21 7.21 0 0 0 2.186 1.092l.208.063-.02.208a1.253 1.253 0 0 0 .226.83 1.337 1.337 0 0 0 1.435.533 1.231 1.231 0 0 0 .343-.15l5.59-3.562a1.164 1.164 0 0 0 .524-.778 1.242 1.242 0 0 0-.211-.937 1.338 1.338 0 0 0-1.435-.533 1.23 1.23 0 0 0-.343.15l-2.133 1.36a4.078 4.078 0 0 1-1.135.499 4.44 4.44 0 0 1-4.765-1.766 4.108 4.108 0 0 1-.702-3.108 3.855 3.855 0 0 1 1.742-2.582l5.589-3.563a4.072 4.072 0 0 1 1.135-.499 4.44 4.44 0 0 1 4.765 1.767 4.109 4.109 0 0 1 .703 3.107 3.943 3.943 0 0 1-.134.522l-.105.321-.286-.21a7.204 7.204 0 0 0-2.187-1.093l-.208-.063.02-.207a1.255 1.255 0 0 0-.226-.831 1.337 1.337 0 0 0-1.435-.532 1.231 1.231 0 0 0-.343.15L8.62 9.368a1.162 1.162 0 0 0-.524.778 1.24 1.24 0 0 0 .211.937 1.338 1.338 0 0 0 1.435.533 1.235 1.235 0 0 0 .344-.151l2.132-1.36a4.067 4.067 0 0 1 1.135-.498 4.44 4.44 0 0 1 4.765 1.766 4.108 4.108 0 0 1 .702 3.108 3.857 3.857 0 0 1-1.742 2.583l-5.589 3.562a4.072 4.072 0 0 1-1.135.499m10.358-17.95C18.484-.015 14.082-.96 10.9 1.068L5.31 4.63a6.412 6.412 0 0 0-2.896 4.295 6.753 6.753 0 0 0 .666 4.336 6.43 6.43 0 0 0-.96 2.396 6.833 6.833 0 0 0 1.168 5.167c2.229 3.19 6.63 4.135 9.812 2.108l5.59-3.562a6.41 6.41 0 0 0 2.896-4.295 6.756 6.756 0 0 0-.665-4.336 6.429 6.429 0 0 0 .958-2.396 6.831 6.831 0 0 0-1.167-5.168Z"/></symbol>
+    <symbol id="astro" viewBox="0 0 24 24"><path d="M8.358 20.162c-1.186-1.07-1.532-3.316-1.038-4.944.856 1.026 2.043 1.352 3.272 1.535 1.897.283 3.76.177 5.522-.678.202-.098.388-.229.608-.36.166.473.209.95.151 1.437-.14 1.185-.738 2.1-1.688 2.794-.38.277-.782.525-1.175.787-1.205.804-1.531 1.747-1.078 3.119l.044.148a3.158 3.158 0 0 1-1.407-1.188 3.31 3.31 0 0 1-.544-1.815c-.004-.32-.004-.642-.048-.958-.106-.769-.472-1.113-1.161-1.133-.707-.02-1.267.411-1.415 1.09-.012.053-.028.104-.045.165h.002zm-5.961-4.445s3.24-1.575 6.49-1.575l2.451-7.565c.092-.366.36-.614.662-.614.302 0 .57.248.662.614l2.45 7.565c3.85 0 6.491 1.575 6.491 1.575L16.088.727C15.93.285 15.663 0 15.303 0H8.697c-.36 0-.615.285-.784.727l-5.516 14.99z"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <a href="#top" class="brand"><svg aria-hidden="true"><use href="#brand"/></svg>Build Production Website</a>
+      <nav id="links" aria-label="Main">
+        <a href="#demo">Demo</a>
+        <a href="#workflow">How it works</a>
+        <a href="#install">Install</a>
+      </nav>
+      <a class="github" aria-label="GitHub" href="https://github.com/imdyusuf/build-production-website"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+      <button type="button" class="menu" aria-controls="links" aria-expanded="false" aria-label="Toggle navigation" hidden><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="pitch">
+      <div class="wrap intro">
+        <div class="copy">
+          <a class="version" href="https://github.com/imdyusuf/build-production-website/releases/tag/v0.1.0-rc.1"><span><svg class="line" aria-hidden="true"><use href="#tag"/></svg>v0.1.0-rc.1</span> Release candidate</a>
+          <h1 id="pitch">Build websites.<br><em>Prove they work.</em></h1>
+          <p>An open-source agent skill that turns a brief into a JavaScript or TypeScript website and tests real user flows in the browser.</p>
+          <div class="actions">
+            <a class="btn primary" href="#install"><svg class="line" aria-hidden="true"><use href="#terminal"/></svg>Install skill</a>
+            <a class="btn secondary" href="#demo"><svg class="line" aria-hidden="true"><use href="#play"/></svg>Try the demo</a>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="grid"></div>
+          <svg class="s1"><use href="#spark"/></svg><svg class="s2"><use href="#plus"/></svg>
+          <svg class="s3"><use href="#spark"/></svg><svg class="s4"><use href="#plus"/></svg>
+          <svg class="s5"><use href="#spark"/></svg><svg class="s6"><use href="#plus"/></svg>
+          <img src="console.webp" width="1402" height="1122" fetchpriority="high" alt="">
+        </div>
+      </div>
+    </section>
+    <div class="stack">
+      <div class="wrap frameworks">
+        <p class="mono">Works with</p>
+        <ul aria-label="Frameworks covered by the skill">
+          <li><svg aria-hidden="true"><use href="#react"/></svg>React</li>
+          <li><svg aria-hidden="true"><use href="#nextdotjs"/></svg>Next.js</li>
+          <li><svg aria-hidden="true"><use href="#vuedotjs"/></svg>Vue</li>
+          <li><svg aria-hidden="true"><use href="#angular"/></svg>Angular</li>
+          <li><svg aria-hidden="true"><use href="#svelte"/></svg>Svelte</li>
+          <li><svg aria-hidden="true"><use href="#astro"/></svg>Astro</li>
+        </ul>
+      </div>
+    </div>
+    <section id="demo" class="wrap section" aria-labelledby="demo-title">
+      <div class="title-block">
+        <p class="eyebrow mono">Interactive demo</p>
+        <h2 id="demo-title">Did the booking stick?</h2>
+        <p>Both pages can say “Confirmed.” Book a workshop seat in each, then reload to see which one kept the reservation.</p>
+      </div>
+      <div class="workbench" hidden>
+        <div class="toolhead">
+          <span><svg class="line" aria-hidden="true"><use href="#browser"/></svg>Booking test</span>
+          <button type="button" class="text-btn" id="reset"><svg class="line" aria-hidden="true"><use href="#redo"/></svg>Reset</button>
+        </div>
+        <div class="compare">
+          <div class="specimen" id="visual">
+            <h3>UI only</h3>
+            <div class="ticket"><span>Print workshop</span><strong>1 seat available</strong></div>
+            <p><svg class="line" aria-hidden="true"><use href="#save"/></svg>Saved records <b>0</b></p>
+          </div>
+          <div class="specimen" id="stored">
+            <h3>With storage</h3>
+            <div class="ticket"><span>Print workshop</span><strong>1 seat available</strong></div>
+            <p><svg class="line" aria-hidden="true"><use href="#save"/></svg>Saved records <b>0</b></p>
+          </div>
+        </div>
+        <div class="test-action">
+          <div>
+            <p id="result" role="status" tabindex="-1"></p>
+            <label class="fault"><input type="checkbox" id="fault"> Simulate a failed save</label>
+          </div>
+          <button type="button" class="btn primary" id="test">Book both seats</button>
+        </div>
+      </div>
+      <noscript><p>Enable JavaScript to try the demo. The first page loses its confirmation on reload. The second reads a saved record and keeps it.</p></noscript>
+      <p class="note">This demo uses temporary storage in your tab. The <a href="https://github.com/imdyusuf/build-production-website/blob/v0.1.0-rc.1/docs/benchmarks.md">full booking test</a> checks the server record and a retry.</p>
+    </section>
+    <section id="workflow" class="band" aria-labelledby="workflow-title">
+      <div class="wrap section split">
+        <div class="title-block">
+          <p class="eyebrow mono">How it works</p>
+          <h2 id="workflow-title">From brief to <br>browser test.</h2>
+          <p>Give your agent a goal for the visitor. The skill uses it to guide the build and decide what to test.</p>
+        </div>
+        <div class="workflow">
+          <article>
+            <svg class="line" aria-hidden="true"><use href="#folder"/></svg>
+            <h3>Read the project</h3>
+            <p>The agent finds your framework, routes and package manager. Starting fresh? It picks a stack that fits the brief.</p>
+          </article>
+          <article>
+            <svg class="line" aria-hidden="true"><use href="#browser"/></svg>
+            <h3>Build the full flow</h3>
+            <p>For a workshop site, that means a schedule, a way to reserve a seat and a useful next step if someone else takes it.</p>
+          </article>
+          <article>
+            <svg class="line" aria-hidden="true"><use href="#badge"/></svg>
+            <h3>Verify the outcome</h3>
+            <p>Browser tests check the saved record, reload the page and retry a failed request. The release report flags missing checks, accessibility issues and performance risks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="install" class="section wrap" aria-labelledby="install-title">
+      <div class="title-block">
+        <p class="eyebrow mono">Installation</p>
+        <h2 id="install-title">Add the skill to your project.</h2>
+      </div>
+      <div class="setup">
+        <h3>Install for Codex</h3>
+        <p>Use Git and Node.js 24. Start in the folder that contains your project. Replace <code>my-site</code> with the name of your existing project folder.</p>
+        <div class="snippet">
+          <div class="toolhead"><span><svg class="line" aria-hidden="true"><use href="#terminal"/></svg>Terminal</span><button type="button" data-copy="commands" class="text-btn" aria-label="Copy installation commands" hidden><svg class="line" aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
+          <pre><code id="commands">git clone --branch v0.1.0-rc.1 https://github.com/imdyusuf/build-production-website.git
+cd build-production-website
+node tools/install.mjs "../my-site"</code></pre>
+        </div>
+        <p class="note">The installer copies the skill into <code>.agents/skills/</code> and leaves existing installations untouched. <a href="https://github.com/imdyusuf/build-production-website/blob/v0.1.0-rc.1/docs/install.md">Other agents and updates</a></p>
+        <h3>Try a first prompt</h3>
+        <p>Open your site project in a new Codex session and paste this brief.</p>
+        <div class="snippet">
+          <div class="toolhead"><span><svg class="line" aria-hidden="true"><use href="#terminal"/></svg>Prompt</span><button type="button" data-copy="brief" class="text-btn" aria-label="Copy starter prompt" hidden><svg class="line" aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
+          <p id="brief">Use $build-production-website to build a print workshop site in TypeScript. Show the schedule without JavaScript. Let visitors reserve a seat, recover if the class fills up and find their confirmation after refresh. Test mobile and keyboard use. Show me what still blocks launch. Do not publish.</p>
+        </div>
+        <p class="note">To run the bundled browser checks, <a href="https://github.com/imdyusuf/build-production-website/blob/v0.1.0-rc.1/docs/install.md#browser-checks">set up Playwright and Chromium</a> in the cloned repository.</p>
+        <p class="sr" role="status" id="feedback"></p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#brand"/></svg>Build Production Website</a>
+      <div><a href="https://github.com/imdyusuf/build-production-website">GitHub</a><a href="https://github.com/imdyusuf/build-production-website/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/imdyusuf/build-production-website/blob/main/LICENSE">MIT License</a></div>
+    </div>
+  </footer>
+</body>
+</html>
