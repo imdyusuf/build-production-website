@@ -243,3 +243,17 @@ footer{border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important}
 }
+
+/* Showcase links */
+#showcases{border-top:1px solid var(--line)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.35rem,2.1vw,2rem);margin-top:2.8rem}
+.gallery img{display:block;width:100%;height:auto;border-radius:.7rem;margin-bottom:1.4rem;border:1px solid #404342}
+.gallery .mono{font-size:.75rem;color:var(--lime)}
+.gallery h3,.gallery-guide{display:flex;align-items:center;gap:.65rem}
+.gallery h3{font-size:clamp(1.4rem,2vw,1.8rem);margin:.4rem 0 .6rem;letter-spacing:-.04em}
+.gallery a:hover h3{color:var(--lime)}
+.gallery p{color:var(--dim);line-height:1.6}
+.gallery-guide{width:fit-content;margin:2.65rem auto 0;color:var(--lime);font-weight:550}
+.gallery-guide:hover{text-decoration:underline}
+@media(min-width:46.01rem) and (max-width:64rem){.bar,nav{gap:1rem}.bar .brand{font-size:1rem}.bar{width:94%}.bar .github{padding:.5rem;font-size:0;gap:0}}
+@media(max-width:46rem){.gallery{grid-template-columns:1fr;max-width:29rem;margin:2rem auto 0;gap:2.1rem}.gallery img{margin-bottom:1rem}.bar nav{flex-wrap:wrap}.bar.enhanced nav{justify-content:space-around}}
