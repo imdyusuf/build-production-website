@@ -120,23 +120,88 @@ if (step === 'verified' && location.hash === '#demo') {
 }
 
 const feedback = find('#feedback')
+const chooser = find('.agents')
+const agents = new Map([
+  ['codex', {
+    name: 'Codex',
+    path: '.agents/skills/',
+    prefix: 'Use $build-production-website. ',
+    instructions: 'Start a new Codex session in the project and paste this brief.',
+  }],
+  ['claude-code', {
+    name: 'Claude Code',
+    path: '.claude/skills/',
+    prefix: '/build-production-website ',
+    instructions: 'Start Claude Code in the project and paste the command and brief together.',
+  }],
+  ['cursor', {
+    name: 'Cursor',
+    path: '.agents/skills/',
+    prefix: '',
+    instructions: 'In a new Cursor Agent chat, type / and select build-production-website. Then paste this brief.',
+  }],
+])
+const resetCopies = []
+
+function showAgent(id, announce = false) {
+  const agent = agents.get(id)
+  chooser.querySelector('input[value="' + id + '"]').checked = true
+  find('#agent-name').textContent = agent.name
+  find('#agent-id').textContent = id
+  find('#agent-path').textContent = agent.path
+  find('#invocation').textContent = agent.prefix
+  find('#start-chat').textContent = agent.instructions
+  for (const clear of resetCopies) clear()
+  feedback.textContent = announce ? 'Command and prompt updated for ' + agent.name + '.' : ''
+}
+
+function readAgent() {
+  const id = new URL(location.href).searchParams.get('agent')
+  showAgent(agents.has(id) ? id : 'codex')
+}
+
+chooser.addEventListener('change', event => {
+  const id = event.target.value
+  if (!agents.has(id)) return
+  showAgent(id, true)
+  const url = new URL(location.href)
+  if (id === 'codex') url.searchParams.delete('agent')
+  else url.searchParams.set('agent', id)
+  url.hash = 'install'
+  history.replaceState(history.state, '', url)
+})
+window.addEventListener('popstate', readAgent)
+readAgent()
+chooser.hidden = false
+
 for (const btn of document.querySelectorAll('[data-copy]')) {
   const text = document.getElementById(btn.dataset.copy)
   const label = btn.querySelector('span')
   const icon = btn.querySelector('use')
+  const container = btn.closest('.snippet')
   let timer
+  let revision = 0
+  function resetCopy() {
+    revision++
+    clearTimeout(timer)
+    container.querySelector('.fallback')?.remove()
+    label.textContent = 'Copy'
+    icon.setAttribute('href', '#copy')
+  }
+  resetCopies.push(resetCopy)
   btn.hidden = false
   btn.addEventListener('click', async () => {
-    clearTimeout(timer)
-    const container = btn.closest('.snippet')
-    container.querySelector('.fallback')?.remove()
+    resetCopy()
+    const request = revision
     feedback.textContent = ''
     try {
       await navigator.clipboard.writeText(text.textContent)
+      if (revision !== request) return
       label.textContent = 'Copied'
       icon.setAttribute('href', '#check')
       feedback.textContent = btn.dataset.copy === 'brief' ? 'Starter prompt copied.' : 'Install command copied.'
     } catch {
+      if (revision !== request) return
       const range = document.createRange()
       range.selectNodeContents(text)
       const selection = window.getSelection()
@@ -148,11 +213,8 @@ for (const btn of document.querySelectorAll('[data-copy]')) {
       note.textContent = 'Clipboard access is blocked. Copy the selected text using your browser’s Copy command.'
       container.append(note)
       label.textContent = 'Retry'
-      icon.setAttribute('href', '#copy')
+      return
     }
-    timer = setTimeout(() => {
-      label.textContent = 'Copy'
-      icon.setAttribute('href','#copy')
-    }, 2400)
+    timer = setTimeout(resetCopy, 2400)
   })
 }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0c0d0e">
   <title>Build Production Website | An open-source agent skill for JS and TS</title>
-  <meta name="description" content="Build a JavaScript or TypeScript site with your coding agent. Try the booking demo, see how browser checks catch false confirmations and install the open-source skill.">
+  <meta name="description" content="Build and test a JavaScript or TypeScript site with Codex, Claude Code or Cursor. Try the booking demo and install the open-source skill in one command.">
   <meta property="og:title" content="Build websites. Prove they work.">
   <meta property="og:description" content="A frontend agent skill for building and testing complete websites. Try the interactive booking demo.">
   <meta property="og:type" content="website">
@@ -15,8 +15,8 @@
   <meta property="og:image:alt" content="Pixel art computer with a bright green terminal prompt.">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="preload" as="font" type="font/woff2" href="geist.woff2" crossorigin>
-  <link rel="stylesheet" href="site.css">
-  <script src="app.js" type="module"></script>
+  <link rel="stylesheet" href="site.css?v=agents1">
+  <script src="app.js?v=agents1" type="module"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -65,7 +65,7 @@
         <div class="copy">
           <a class="version" href="https://github.com/imdyusuf/build-production-website/releases/tag/v0.1.0-rc.1"><span><svg class="line" aria-hidden="true"><use href="#tag"/></svg>v0.1.0-rc.1</span> Release candidate</a>
           <h1 id="pitch">Build websites.<br><em>Prove they work.</em></h1>
-          <p>An open-source agent skill that turns a brief into a JavaScript or TypeScript website and tests real user flows in the browser.</p>
+          <p>An open-source skill for Codex, Claude Code and Cursor. Turn a brief into a JavaScript or TypeScript site and test real user flows in the browser.</p>
           <div class="actions">
             <a class="btn primary" href="#install"><svg class="line" aria-hidden="true"><use href="#terminal"/></svg>Install skill</a>
             <a class="btn secondary" href="#demo"><svg class="line" aria-hidden="true"><use href="#play"/></svg>Try the demo</a>
@@ -188,18 +188,27 @@
         <h2 id="install-title">Install in one command.</h2>
       </div>
       <div class="setup">
-        <h3>Install for Codex</h3>
-        <p>Open a terminal in your site’s project folder. Run this command with Node.js 24, npm and Git.</p>
+        <div class="install-head">
+          <h3>Install for <span id="agent-name">Codex</span></h3>
+          <fieldset class="agents" hidden>
+            <legend class="sr">Choose your coding agent</legend>
+            <label><input type="radio" name="agent" value="codex" checked><span>Codex</span></label>
+            <label><input type="radio" name="agent" value="claude-code"><span>Claude Code</span></label>
+            <label><input type="radio" name="agent" value="cursor"><span>Cursor</span></label>
+          </fieldset>
+        </div>
+        <noscript><p class="note"><a href="https://github.com/imdyusuf/build-production-website/blob/main/docs/install.md#quick-install">Get the commands for Claude Code and Cursor</a></p></noscript>
+        <p>Run this in your project folder with Node.js 24, npm and Git.</p>
         <div class="snippet">
           <div class="toolhead"><span><svg class="line" aria-hidden="true"><use href="#terminal"/></svg>Terminal</span><button type="button" data-copy="commands" class="text-btn" aria-label="Copy install command" hidden><svg class="line" aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
-          <pre><code id="commands">npx skills add imdyusuf/build-production-website --skill build-production-website -a codex</code></pre>
+          <pre><code id="commands">npx skills add imdyusuf/build-production-website --skill build-production-website -a <span id="agent-id">codex</span></code></pre>
         </div>
-        <p class="note">This installs the skill in <code>.agents/skills/</code> and writes <code>skills-lock.json</code> in your project. <a href="https://github.com/imdyusuf/build-production-website/blob/main/docs/install.md#choose-a-scope">Tagged release and other agents</a></p>
+        <p class="note">Installs in <code id="agent-path">.agents/skills/</code> and writes <code>skills-lock.json</code> in your project. <a href="https://github.com/imdyusuf/build-production-website/blob/main/docs/install.md#choose-a-scope">Installation guide</a></p>
         <h3>Try a first prompt</h3>
-        <p>Open your site project in a new Codex session and paste this brief.</p>
+        <p id="start-chat">Start a new Codex session in the project and paste this brief.</p>
         <div class="snippet">
           <div class="toolhead"><span><svg class="line" aria-hidden="true"><use href="#terminal"/></svg>Prompt</span><button type="button" data-copy="brief" class="text-btn" aria-label="Copy starter prompt" hidden><svg class="line" aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
-          <p id="brief">Use $build-production-website to build a print workshop site in TypeScript. Show the schedule without JavaScript. Let visitors reserve a seat, recover if the class fills up and find their confirmation after refresh. Test mobile and keyboard use. Show me what still blocks launch. Do not publish.</p>
+          <p id="brief"><span id="invocation">Use $build-production-website. </span>Build a print workshop site in TypeScript. Show the schedule without JavaScript. Let visitors reserve a seat, recover if the class fills up and find their confirmation after refresh. Test mobile and keyboard use. Show me what still blocks launch. Do not publish.</p>
         </div>
         <p class="note">For the examples and browser tests, <a href="https://github.com/imdyusuf/build-production-website/blob/main/docs/install.md#browser-checks">set up Playwright and Chromium</a> in a separate checkout.</p>
         <p class="sr" role="status" id="feedback"></p>
