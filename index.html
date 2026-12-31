@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0c0d0e">
-  <title>Build Production Website | An open-source agent skill for JS and TS</title>
-  <meta name="description" content="Build and test a JavaScript or TypeScript site with Codex, Claude Code or Cursor. Try the booking demo and install the open-source skill in one command.">
+  <title>Build Production Website | JavaScript and TypeScript frontend skill</title>
+  <meta name="description" content="Build a website from scratch with Codex, Claude Code or Cursor. Try the booking demo, explore three TypeScript sites and see what Playwright checks.">
   <meta property="og:title" content="Build websites. Prove they work.">
   <meta property="og:description" content="A frontend agent skill for building and testing complete websites. Try the interactive booking demo.">
   <meta property="og:type" content="website">
@@ -13,6 +13,20 @@
   <meta property="og:url" content="https://imdyusuf.github.io/build-production-website/">
   <meta property="og:image" content="https://imdyusuf.github.io/build-production-website/console.webp">
   <meta property="og:image:alt" content="Pixel art computer with a bright green terminal prompt.">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "Build Production Website",
+      "description": "An open-source frontend skill for building JavaScript and TypeScript websites and verifying visitor flows with Playwright.",
+      "url": "https://imdyusuf.github.io/build-production-website/",
+      "codeRepository": "https://github.com/imdyusuf/build-production-website",
+      "sameAs": "https://skills.sh/imdyusuf/build-production-website/build-production-website",
+      "license": "https://github.com/imdyusuf/build-production-website/blob/main/LICENSE",
+      "programmingLanguage": ["JavaScript", "TypeScript"],
+      "runtimePlatform": "Node.js"
+    }
+  </script>
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="preload" as="font" type="font/woff2" href="geist.woff2" crossorigin>
   <link rel="stylesheet" href="site.css?v=agents1">
@@ -203,7 +217,8 @@
           <div class="toolhead"><span><svg class="line" aria-hidden="true"><use href="#terminal"/></svg>Terminal</span><button type="button" data-copy="commands" class="text-btn" aria-label="Copy install command" hidden><svg class="line" aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
           <pre><code id="commands">npx skills add imdyusuf/build-production-website --skill build-production-website -a <span id="agent-id">codex</span></code></pre>
         </div>
-        <p class="note">Installs in <code id="agent-path">.agents/skills/</code> and writes <code>skills-lock.json</code> in your project. <a href="https://github.com/imdyusuf/build-production-website/blob/main/docs/install.md#choose-a-scope">Installation guide</a></p>
+        <p class="note">Installs in <code id="agent-path">.agents/skills/</code> and writes <code>skills-lock.json</code> in your project.</p>
+        <p class="note"><a href="https://skills.sh/imdyusuf/build-production-website/build-production-website">Review on skills.sh</a> · <a href="https://github.com/imdyusuf/build-production-website/blob/main/docs/install.md#choose-a-scope">Installation guide</a></p>
         <h3>Try a first prompt</h3>
         <p id="start-chat">Start a new Codex session in the project and paste this brief.</p>
         <div class="snippet">
