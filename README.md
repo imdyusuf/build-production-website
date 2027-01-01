@@ -65,7 +65,7 @@ A shorter [bike studio booking brief](comparison/booking/brief.md) supplied the 
 The [journey planner](skills/build-production-website/references/short-briefs.md) on `main` turns a short brief into a reviewable test plan. For critical flows it binds the release check to the agreed route, browser time zone and expected observations. Try it in a fresh project. The stable commands above still install v1.0.0.
 
 ```sh
-npx skills add imdyusuf/build-production-website@main --skill build-production-website -a codex
+npx skills add imdyusuf/build-production-website#main --skill build-production-website -a codex
 ```
 
 In a local checkout with browser dependencies installed, run `npm run proof:plan`. The test service saves a seat and drops the reply. A report checking only the banner passes the legacy rule. The reviewed plan blocks it until the test verifies the saved record and the restored confirmation.
