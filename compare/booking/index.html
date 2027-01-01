@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Booking from a short brief | Build Production Website</title>
+  <meta name="description" content="How three builds of a bike studio handle a lost booking response, a sold-out appointment and a visitor in another time zone.">
+  <link rel="canonical" href="https://imdyusuf.github.io/build-production-website/compare/booking/">
+  <link rel="icon" type="image/svg+xml" href="../../icon.svg">
+  <link rel="stylesheet" href="../../site.css?v=1.0.0-demo">
+  <link rel="stylesheet" href="../compare.css">
+  <link rel="stylesheet" href="booking.css">
+  <script src="booking.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to comparison</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="brand" viewBox="0 0 36 36">
+      <path d="M2 6H33M2 15H18M2 24H12" stroke="currentColor" stroke-width="4.5"/>
+      <path d="m17 24 5 5 12-13" fill="none" stroke="var(--lime)" stroke-width="4.5"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="../../" class="brand"><svg aria-hidden="true"><use href="#brand"/></svg>Build Production Website</a>
+      <a class="github" aria-label="GitHub" href="https://github.com/imdyusuf/build-production-website"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p class="eyebrow mono">Short brief / Daymark</p>
+    <h1>Did the booking <em>go through?</em></h1>
+    <blockquote>“Build a professional appointment booking website for Daymark, my bicycle repair studio in Pune. Customers should be able to book a free 30-minute tune-up online.”</blockquote>
+    <p class="lead">Two coding sessions got this request and an API contract. The brief left outages, double bookings and time zone changes to the engineer.</p>
+    <p class="finding"><strong>Both passed all 14 checks at both widths.</strong> We found no advantage for v1.0.0 on this task. The development preview is a separate retest.</p>
+    <div class="links">
+      <a href="https://github.com/imdyusuf/build-production-website/tree/main/comparison/booking">Reproduce the test</a>
+      <a href="results.json" download="booking-results.json">Download evidence</a>
+      <a href="../">Earlier pilot</a>
+    </div>
+    <p id="notice" role="status">Loading results. The complete record is linked above.</p>
+    <section id="viewer" aria-label="Booking results" hidden>
+      <h2 class="sr">Screenshots and browser evidence</h2>
+      <div class="filters">
+        <div role="group" class="toggle" aria-label="Experiment">
+          <button data-test="pair" aria-pressed="true">Original pair</button>
+          <button data-test="retest" aria-pressed="false">Preview retest</button>
+        </div>
+        <div role="group" class="toggle" aria-label="Viewport width">
+          <button data-width="390" aria-pressed="false">390 px</button>
+          <button data-width="1440" aria-pressed="true">1440 px</button>
+        </div>
+      </div>
+      <p class="detail" id="context"></p>
+      <div class="pair" aria-live="polite" aria-atomic="true"></div>
+      <h2>Follow the requests</h2>
+      <p class="detail">Expand a row to see the requests the page made and how many appointments the test service stored. Every check starts with an empty calendar of bookings and two available times, except the sold-out case.</p>
+      <div class="matrix">
+        <div class="labels mono"></div>
+        <div id="cases"></div>
+      </div>
+    </section>
+    <section class="method">
+      <p class="eyebrow mono">What changed in the skill</p>
+      <h2>A banner alone can no longer pass a planned reservation check.</h2>
+      <p>The new planner records the evidence each journey needs before the tests run. If the reviewed plan asks whether the saved reference survived a refresh, a report that only checks a confirmation banner is blocked.</p>
+      <p>Each booking page came from one session. The same code ran in Chromium at phone and desktop widths. The mock API used synthetic data. The checks say nothing about a live shop or real customers. Automated accessibility scans left contrast for human review.</p>
+      <a href="https://github.com/imdyusuf/build-production-website/blob/main/skills/build-production-website/references/short-briefs.md">Read the new workflow</a>
+    </section>
+  </main>
+</body>
+</html>

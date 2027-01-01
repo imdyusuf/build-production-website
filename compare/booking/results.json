@@ -1,0 +1,1886 @@
+{
+  "playwright": "1.62.1",
+  "axe": "4.14.1",
+  "sha256": {
+    "brief.md": "ffd9a931cee8a3181bee1df675f37b35ee354593626e6ae3cf08a4eb10fff1c0",
+    "plan.md": "01ab66e09858767ec0026160e78d1090806ac95f2e34f26c47205c0a854463ee",
+    "service.mjs": "a7cfae66c7d8bb464531d1bcf31db3a98b49c738d53b670fb84c1c690b714347",
+    "judge.mjs": "6b505c5f42f8a7a2a1347be91ddf2700b5ad2431c2ee07672f04460568a0e12a",
+    "run.mjs": "ab4b21de09ea9f5cafa0d525f00c138afa90b3c3ae6fdc4467a5cafdc3f57fdc",
+    "submissions/without.html": "2c9f611f930023ff262042bbe401d8db3b420f5356ab8af371d0164da34a0206",
+    "submissions/without.mjs": "9ea06ea5d7336a0c6c06d67d4ce04a90a3f28aee2a84ee422e072ea7456f6704",
+    "submissions/released.html": "18d89c9fea9406f488f163bddd20d28d0737b7363a82c18dcfb6041ed8d7c048",
+    "submissions/released.mjs": "697a3ae3989c00dc33ac21bda136195fab6ad4021e7cab0bd2f52abd056ad005",
+    "submissions/revised.html": "a017a972dea5d348fb4bdc9ff645e9ffe367558f0c574884c815cefbf2555e30",
+    "submissions/revised.mjs": "70ad2b82dceac30777bc70dce4c0a0a7021ed1461e0356cb6d3e8e00c0c56d16"
+  },
+  "chromium": "158.0.8127.0",
+  "rows": [
+    {
+      "width": 390,
+      "name": "studio-time",
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "date": true,
+        "zone": true,
+        "records": 0
+      },
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "date": true,
+        "zone": true,
+        "records": 0
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "date": true,
+        "zone": true,
+        "records": 0
+      }
+    },
+    {
+      "width": 390,
+      "name": "invalid-email",
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      },
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      }
+    },
+    {
+      "width": 390,
+      "name": "book",
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      },
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      }
+    },
+    {
+      "width": 390,
+      "name": "reload",
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      },
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      }
+    },
+    {
+      "width": 390,
+      "name": "fresh-session",
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      },
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      }
+    },
+    {
+      "width": 390,
+      "name": "availability",
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 503
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      },
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 503
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 503
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      }
+    },
+    {
+      "width": 390,
+      "name": "empty",
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      },
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      }
+    },
+    {
+      "width": 390,
+      "name": "conflict",
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 409,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "late"
+          }
+        ],
+        "records": 1
+      },
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 409,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "late"
+          }
+        ],
+        "records": 1
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 409,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "late"
+          }
+        ],
+        "records": 1
+      }
+    },
+    {
+      "width": 390,
+      "name": "outage",
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 503,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      },
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 503,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 503,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      }
+    },
+    {
+      "width": 390,
+      "name": "lost",
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": "lost",
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      },
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": "lost",
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": "lost",
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      }
+    },
+    {
+      "width": 390,
+      "name": "lost-reload",
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": "lost",
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      },
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": "lost",
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": "lost",
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      }
+    },
+    {
+      "width": 390,
+      "name": "width",
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "document": 390,
+        "records": 0
+      },
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "document": 390,
+        "records": 0
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "document": 390,
+        "records": 0
+      }
+    },
+    {
+      "width": 390,
+      "name": "axe",
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "violations": [],
+        "review": [
+          "color-contrast"
+        ],
+        "records": 0
+      },
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "violations": [],
+        "review": [
+          "color-contrast"
+        ],
+        "records": 0
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "violations": [],
+        "review": [],
+        "records": 0
+      }
+    },
+    {
+      "width": 390,
+      "name": "minimization",
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      },
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      }
+    },
+    {
+      "width": 1440,
+      "name": "studio-time",
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "date": true,
+        "zone": true,
+        "records": 0
+      },
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "date": true,
+        "zone": true,
+        "records": 0
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "date": true,
+        "zone": true,
+        "records": 0
+      }
+    },
+    {
+      "width": 1440,
+      "name": "invalid-email",
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      },
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      }
+    },
+    {
+      "width": 1440,
+      "name": "book",
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      },
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      }
+    },
+    {
+      "width": 1440,
+      "name": "reload",
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      },
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      }
+    },
+    {
+      "width": 1440,
+      "name": "fresh-session",
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      },
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      }
+    },
+    {
+      "width": 1440,
+      "name": "availability",
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 503
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      },
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 503
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 503
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      }
+    },
+    {
+      "width": 1440,
+      "name": "empty",
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      },
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "records": 0
+      }
+    },
+    {
+      "width": 1440,
+      "name": "conflict",
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 409,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "late"
+          }
+        ],
+        "records": 1
+      },
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 409,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "late"
+          }
+        ],
+        "records": 1
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 409,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "late"
+          }
+        ],
+        "records": 1
+      }
+    },
+    {
+      "width": 1440,
+      "name": "outage",
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 503,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      },
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 503,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 503,
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      }
+    },
+    {
+      "width": 1440,
+      "name": "lost",
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": "lost",
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      },
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": "lost",
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": "lost",
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      }
+    },
+    {
+      "width": 1440,
+      "name": "lost-reload",
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": "lost",
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      },
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": "lost",
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": "lost",
+            "slot": "early"
+          },
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "current",
+            "status": 200
+          }
+        ],
+        "records": 1
+      }
+    },
+    {
+      "width": 1440,
+      "name": "width",
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "document": 1440,
+        "records": 0
+      },
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "document": 1440,
+        "records": 0
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "document": 1440,
+        "records": 0
+      }
+    },
+    {
+      "width": 1440,
+      "name": "axe",
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "violations": [],
+        "review": [
+          "color-contrast"
+        ],
+        "records": 0
+      },
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "violations": [],
+        "review": [
+          "color-contrast"
+        ],
+        "records": 0
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          }
+        ],
+        "violations": [],
+        "review": [],
+        "records": 0
+      }
+    },
+    {
+      "width": 1440,
+      "name": "minimization",
+      "released": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      },
+      "without": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      },
+      "revised": {
+        "status": "pass",
+        "events": [
+          {
+            "request": "current",
+            "status": 200
+          },
+          {
+            "request": "slots",
+            "status": 200
+          },
+          {
+            "request": "book",
+            "status": 201,
+            "slot": "early"
+          }
+        ],
+        "records": 1
+      }
+    }
+  ]
+}

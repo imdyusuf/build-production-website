@@ -1,0 +1,17 @@
+blockquote{margin:1.5rem 0;padding:.15rem 0 .15rem 1.45rem;border-left:3px solid var(--lime);font-size:clamp(1.14rem,2vw,1.4rem);line-height:1.47;max-width:49rem;letter-spacing:-.02em}
+#context{margin:0 0 1.4rem;color:#c3cdc8}
+.pair.solo,.solo .evidence{grid-template-columns:minmax(0,1fr)}
+.solo .frame img{max-width:52rem}
+.solo.phone .frame img{max-width:18rem}
+.solo .labels,.solo summary{grid-template-columns:minmax(0,1fr) 6rem}
+.pair .topline h3{font-size:1.17rem}
+.evidence ol{padding-left:1.3rem;margin:.9rem 0 .45rem;color:#d7ded9}
+.evidence li{display:list-item;font:.86rem/1.75 var(--mono);overflow-wrap:anywhere}
+.evidence li::marker{color:#98a09d}
+details[open]{background:#101412}
+details[open] .evidence{padding:0 .8rem .8rem}
+.evidence div{background:#191e1c}
+details[open] summary{padding-inline:.5rem}
+.probe{grid-column:1/-1;margin:.1rem 0;color:#c7d0c9}
+.method h2{max-width:46rem}
+@media(max-width:46rem){.labels{letter-spacing:0}.evidence{gap:.65rem}.evidence li{font-size:.8rem}}
