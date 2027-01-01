@@ -12,7 +12,7 @@ const usage =
 const idOK = (value) => typeof value === 'string' && /^[a-z0-9][a-z0-9._-]{0,127}$/i.test(value)
 const validWidth = (value) => Number.isInteger(value) && value >= 240 && value <= 4096
 const statuses = ['passed', 'failed', 'blocked']
-const scopes = ['local-automated-checks', 'required-journeys', 'release-review']
+const scopes = ['local-automated-checks', 'required-journeys', 'release-review', 'visual-comparison']
 const object = (value) => !!value && typeof value === 'object' && !Array.isArray(value)
 const validFields = (row, keys) =>
   Object.keys(row).every((k) => ['id', 'kind', ...keys].includes(k))
@@ -27,6 +27,14 @@ function validate(plan, revision, reports) {
     ids.add(item.id)
     if (item.kind === 'review' && validFields(item, [])) continue
     if (!validWidth(item.width)) throw Error('Check plan kind and width.')
+    if (item.kind === 'visual') {
+      validateRoute(item.route, new URL('http://localhost'))
+      if (!validFields(item, ['width', 'route', 'baseline', 'maxDiffPixels']) ||
+          typeof item.baseline !== 'string' || !/^[0-9a-f]{64}$/.test(item.baseline) ||
+          !Number.isSafeInteger(item.maxDiffPixels) || item.maxDiffPixels < 0)
+        throw Error('Expected the reviewed visual baseline and pixel allowance.')
+      continue
+    }
     if (item.kind === 'journey' && idOK(item.journey) &&
         validFields(item, ['width', 'journey', 'contract', 'fields'])) {
       if ('contract' in item || 'fields' in item) {
@@ -100,6 +108,20 @@ function auditStatus(item, report) {
 }
 
 function verdict(item, current) {
+  if (item.kind === 'visual') {
+    const rows = current.filter(r => r.scope === 'visual-comparison' && Array.isArray(r.results))
+      .flatMap(r => r.results).filter(row => row?.id === item.id)
+    if (rows.length !== 1) return 'blocked'
+    const [row] = rows
+    if (['width', 'route', 'baseline', 'maxDiffPixels'].some(key => row[key] !== item[key]))
+      return 'blocked'
+    if (row.status === 'failed') return 'failed'
+    if (row.status !== 'passed' || !Number.isSafeInteger(row.pixels) || row.pixels < 0 ||
+        !Array.isArray(row.issues) || typeof row.dimensionsChanged !== 'boolean' ||
+        !object(row.boxes) || !['reference', 'current', 'difference'].every(k =>
+          row.images?.[k] === item.id + '-' + k + '.png')) return 'blocked'
+    return row.pixels > item.maxDiffPixels || row.dimensionsChanged || row.issues.length ? 'failed' : 'passed'
+  }
   if (item.kind === 'review') {
     const entries = current
       .filter((r) => r.scope === 'release-review' && Array.isArray(r.results))

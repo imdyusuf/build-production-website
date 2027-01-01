@@ -1,5 +1,14 @@
 # Release notes
 
+## 1.1.0-dev.2
+
+Development preview on `main`. The latest tagged install remains v1.0.0.
+
+- Compare full-page screenshots with a reviewed baseline and inspect changed pixels in an offline report.
+- Check required element positions, prohibited overlaps, covered controls and horizontal overflow across viewport widths.
+- Include visual results in the release plan. Missing, unstable or incompatible evidence blocks a pass.
+- Run `npm run proof:visual` to compare the workshop with v1.0.0 and test four deliberate changes.
+
 ## 1.1.0-dev.1
 
 Development preview on `main`. The latest tagged install remains v1.0.0.

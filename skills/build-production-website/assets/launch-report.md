@@ -24,6 +24,8 @@ List every required ID from the original scope. Mark missing or stale results as
 
 [Summarize the design intent and the main action. Include a meaningful state change. Check default and reduced motion where applicable.]
 
+[For repeat releases, identify the approved reference and pixel allowance. Link private comparisons and record the decision for each changed view.]
+
 | Route, state and width | Evidence | Problem and action | Retest or remaining gap |
 | --- | --- | --- | --- |
 | [View] | [Private artifact or direct observation] | [Verified defect or justified exception] | [Result] |

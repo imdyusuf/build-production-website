@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Reserve a place at a two-colour printing workshop. Local demo with temporary seats."
+    />
+    <title>After Hours | Overprint Studio</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/press/style.css" />
+    <script type="module" src="/press/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <b><i aria-hidden="true"></i> Overprint</b><a href="/margin/">Reading list</a>
+    </header>
+    <main>
+      <div class="poster" aria-hidden="true">
+        <div class="poster-head"><span>OP / 04</span><span>01 + 02</span></div>
+        <div class="art"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="poster-foot"><span>Two inks</span><span>One print</span></div>
+      </div>
+      <section>
+        <p class="kicker">Workshop 04 · Printmaking</p>
+        <h1>After Hours</h1>
+        <p class="intro">
+          Mix two inks, pull your first screen print and take home a poster you made by hand.
+        </p>
+        <dl>
+          <div>
+            <dt>Duration</dt>
+            <dd>90 minutes</dd>
+          </div>
+          <div>
+            <dt>Materials</dt>
+            <dd>Included</dd>
+          </div>
+          <div>
+            <dt>Experience</dt>
+            <dd>Beginner</dd>
+          </div>
+        </dl>
+        <form>
+          <fieldset disabled>
+            <legend>Pick a studio session</legend>
+            <label
+              ><input type="radio" name="slot" value="morning" required />10:00 am <span></span
+            ></label>
+            <label><input type="radio" name="slot" value="afternoon" />2:00 pm <span></span></label>
+          </fieldset>
+          <button type="submit" disabled>Reserve a seat</button>
+          <p role="status">Checking availability…</p>
+        </form>
+        <noscript>Enable JavaScript to check seats and book.</noscript>
+      </section>
+    </main>
+    <footer>
+      <span>Overprint Studio</span><span>Local demo · Reservations reset on restart</span>
+    </footer>
+  </body>
+</html>

@@ -96,6 +96,8 @@ Define one unique ID for each required outcome. Save a project-owned `release-pl
 
 Prefer [generated journey requirements](short-briefs.md#turn-expectations-into-a-plan) for critical paths. They include the required observation names and a fingerprint of the journey ID, route, browser time zone and expected values. Keep these rows intact in your release plan. Missing fields or a changed fingerprint block the check. Legacy journey rows like the minimal example above only check the journey ID, width and phase evidence. Neither format authenticates the source of the observations.
 
+Merge [visual requirements](visual-regression.md) from the approved capture before testing. Supply the comparison report for the current revision. A recording cannot satisfy a comparison. Missing or duplicated views, a changed reference or a mismatched pixel allowance block approval.
+
 Provide the original quality JSON and journey JSON for the same revision, plus any reviews in this format. Use `passed`, `failed` or `blocked`. The example stays blocked until someone performs the check. For a pass give a real observation or a pointer to its evidence.
 
 ```json

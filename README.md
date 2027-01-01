@@ -70,6 +70,12 @@ npx skills add imdyusuf/build-production-website#main --skill build-production-w
 
 In a local checkout with browser dependencies installed, run `npm run proof:plan`. The test service saves a seat and drops the reply. A report checking only the banner passes the legacy rule. The reviewed plan blocks it until the test verifies the saved record and the restored confirmation.
 
+### Would a layout regression stop a release?
+
+[Inspect four visual changes](https://imdyusuf.github.io/build-production-website/visual/) or run `npm run proof:visual` in the checkout. The same Chromium environment renders the v1.0.0 workshop and the current page. The proof then introduces a wide form, an overlapping booking button, a shifted heading and a color change. Each should fail at its assigned width.
+
+Use the [visual comparison guide](skills/build-production-website/references/visual-regression.md) to record your own approved page and compare a new build. It saves a local HTML review, full-page differences and JSON for the release check. Keep the baseline private and review changes before replacing it.
+
 ## Built with the skill
 
 | [Alba Studio](https://imdyusuf.github.io/build-production-website/showcases/studio/) | [Form Archive](https://imdyusuf.github.io/build-production-website/showcases/objects/) | [Cadence](https://imdyusuf.github.io/build-production-website/showcases/desk/) |
@@ -114,11 +120,13 @@ These are local demonstrations. Reservations live in memory until the server res
 | `npm run check` | Skill metadata, skills.sh listing configuration, local links, syntax, copy rules, workflow settings and an isolated installation |
 | `npm run test:agents` | Project installs for Codex, Claude Code and Cursor, file comparisons, stack detection, removal and overwrite protection |
 | `npm run compare:booking -- --verify` | Replay the short brief and compare each result with the published observations |
+| `npm run proof:visual` | Compare the print workshop with the frozen release and detect four CSS changes |
+| `npm run test:visual` | Check reference integrity, geometry, comparison output and release decisions |
 | `npm run proof:plan` | Compare banner-only evidence with independent storage and reload observations |
 | `npm run compare` | Replay the paired pilot with 72 checks per condition |
 | `npm run benchmark` | Both sites at 390 and 1440 CSS pixels, four rendering comparisons, eight journey scenarios and a last-seat race |
 | `npm run audit:examples` | The benchmark plus an interaction audit and three mobile Lighthouse loads per site |
-| `npm test` | Package checks, 9 installation tests, 54 framework and quality tests, the booking proof, the benchmark, 10 comparison tests, 14 planning and booking tests, the release evidence demo and input verification |
+| `npm test` | Package checks, 9 installation tests, 54 framework and quality tests, the booking proof, the benchmark, 10 comparison tests, 14 planning and booking tests, 7 visual tests, the release evidence and visual demos, and input verification |
 
 See [benchmark protocol](docs/benchmarks.md) for expected results and limitations. Browser checks run in a trusted test workspace. Use `CHROMIUM_PATH` to point to a compatible installed Chromium if necessary.
 

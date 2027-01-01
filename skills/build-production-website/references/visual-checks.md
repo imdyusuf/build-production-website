@@ -10,6 +10,8 @@ node "$SKILL_DIR/scripts/check-site.mjs" http://127.0.0.1:4173 / --visual --scre
 
 The default widths are 320, 390, 768 and 1440 CSS pixels. Adjust `--widths` to reproduce a bug or test breakpoint neighbors. For asynchronous pages pass `--ready` with a selector that proves the relevant content has appeared. Inspect the JSON even on exit 0. Open `review.html` inside the new directory to compare first views and full pages. Keep the adjacent PNG files alongside that index. Omit `--screenshots` to receive JSON without saving images. Use a new directory for the next run.
 
+For changes across releases, use the [visual regression workflow](visual-regression.md) to compare the same route and state against an approved baseline.
+
 ## Interpret findings
 
 - **Covered control.** The center and four surrounding pointer samples hit the same unrelated element. The check fails. Reproduce the issue on the target page, inspect hit area, stacking and sticky positioning, then check actual keyboard and pointer use. Confirm composite controls and intentional overlays manually.
