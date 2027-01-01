@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf9f3">
+<title>Free paper samples | Noon Press</title>
+<style>
+:root { --paper:#faf9f3; --ink:#191a1a; --blue:#203fe2; --orange:#ff6136; --border:#b9bab5 }
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { background:var(--paper); color:var(--ink); font-family:Arial,Helvetica,sans-serif; margin:0; -webkit-font-smoothing:antialiased }
+h1,h2,p,figure,ol { margin:0 }
+svg { display:block; flex-shrink:0 }
+button,input { background:none; color:inherit; font:inherit; border:0; padding:0; border-radius:0; min-width:0 }
+button { cursor:pointer; touch-action:manipulation }
+button:disabled { cursor:wait }
+:focus-visible { outline:3px solid #892dad; outline-offset:4px }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); margin:-1px; padding:0; border:0; white-space:nowrap }
+.frame { width:min(89%,1320px); margin:auto }
+header,footer,.brand,.info,.caption,.controls,.round,.primary,.note,.eyebrow,.confirmation { display:flex; align-items:center }
+header,footer,.caption { justify-content:space-between }
+header { min-height:101px; border-bottom:1px solid var(--ink) }
+.brand { font-weight:700; font-size:37px; letter-spacing:-.077em; gap:11px }
+.brand svg { width:46px; height:46px; color:var(--blue) }
+.info { gap:11px; font-size:16px; font-weight:600; letter-spacing:-.02em; min-height:44px }
+.info svg { width:22px; height:22px }
+.info:hover { color:var(--blue) }
+main { display:grid; grid-template-columns:.88fr 1.12fr; grid-template-areas:"title art" "order art"; gap:0 clamp(40px,5vw,74px); align-content:center; padding:clamp(36px,3.05vw,54px) 0; min-height:calc(100svh - 197px) }
+.intro { grid-area:title; align-self:end }
+.eyebrow { text-transform:uppercase; gap:11px; font:700 14px/1.3 "Courier New",monospace; letter-spacing:.1em }
+.eyebrow::before { content:""; display:block; width:12px; height:12px; background:var(--orange); border-radius:50% }
+h1 { font-size:clamp(85px,8.5vw,126px); font-weight:700; line-height:.88; letter-spacing:-.063em; color:var(--blue); margin:28px 0 0 -.055em }
+h1 span { color:var(--orange) }
+.order { grid-area:order; align-self:start; max-width:510px }
+.copy { margin:32px 0; font-size:clamp(18px,1.48vw,22px); line-height:1.45; letter-spacing:-.025em; max-width:23em; text-wrap:pretty }
+label { display:block; font-size:16px; font-weight:bold; margin-bottom:10px }
+input { width:100%; background:#fff; border:1.5px solid #333; border-radius:6px; padding:0 18px; height:59px; font-size:18px }
+input::placeholder { color:#70706f; opacity:1 }
+input[aria-invalid=true] { border-color:#ae280d }
+.primary { width:100%; justify-content:space-between; gap:10px; background:var(--blue); color:white; font-size:18px; line-height:1.2; font-weight:600; letter-spacing:-.02em; min-height:60px; padding:15px 21px; border-radius:6px; margin-top:13px; transition:background .15s ease }
+.primary:hover { background:#1127ac }
+.primary:disabled { background:#485dbe }
+.primary svg { width:24px; height:24px }
+.note { gap:8px; margin-top:17px; color:#545653; font-size:14px; line-height:1.45 }
+.note svg { width:18px; height:18px }
+.error { color:#9b210e; font-weight:600; margin:11px 0; font-size:15px; line-height:1.45 }
+#problem { background:#fce1d7; padding:14px 16px; border-radius:6px; margin:16px 0; color:#77220e; line-height:1.45 }
+#problem p { font-weight:600 }
+#problem button { color:white; background:#78250e; border-radius:5px; min-height:44px; padding:0 22px; margin-top:10px; font-weight:bold }
+.receipt { margin-top:36px; padding:24px; border:1.5px solid var(--blue); border-radius:6px; background:#edf0ff; overflow-wrap:anywhere }
+.confirmation { gap:10px; color:var(--blue); font-size:clamp(25px,2vw,32px); line-height:1.15; letter-spacing:-.05em }
+.confirmation svg { width:32px; height:32px }
+.receipt p { margin-top:18px; line-height:1.5 }
+.receipt code { font-size:17px; font-weight:bold }
+.receipt button { font-weight:bold; color:#172fb2; text-decoration:underline; text-underline-offset:4px; margin-top:10px; min-height:44px; text-align:left }
+figure { grid-area:art; background:#e6e4df; align-self:center; position:relative; min-width:0; border-radius:8px; overflow:hidden; isolation:isolate }
+.scene { width:100%; height:auto; display:block; background:#e4e2dc }
+.sheet { transform-origin:320px 282px; transition:transform .48s cubic-bezier(.22,.61,.36,1) }
+.sheet > use:first-child { filter:drop-shadow(0px 1px 0px #726859cc) drop-shadow(1px 3px 3px #29190939) drop-shadow(8px 13px 12px #3e250934) }
+.left { transform:translate(-78px,-3px) rotate(-15deg) }
+.right { transform:translate(88px,-13px) rotate(14deg) }
+.front { transform:translate(-8px,14px) rotate(-5deg) }
+.caption { gap:8px; padding:0 27px 24px }
+.stock { font-size:16px; display:flex; align-items:center; flex-wrap:wrap; gap:10px; font-weight:600; letter-spacing:-.02em }
+.index { font:400 14px/1.4 "Courier New",monospace; letter-spacing:-.03em; margin-right:6px }
+.controls { gap:10px }
+.round { width:46px; height:46px; justify-content:center; border:1.4px solid var(--ink); border-radius:50%; transition:color .2s,background .2s }
+.round:hover { color:white; background:var(--ink) }
+.round svg { width:23px; height:23px }
+footer { padding:27px 0; color:#444441; font-size:14px; border-top:1px solid var(--border) }
+footer p { display:flex; align-items:center; gap:9px }
+footer svg { width:22px; height:22px }
+.inks { display:flex; gap:4px }
+.inks i { display:block; width:14px; height:14px; background:var(--c); border-radius:50% }
+dialog { width:min(490px,92vw); background:var(--paper); color:var(--ink); border:0; padding:34px; border-radius:10px; box-shadow:0 20px 90px #12152833 }
+dialog::backdrop { background:#15142288 }
+dialog h2 { color:var(--blue); font-size:38px; line-height:1; letter-spacing:-.06em; margin:10px 48px 24px 0 }
+dialog p { line-height:1.55; text-wrap:pretty }
+dialog .round { position:absolute; top:26px; right:24px }
+dialog ol { padding:0; margin:20px 0; list-style:none }
+dialog li { border-top:1px solid var(--border); padding:16px 0; line-height:1.4 }
+dialog li:last-child { border-bottom:1px solid var(--border) }
+dialog li strong { display:block; margin-bottom:4px }
+@media (max-width:1120px) {
+  .frame { width:91% }
+  main { column-gap:34px }
+  .caption { padding:0 20px 22px }
+  .stock { display:grid; gap:1px }
+  .copy { margin:24px 0 }
+  h1 { font-size:8.7vw }
+}
+@media (max-width:820px) {
+  .frame { width:min(90%,580px) }
+  header { min-height:78px }
+  .brand { font-size:30px; gap:8px }
+  .brand svg { width:38px; height:38px }
+  .info { font-size:15px; gap:7px }
+  main { grid-template-columns:1fr; grid-template-areas:"title" "art" "order"; padding:32px 0 38px }
+  h1 { font-size:clamp(40px,10.8vw,74px); margin-top:15px; line-height:1; letter-spacing:-.055em; white-space:nowrap }
+  h1 br { display:none }
+  .eyebrow { font-size:12px; gap:8px }
+  .eyebrow::before { width:9px; height:9px }
+  figure { margin-top:23px }
+  .scene { width:85%; margin:auto }
+  .caption { padding:0 17px 14px }
+  .stock { display:flex; gap:7px }
+  .order { max-width:none }
+  .copy { font-size:19px; max-width:none; margin:20px 0 22px }
+  .primary,input { min-height:54px; height:auto }
+  input { height:54px }
+}
+@media (max-width:510px) {
+  .frame { width:calc(100% - 40px) }
+  header { min-height:70px }
+  .brand { font-size:26px }
+  .brand svg { width:33px; height:33px }
+  .info { font-size:14px }
+  .info svg { width:19px; height:19px }
+  main { padding:25px 0 32px }
+  h1 { font-size:12.75vw; margin-top:11px }
+  .scene { width:89% }
+  figure { margin-top:20px }
+  .caption { padding:0 13px 13px }
+  .stock { display:grid; font-size:14px; gap:1px }
+  .index { font-size:12px }
+  .round { width:44px; height:44px }
+  .controls { gap:8px }
+  .copy { font-size:17px; line-height:1.45; margin:19px 0 }
+  input,.primary { padding-inline:15px; font-size:17px }
+  label { font-size:15px; margin-bottom:8px }
+  .note { font-size:13px; margin-top:14px }
+  .receipt { margin-top:24px; padding:20px }
+  dialog { padding:22px }
+  dialog h2 { font-size:32px }
+  dialog .round { top:19px; right:16px }
+}
+@media (max-width:360px) {
+  .frame { width:calc(100% - 32px) }
+  .brand { font-size:23px; gap:6px }
+  .brand svg { width:29px; height:29px }
+  .info { font-size:13px; gap:5px }
+  .stock { font-size:13px }
+  .copy { font-size:16px }
+  .controls { gap:6px }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none!important } }
+</style>
+</head>
+<body>
+<svg class="sr" aria-hidden="true" width="0" height="0">
+  <defs>
+    <symbol id="sun" viewBox="0 0 64 64">
+      <g stroke="currentColor" stroke-width="7">
+        <path id="rays" d="M32 0V64M0 32H64M9.37 9.37L54.63 54.63M9.37 54.63L54.63 9.37"/>
+        <use href="#rays" transform="rotate(22.5 32 32)"/>
+      </g>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2.5 12h18M13 4l8 8-8 8"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+<div class="frame">
+  <header>
+    <div class="brand"><svg aria-hidden="true"><use href="#sun"/></svg>Noon Press</div>
+    <button class="info" aria-haspopup="dialog" id="about">About the pack<svg aria-hidden="true"><use href="#plus"/></svg></button>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="eyebrow">Free sample pack</p>
+      <h1>Feel the <br>paper<span>.</span></h1>
+    </div>
+    <figure aria-label="Preview the three prints">
+      <svg class="scene" viewBox="0 0 640 588" role="img" aria-labelledby="art">
+        <title id="art">A blue flower with a bright orange center on soft white paper</title>
+        <defs>
+          <filter id="tooth">
+            <feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/>
+            <feColorMatrix type="saturate" values="0"/>
+          </filter>
+          <pattern id="specks" width="7" height="7" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.1" fill="#302814" opacity=".35"/>
+            <circle cx="5.5" cy="5.5" r="1.1" fill="#302814" opacity=".25"/>
+          </pattern>
+          <g id="cardFace">
+            <rect width="324" height="432" x="158" y="66" fill="currentColor" stroke="#fff" stroke-width=".8" stroke-opacity=".55"/>
+          </g>
+          <g id="finish">
+            <rect width="324" height="432" x="158" y="66" fill="#f0edd9" filter="url(#tooth)" style="mix-blend-mode:hard-light" opacity=".32" clip-path="url(#trim)"/>
+            <rect width="324" height="432" x="158" y="66" fill="#fff" filter="url(#tooth)" style="mix-blend-mode:multiply" opacity=".14" clip-path="url(#trim)"/>
+          </g>
+          <g id="registration" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle r="5"/><path d="M0-11V11M-11 0H11"/>
+          </g>
+          <clipPath id="trim"><rect width="324" height="432" x="158" y="66"/></clipPath>
+          <g id="petal" fill="#153ee3">
+            <path d="M0 5 C-9-22-42-88-33-128 C-28-152-8-171 17-160 C50-146 36-98 20-48 C14-26 7-7 0 5Z"/>
+          </g>
+          <g id="arches" fill="none" stroke="currentColor" stroke-width="13">
+            <path d="M-152 170V0a152 152 0 0 1 304 0v170M-131 170V0a131 131 0 0 1 262 0v170M-110 170V0a110 110 0 0 1 220 0v170M-89 170V0a89 89 0 0 1 178 0v170M-68 170V0a68 68 0 0 1 136 0v170M-47 170V0a47 47 0 0 1 94 0v170M-26 170V0a26 26 0 0 1 52 0v170"/>
+          </g>
+        </defs>
+        <path fill="#e6e4df" d="M0 0H640V588H0Z"/>
+        <g id="pack" font-family="Arial,Helvetica,sans-serif" fill="#141414">
+          <g id="print2" class="sheet right">
+            <use href="#cardFace" color="#ffa4bd"/>
+            <g clip-path="url(#trim)">
+              <path fill="#ff4b21" d="M158 66h324v112H158z"/>
+              <use href="#arches" color="#fa4016" transform="translate(392 330) rotate(20) scale(1.18)"/>
+              <use href="#arches" color="#1a2032" transform="translate(245 233) rotate(200) scale(.95)"/>
+              <circle cx="295" cy="385" r="70" fill="#ff512b"/>
+              <circle cx="295" cy="385" r="70" fill="url(#specks)"/>
+              <rect x="158" y="457" width="324" height="41" fill="#ffa4bd"/>
+              <text x="175" y="485" font-size="18" letter-spacing="-1" font-weight="700">Noon Press</text>
+              <text x="466" y="485" text-anchor="end" font-family="monospace" font-size="13">03 / 03</text>
+            </g>
+            <use href="#finish"/>
+          </g>
+          <g id="print1" class="sheet left">
+            <use href="#cardFace" color="#f4d947"/>
+            <g clip-path="url(#trim)">
+              <path fill="#ee6220" d="M158 66H482V200H158Z"/>
+              <circle cx="242" cy="209" r="137" fill="#f6d93e"/>
+              <circle cx="405" cy="340" r="110" fill="#f95b17"/>
+              <text x="167" y="333" font-family="Georgia,serif" font-style="italic" font-size="258" letter-spacing="-18">Aa</text>
+              <g transform="translate(175 383)" id="swatches"></g>
+              <text x="174" y="482" font-size="18" letter-spacing="-1" font-weight="700">Noon Press</text>
+              <text x="466" y="482" text-anchor="end" font-family="monospace" font-size="13">02 / 03</text>
+            </g>
+            <use href="#finish"/>
+          </g>
+          <g id="print0" class="sheet front">
+            <use href="#cardFace" color="#fffdf0"/>
+            <svg x="177" y="87" width="28" height="28" color="#1738c8"><use href="#sun"/></svg>
+            <text x="212" y="109" font-weight="700" font-size="25" letter-spacing="-1.8">Noon Press</text>
+            <use href="#registration" x="443" y="101" color="#141414"/>
+            <g transform="translate(320 283) rotate(-7) scale(.89)">
+              <use href="#petal"/><use href="#petal" transform="rotate(36)"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(108)"/><use href="#petal" transform="rotate(144)"/>
+              <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(252)"/><use href="#petal" transform="rotate(288)"/><use href="#petal" transform="rotate(324)"/>
+              <circle fill="#ff5b20" r="49"/>
+              <circle fill="url(#specks)" r="49"/>
+            </g>
+            <path stroke="#181818" stroke-width="1.1" d="M178 445H462"/>
+            <text x="178" y="478" font-style="italic" font-family="Georgia,serif" font-size="24" letter-spacing="-1">In Bloom</text>
+            <text x="462" y="476" text-anchor="end" font-family="monospace" font-size="13">01 / 03</text>
+            <use href="#finish"/>
+          </g>
+        </g>
+        <g transform="translate(525 104) rotate(11)" fill="#111" style="filter:drop-shadow(2px 4px 2px #2e271733)">
+          <path id="burst" fill="#ff693c"/>
+          <text font-size="31" font-weight="700" letter-spacing="-2" text-anchor="middle" y="-2">Free</text>
+          <text font-size="31" font-weight="700" letter-spacing="-2" text-anchor="middle" y="26">pack</text>
+        </g>
+      </svg>
+      <figcaption class="caption">
+        <div class="stock" aria-live="polite" aria-atomic="true">
+          <span class="index">01 / 03</span>
+          <span id="stockName">Soft white · 300 gsm</span>
+        </div>
+        <div class="controls">
+          <button id="previous" class="round" aria-label="Previous print"><svg aria-hidden="true" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+          <button id="next" class="round" aria-label="Next print"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </figcaption>
+    </figure>
+    <section class="order" aria-label="Order a sample">
+      <div id="request">
+        <p class="copy">Compare color, weight and texture with three mini prints, each on a different paper stock.</p>
+        <form novalidate method="post" action="/api/samples">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" required autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="invalid">
+          <p role="alert" id="invalid" class="error" hidden></p>
+          <button type="submit" class="primary" id="submit"><span>Request sample</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div id="problem" hidden>
+            <p role="alert"></p>
+            <button type="button" id="retry">Retry</button>
+          </div>
+          <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.65" fill="none"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg>We’ll email you to arrange delivery.</p>
+        </form>
+      </div>
+      <div class="receipt" hidden>
+        <h2 class="confirmation" tabindex="-1" aria-describedby="receiptText"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="14"/><path d="M9 16l5 5 9-10"/></svg>Request received</h2>
+        <p>Your free sample pack is confirmed. We’ll email you to arrange delivery.</p>
+        <p id="receiptText">Receipt <code id="code"></code></p>
+        <button id="another">Request another pack</button>
+      </div>
+      <p role="status" id="status" class="sr"></p>
+    </section>
+  </main>
+  <footer>
+    <p><svg aria-hidden="true"><use href="#sun"/></svg>© Noon Press</p>
+    <div class="inks" aria-hidden="true"><i style="--c:#203fe2"></i><i style="--c:#ff6136"></i><i style="--c:#efc936"></i><i style="--c:#181818"></i></div>
+  </footer>
+</div>
+<dialog aria-labelledby="packHeading">
+  <button id="close" class="round" aria-label="Close"><svg aria-hidden="true" style="transform:rotate(45deg)"><use href="#plus"/></svg></button>
+  <h2 id="packHeading">In the pack</h2>
+  <p>Each request gets you one free pack of three postcard-sized prints. We cover the postage.</p>
+  <ol>
+    <li><strong>Soft white · 300 gsm</strong>A warm, uncoated sheet with a subtle tooth.</li>
+    <li><strong>Silk · 250 gsm</strong>A smooth finish for crisp type and vivid color.</li>
+    <li><strong>Recycled · 320 gsm</strong>Our heaviest stock, with flecks of reclaimed fiber.</li>
+  </ol>
+  <p>We’ll follow up by email for your mailing address.</p>
+</dialog>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const form = $('form'), email = $('#email'), submit = $('#submit'), retry = $('#retry');
+const problem = $('#problem'), invalid = $('#invalid'), statusText = $('#status');
+let busy = false;
+
+// Keep an unconfirmed order's key across retries and reloads of this tab.
+// The in-memory copy still works when browser storage is unavailable.
+const pendingKey = 'noon-press:pending';
+const unconfirmed = new Map();
+try {
+  const saved = JSON.parse(sessionStorage.getItem(pendingKey));
+  if (Array.isArray(saved)) {
+    for (const item of saved) {
+      if (typeof item?.email === 'string' && typeof item.requestId === 'string' && item.requestId) {
+        unconfirmed.set(item.email, {email:item.email,requestId:item.requestId});
+      }
+    }
+  }
+} catch { /* This tab may not support storage. */ }
+function persist() {
+  try {
+    if (unconfirmed.size) sessionStorage.setItem(pendingKey,JSON.stringify([...unconfirmed.values()]));
+    else sessionStorage.removeItem(pendingKey);
+  } catch { /* Retry keeps the same order in memory. */ }
+}
+function newId() {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, byte => byte.toString(16).padStart(2,'0')).join('');
+}
+function showProblem() {
+  problem.hidden = false;
+  $('#problem p').textContent = 'We couldn’t confirm your request. Retry to check the same order without ordering twice.';
+  retry.focus();
+}
+function clearErrors() {
+  problem.hidden = true;
+  $('#problem p').textContent = '';
+  invalid.hidden = true;
+  invalid.textContent = '';
+  email.removeAttribute('aria-invalid');
+}
+function setBusy(value) {
+  busy = value;
+  submit.disabled = retry.disabled = value;
+  email.readOnly = value;
+  $('#submit span').textContent = value ? 'Requesting…' : 'Request sample';
+  statusText.textContent = value ? 'Sending your request.' : '';
+}
+email.addEventListener('input', clearErrors);
+retry.onclick = () => form.requestSubmit();
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (busy || $('#request').hidden) return;
+  clearErrors();
+  const address = email.value.trim();
+  const localPart = address.split('@')[0];
+  if (!email.validity.valid || !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(address) ||
+      /^\.|\.\.|\.$/.test(localPart) || localPart.length>64 || address.length>254) {
+    invalid.hidden = false;
+    invalid.textContent = address ? 'Enter a complete email address, such as you@example.com.' : 'Enter your email to request a pack.';
+    email.setAttribute('aria-invalid','true');
+    email.focus();
+    return;
+  }
+  setBusy(true);
+  const order = unconfirmed.get(address) || {email:address,requestId:newId()};
+  unconfirmed.set(address,order);
+  persist();
+  const controller = new AbortController();
+  const timeout = setTimeout(()=>controller.abort(),15000);
+  try {
+    const response = await fetch('/api/samples',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(order),
+      signal:controller.signal,
+      redirect:'error'
+    });
+    if (response.status!==200 && response.status!==201) throw new Error('Unconfirmed status');
+    const data = await response.json();
+    if (typeof data?.receipt !== 'string' || !data.receipt.trim()) throw new Error('No receipt');
+    unconfirmed.delete(address);
+    persist();
+    setBusy(false);
+    $('#request').hidden = true;
+    $('#code').textContent = data.receipt;
+    $('.receipt').hidden = false;
+    $('.confirmation').focus();
+    statusText.textContent = 'Your order is confirmed.';
+  } catch {
+    setBusy(false);
+    showProblem();
+  } finally {
+    clearTimeout(timeout);
+  }
+});
+$('#another').onclick = event => {
+  // A fast response can place this button under the second click of a double-click.
+  if (event.detail > 1) return;
+  $('.receipt').hidden = true;
+  $('#request').hidden = false;
+  $('#code').textContent = '';
+  statusText.textContent = '';
+  form.reset();
+  email.focus();
+};
+if (unconfirmed.size) {
+  email.value = [...unconfirmed.keys()].at(-1);
+  problem.hidden = false;
+  $('#problem p').textContent = 'This tab has an unconfirmed request. Retry to check the same order.';
+}
+
+$('#about').onclick = () => $('dialog').showModal();
+$('#close').onclick = () => $('dialog').close();
+const stocks = [
+  ['Soft white · 300 gsm','A blue flower with a bright orange center on soft white paper'],
+  ['Silk · 250 gsm','Large black serif lettering on a yellow and orange print'],
+  ['Recycled · 320 gsm','Sweeping red and charcoal arches on a pink print']
+];
+let current = 0;
+function turn(step) {
+  current = (current + step + stocks.length) % stocks.length;
+  const order = ['front','left','right'];
+  for (let i=order.length-1;i>=0;i--) {
+    const sheet = $('#print'+((current+i)%stocks.length));
+    sheet.setAttribute('class','sheet '+ order[i]);
+    $('#pack').append(sheet);
+  }
+  $('.index').textContent = '0'+(current+1)+' / 03';
+  $('#stockName').textContent = stocks[current][0];
+  $('#art').textContent = stocks[current][1];
+}
+$('#previous').onclick = () => turn(-1);
+$('#next').onclick = () => turn(1);
+const burst = [];
+for(let i=0;i<44;i++) {
+  const angle = i/22*Math.PI;
+  const r = i%2 ? 60 : 73;
+  burst.push((r*Math.cos(angle)).toFixed(2)+' '+(r*Math.sin(angle)).toFixed(2));
+}
+$('#burst').setAttribute('d','M'+burst.join('L')+'Z');
+for(let i=0;i<12;i++) {
+  const block = document.createElementNS('http://www.w3.org/2000/svg','rect');
+  block.setAttribute('x',i*24);
+  block.setAttribute('width','22');
+  block.setAttribute('height','40');
+  block.setAttribute('opacity',(i+1)/12);
+  $('#swatches').append(block);
+}
+</script>
+</body>
+</html>

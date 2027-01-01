@@ -48,6 +48,14 @@ See the [installation guide](docs/install.md) for project paths, discovery check
 
 [Watch the demo and read the transcript](https://imdyusuf.github.io/build-production-website/watch/), [try it yourself](https://imdyusuf.github.io/build-production-website/#demo) or [view the static comparison](docs/booking-proof.svg). The demo uses temporary storage in your tab. The test below checks a record on a local server.
 
+## What changes with the skill?
+
+Two fresh coding sessions built the same trail journal and print shop. We checked both submissions at three widths, rejected bookmark writes and dropped a server response after saving an order.
+
+Both submissions passed all 72 checks. This pilot found no advantage for either workflow on these detailed requirements. Some contrast checks still require manual review.
+
+[Compare the screenshots and results](https://imdyusuf.github.io/build-production-website/compare/) · [Replay the pilot or test your own pair](comparison/README.md)
+
 ## Built with the skill
 
 | [Alba Studio](https://imdyusuf.github.io/build-production-website/showcases/studio/) | [Form Archive](https://imdyusuf.github.io/build-production-website/showcases/objects/) | [Cadence](https://imdyusuf.github.io/build-production-website/showcases/desk/) |
@@ -91,9 +99,10 @@ These are local demonstrations. Reservations live in memory until the server res
 | --- | --- |
 | `npm run check` | Skill metadata, skills.sh listing configuration, local links, syntax, copy rules, workflow settings and an isolated installation |
 | `npm run test:agents` | Project installs for Codex, Claude Code and Cursor, file comparisons, stack detection, removal and overwrite protection |
+| `npm run compare` | Replay the paired pilot with 72 checks per condition |
 | `npm run benchmark` | Both sites at 390 and 1440 CSS pixels, four rendering comparisons, eight journey scenarios and a last-seat race |
 | `npm run audit:examples` | The benchmark plus an interaction audit and three mobile Lighthouse loads per site |
-| `npm test` | Package checks, 9 installation tests, 54 framework and quality tests, the booking proof and the benchmark |
+| `npm test` | Package checks, 9 installation tests, 54 framework and quality tests, the booking proof, the benchmark and 10 comparison tests plus input verification |
 
 See [benchmark protocol](docs/benchmarks.md) for expected results and limitations. Browser checks run in a trusted test workspace. Use `CHROMIUM_PATH` to point to a compatible installed Chromium if necessary.
 

@@ -2,6 +2,10 @@
 
 Use the [test setup](install.md#browser-checks) first. Run the commands from the distribution root. They start their own ephemeral loopback servers, use disposable records and close them when finished. Keep test output out of public directories.
 
+## Does the skill change the outcome?
+
+[Replay the paired pilot](../comparison/README.md) with `npm run compare`. Two fresh coding sessions received the same two-site brief. Follow the [scoring plan](../comparison/plan.md) and inspect the [browser observations](../comparison/pilot/results.json). The fixed examples below test the tools themselves and stay outside the paired results.
+
 ## Version 1.0.0 results
 
 The local build `8f0c6d9884bf90b0` passed all six requirements with Chromium 158.0.8127.0. Each score below is the median of three mobile Lighthouse 13.9.1 loads on a local server. Run `npm run audit:examples` to repeat the experiment.
