@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design lab | Build Production Website</title>
+  <meta name="description" content="Change the task, layout, type and color in five working design examples. Export a project brief, CSS variables and design decisions.">
+  <link rel="canonical" href="https://imdyusuf.github.io/build-production-website/design/">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./lab.css">
+  <link rel="stylesheet" href="./samples.css">
+  <script type="module" src="./lab.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to design lab</a>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="https://imdyusuf.github.io/build-production-website/">
+        <svg aria-hidden="true" width="33" height="33" viewBox="0 0 36 36" fill="none" stroke-width="4.5"><path d="M2 6H33M2 15H18M2 24H12" stroke="currentColor"/><path d="m17 24 5 5 12-13" stroke="#b0f954"/></svg>
+        Build Production Website
+      </a>
+      <a class="source" href="https://github.com/imdyusuf/build-production-website/tree/main/design">Source <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="intro">
+      <h1>Design <em>lab</em></h1>
+      <p>Pick a brief. Change what the visitor needs first, then try the result and export the CSS.</p>
+    </div>
+    <p id="loading" role="status">This lab uses JavaScript. <a href="https://github.com/imdyusuf/build-production-website/blob/main/skills/build-production-website/references/design-planner.md">Open the design guide</a> to run the planner locally.</p>
+    <div id="lab" hidden>
+      <div id="examples" role="group" aria-label="Sample briefs">
+        <button data-intent="attend">Festival</button>
+        <button data-intent="shop">Store</button>
+        <button data-intent="book">Repair studio</button>
+        <button data-intent="manage">Operations</button>
+        <button data-intent="read">Journal</button>
+      </div>
+      <div class="workspace">
+        <div class="goal">
+          <h2>Visitor priority</h2>
+          <div class="segment" id="priority" role="group" aria-label="Visitor priority">
+            <button data-priority="explore">Explore first</button>
+            <button data-priority="act">Act first</button>
+          </div>
+        </div>
+        <section class="preview" aria-label="Interactive example">
+          <h2 class="sr">Interactive example</h2>
+          <div class="toolbar">
+            <span>Live sample</span>
+            <div class="segment" role="group" aria-label="Preview width" id="size">
+              <button data-size="fluid">Fill</button>
+              <button data-size="phone">Phone</button>
+            </div>
+          </div>
+          <div class="canvas">
+            <div id="stage"><div id="preview"></div></div>
+          </div>
+          <p class="footnote">Fictional examples. Try the controls locally. No orders or bookings are sent.</p>
+        </section>
+        <section class="settings" aria-label="Design settings">
+          <h2 class="sr">Design settings</h2>
+          <div class="choice" aria-live="polite" aria-atomic="true">
+            <h3 id="layout"></h3>
+            <p id="detail"></p>
+          </div>
+          <div class="pair"><label for="palette">Palette</label><select id="palette"></select></div>
+          <div id="swatches" role="group" aria-label="Color roles"></div>
+          <div class="pair custom">
+            <label for="accent">Action color</label>
+            <div><input type="color" id="accent" aria-describedby="hex"><output id="hex" for="accent"></output>
+              <button id="restore" type="button" aria-label="Undo custom action color">Undo</button></div>
+          </div>
+          <p id="warning" role="status"></p>
+          <div class="pair"><label for="face">Display type</label><select id="face"></select></div>
+          <label class="pair" id="asset">Use artwork <input id="artwork" type="checkbox"></label>
+          <p id="data-note" hidden>Record views use data as the focal point.</p>
+          <div class="export">
+            <button id="copy">Copy CSS</button>
+            <button id="reset">Reset</button>
+          </div>
+          <p id="feedback" role="status"></p>
+          <div class="downloads">
+            <button id="download">Download plan</button>
+            <button id="brief">Get brief JSON</button>
+          </div>
+        </section>
+      </div>
+      <section class="notes" aria-labelledby="notes-title">
+        <div>
+          <p class="kicker">Design decisions</p>
+          <h2 id="notes-title"></h2>
+          <p id="summary"></p>
+          <dl>
+            <dt>Phone layout</dt><dd id="adapt"></dd>
+            <dt>Focal point</dt><dd id="media"></dd>
+            <dt>Alternate layout</dt><dd id="alternate"></dd>
+            <dt>Check in the product</dt><dd id="check"></dd>
+          </dl>
+        </div>
+        <div>
+          <p class="kicker">Solid color pairs</p>
+          <h2 id="verdict"></h2>
+          <table>
+            <caption class="sr">Proposed colors and minimum contrast ratios</caption>
+            <thead><tr><th>Pair</th><th>Ratio</th><th>Target</th></tr></thead>
+            <tbody id="checks"></tbody>
+          </table>
+          <p>Check the rendered page too. These ratios exclude gradients, images, overlays and control states.</p>
+          <details id="code-panel"><summary>Inspect CSS variables</summary><pre id="css" tabindex="0" role="region" aria-label="Generated CSS"></pre></details>
+        </div>
+      </section>
+    </div>
+    <footer class="end">
+      <a href="https://github.com/imdyusuf/build-production-website/blob/main/skills/build-production-website/references/design-planner.md">Use your own brief</a>
+      <a href="https://imdyusuf.github.io/build-production-website/visual/">Visual regression demo</a>
+      <a href="https://imdyusuf.github.io/build-production-website/">Back to the project</a>
+    </footer>
+  </main>
+</body>
+</html>
