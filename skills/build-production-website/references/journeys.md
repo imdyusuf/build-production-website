@@ -2,6 +2,8 @@
 
 For each required journey define the starting state, action, independent observation and failure recovery before implementation. Keep tests with the website outside the public root. Use the existing project runner when it meets these needs. Use the included runner to fill gaps in a local preview. Create and run project tests for the user.
 
+For an underspecified workflow, [draft the observations](short-briefs.md#turn-expectations-into-a-plan) and review the outcome fields before writing tests. A row may include a browser `timezoneId` such as `Europe/London`. Use an explicit service time zone to format appointment dates.
+
 ## Decide what proves success
 
 | Journey | Observe after action | Exercise recovery |

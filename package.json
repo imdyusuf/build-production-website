@@ -1,6 +1,6 @@
 {
   "name": "build-production-website",
-  "version": "1.0.0",
+  "version": "1.1.0-dev.2",
   "description": "A JavaScript and TypeScript website skill with executable checks for real visitor outcomes.",
   "private": true,
   "license": "MIT",
@@ -19,7 +19,14 @@
     "test:quality": "node skills/build-production-website/scripts/test-quality.mjs",
     "benchmark": "npm run build && node tools/benchmark.mjs",
     "audit:examples": "npm run build && node tools/benchmark.mjs --audit",
-    "test": "npm run check && npm run test:agents && npm run test:frameworks && npm run test:quality && npm run proof && npm run benchmark"
+    "test": "npm run check && npm run test:agents && npm run test:frameworks && npm run test:quality && npm run proof && npm run benchmark && npm run test:comparison && npm run test:plans && npm run proof:plan && npm run test:visual && npm run proof:visual",
+    "compare": "node comparison/run.mjs",
+    "test:comparison": "node --test comparison/test.mjs && node comparison/verify.mjs",
+    "test:plans": "node --test tools/test-plans.mjs tools/test-booking-pilot.mjs",
+    "compare:booking": "node comparison/booking/run.mjs",
+    "proof:plan": "node tools/proof-plan.mjs",
+    "test:visual": "node --test tools/test-visual.mjs",
+    "proof:visual": "node tools/proof-visual.mjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "press",
+    "route": "/",
+    "widths": [320, 390, 768, 1440],
+    "maxDiffPixels": 32,
+    "ready": "fieldset:enabled",
+    "anchors": {
+      "poster": ".poster",
+      "title": "h1",
+      "schedule": "fieldset",
+      "reserve": "form button",
+      "summary": "dl"
+    },
+    "separate": [["poster", "title"], ["schedule", "reserve"], ["summary", "schedule"]]
+  }
+]

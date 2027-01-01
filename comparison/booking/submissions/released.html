@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a free bike tune-up | Daymark Bicycle Studio, Pune</title>
+<meta name="description" content="Choose a date and time for a free 30-minute bicycle tune-up at Daymark's repair studio in Pune, India.">
+<meta name="theme-color" content="#f8f6ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23f44d26'/%3E%3Cpath d='M0 21H40M0 27H40M0 33H40' stroke='%23f8f6ee' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f8f6ee;--ink:#172837;--hot:#e44920;--sun:#fa5729;--line:#dedfdc;--muted:#56636a;--red:#a42b11;--soft:#fff0e7;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;padding:0;background:transparent}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+:focus-visible,.time input:focus-visible+span{outline:3px solid #1765aa;outline-offset:3px}
+:focus:not(:focus-visible),[tabindex="-1"]:focus{outline:none}
+svg{display:block}
+.ico{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.wrap{margin-inline:auto;width:min(1152px,90%)}
+header{border-bottom:1px solid #d9d9d1}
+header .wrap,.brand,.place,.info,.info>span,.row,.progress,.cta,.change,.summary,.controls{display:flex;align-items:center}
+header .wrap,.row,.summary{justify-content:space-between}
+header .wrap{height:94px}
+.brand{gap:10px;font-size:34px;letter-spacing:-2px;font-weight:1000;font-style:italic}
+.brand svg{width:45px}
+.place{gap:8px;font-size:15px;font-weight:600}
+.place .ico{color:var(--hot);width:20px;height:20px;stroke-width:2.2}
+main{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start;padding:clamp(38px,6vh,76px) 0}
+.poster{padding-top:28px}
+.kicker{display:flex;align-items:center;gap:12px;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.stripes{width:32px;height:13px;background:repeating-linear-gradient(90deg,var(--sun) 0 7px,transparent 7px 11px);transform:skew(-25deg);margin-left:3px}
+h1{font-size:clamp(54px,6.35vw,82px);line-height:1.005;letter-spacing:-.056em;margin:24px 0 26px -0.045em;font-weight:800}
+h1 em{color:#d9441c;letter-spacing:-.059em;white-space:nowrap}
+.info,.info>span{gap:9px}
+.info{gap:21px;font-weight:500;line-height:1.4;font-size:17px}
+.info>span+span{border-left:1px solid #c9cac4;padding-left:21px}
+.info .ico{color:var(--hot);stroke-width:2}
+.art{width:105%;margin:34px 0 0 -3%;height:auto}
+.booking{background:white;border-radius:22px;border:1px solid #e5e4dd;box-shadow:0 15px 42px -14px #25313d1c,0 3px 8px #342a1605;padding:32px 36px;min-width:0;min-height:580px;scroll-margin-top:18px}
+h2{font-size:27px;letter-spacing:-.045em;line-height:1.2}
+.progress{gap:6px;font-size:12px;font-weight:bold;color:var(--muted);white-space:nowrap}
+.progress:before,.progress:after{content:"";background:var(--sun);height:5px;width:26px;border-radius:5px;order:2}
+.progress.first:after{background:#e3e5e4}
+.progress span{margin-right:5px}
+.calendar{margin:23px 0 20px}
+h3,.time-title{font-size:17px;font-weight:700;letter-spacing:-.025em}
+.controls{gap:9px}
+.controls button{background:white;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:36px;height:36px}
+.controls button:disabled{color:#b4babd;border-color:#eaebeb}
+.week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));place-items:center;gap:4px 0}
+.week{font-size:12px;font-weight:bold;color:var(--muted);margin:14px 0 8px;line-height:1.6}
+.days>*,.days button{border-radius:50%;width:40px;max-width:100%;height:auto;aspect-ratio:1;display:grid;place-items:center;font-size:15px;font-variant-numeric:tabular-nums}
+.days span{color:#687279}
+.days button{background:var(--soft);font-weight:bold}
+.days button[aria-pressed=true]{color:white;background:var(--ink)}
+.time-row{padding:21px 0 14px;border-top:1px solid var(--line)}
+.zone{font-size:13px;color:var(--muted)}
+#times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.time{position:relative;cursor:pointer}
+.time span{border:1px solid #cad0d1;min-height:45px;display:grid;place-items:center;text-align:center;border-radius:10px;font-size:14px;font-weight:600;letter-spacing:-.015em}
+.time input,.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;margin:0;white-space:nowrap}
+.time input:checked+span{border-color:var(--ink);background:var(--ink);color:white}
+.cta{justify-content:center;gap:12px;background:var(--ink);color:white;border-radius:12px;font-size:16px;font-weight:700;width:100%;min-height:54px;margin-top:26px;padding:12px 14px}
+.cta:disabled{background:#53636d}
+.cta .ico{height:22px;width:22px}
+.error,.notice{margin:12px 0 0;color:var(--red);line-height:1.4;font-size:14px}
+.notice{padding:12px 14px;background:var(--soft);border-radius:10px}
+.error:empty,.notice:empty{display:none}
+.summary{gap:15px;margin:28px 0;padding:18px;background:#f8f7f2;border-radius:14px}
+.summary strong,.summary span{display:block;line-height:1.6}
+.summary strong{letter-spacing:-.02em}
+.summary span{font-size:14px;color:var(--muted)}
+.change{gap:5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:36px}
+.change:disabled{opacity:.5}
+.field{margin:22px 0}
+.field label{font-size:15px;display:block;font-weight:700;margin-bottom:9px}
+.field input{width:100%;padding:14px 15px;border:1px solid #adb7ba;border-radius:10px;background:white;line-height:1.3}
+.field [aria-invalid=true]{border-color:var(--red)}
+.field .error{margin-top:7px}
+#message,#confirmed{text-align:center;max-width:366px;margin:78px auto 35px}
+#message p,#confirmed p{color:var(--muted);font-size:16px;line-height:1.5;margin-top:15px}
+.symbol{display:grid;place-items:center;width:70px;height:70px;margin:0 auto 24px;background:var(--soft);color:var(--hot);font-size:30px;border-radius:50%}
+#confirmed .summary{display:block}
+#ref{display:block;font-size:22px;margin-top:6px;overflow-wrap:anywhere}
+@media(hover:hover){
+ .controls button:enabled:hover,.days button[aria-pressed=false]:hover,.time input:not(:checked)+span:hover{color:var(--ink);background:#ffe0cc;box-shadow:inset 0 0 0 1px var(--hot)}
+ .cta:enabled:hover{background:#2b465b}
+ .change:hover{color:var(--red)}
+}
+@media(min-width:901px) and (max-width:1120px){
+ main{grid-template-columns:47fr 53fr;gap:4%}.booking{padding:28px 24px}.info{font-size:15px}.poster{padding-top:48px}
+ #times{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .wrap{width:min(94%,600px)}header .wrap{height:72px}.brand{font-size:29px}.brand svg{width:38px}
+ main{display:block;padding:30px 0}.poster{padding:0 8px;position:relative}.kicker{font-size:10px;gap:8px;letter-spacing:1.4px}.stripes{width:22px;height:10px;background-size:100%;background:repeating-linear-gradient(90deg,var(--sun) 0 5px,transparent 5px 8px)}
+ h1{font-size:clamp(36px,8.4vw,53px);margin:14px 0 16px}.info{gap:12px;font-size:14px}.info>span{gap:6px}.info>span+span{padding-left:12px}
+ .art{position:absolute;width:41%;right:0;top:6px;margin:0}
+ .booking{margin-top:26px;min-height:535px}
+}
+@media(max-width:540px){
+ header .wrap{height:66px;padding-inline:8px}.brand{font-size:25px;gap:6px;letter-spacing:-1.6px}.brand svg{width:34px}.place{font-size:13px;gap:5px}.place .ico{width:17px;height:17px}
+ main{padding:24px 0}.poster{padding-inline:9px}.art{top:auto;bottom:22%;width:41%;right:-.4%}
+ .booking{padding:23px 18px;margin-top:22px;border-radius:18px}
+ h2{font-size:22px}.progress{font-size:11px;gap:4px}.progress:before,.progress:after{width:17px}
+ .calendar{margin:19px 0}.days>*{width:37px}.days button{width:37px}
+ .week{font-size:11px}.time-row{padding:17px 0 12px}.zone{font-size:12px}
+ #times{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cta{margin-top:21px;min-height:51px}
+ .summary{padding:13px;gap:8px}.summary strong{font-size:15px}
+}
+@media(max-width:380px){
+ h1{font-size:32px}.art{top:auto;bottom:22%;width:39%}.kicker{font-size:9px}.info{font-size:13px}
+ .booking{padding:21px 13px}.progress:before,.progress:after{display:none}h2{font-size:20px}.time span{font-size:13px}
+ .days{column-gap:2px}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+ <symbol id="watch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+ <symbol id="tool" viewBox="0 0 24 24"><path d="M21 7a6 6 0 0 1-7.7 6.5L6 21a2.2 2.2 0 0 1-3-3l7.4-7.4A6 6 0 0 1 17 3l-4 4 4 4Z"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></symbol>
+</defs>
+</svg>
+<header>
+ <div class="wrap">
+  <div class="brand"><svg viewBox="0 0 48 42" fill="#fa5729" aria-hidden="true"><path d="M3 22a21 21 0 0 1 42 0Z M3 25h42l-1.7 4H4.7zM6.5 32h35L38 36H10zM14 39h20q-10 5-20 0Z"/></svg>Daymark</div>
+  <div class="place"><svg class="ico" aria-hidden="true"><use href="#pin"/></svg>Pune, India</div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="poster" aria-labelledby="title">
+  <div class="kicker"><span class="stripes"></span>Bicycle repair studio</div>
+  <h1 id="title">Book a free<br>bike <em>tune-up.</em></h1>
+  <div class="info">
+   <span><svg class="ico" aria-hidden="true"><use href="#watch"/></svg>30 minutes</span>
+   <span><svg class="ico" aria-hidden="true"><use href="#tool"/></svg>In-studio service</span>
+  </div>
+  <svg class="art" viewBox="0 0 624 380" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#172837" opacity=".45"/></pattern>
+    <pattern id="slope" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M0 0V5" stroke="#172837" stroke-width="1" opacity=".5"/></pattern>
+    <path id="fir" fill="#25434a" d="M0 -50l-9 23 5-2-9 15 7-2-10 15 14-2v6h4v-6l14 2-10-15 7 2-9-15 5 2Z"/>
+    <g id="spoke">
+     <path d="M5 -96L-5 96M-5 -96L5 96" stroke="#172837" stroke-width=".95"/>
+     <path d="M5 -96v4M-5 -96v4M5 96v-4M-5 96v-4" stroke="#162634" stroke-width="2"/>
+    </g>
+    <g id="quad">
+     <use href="#spoke"/><use href="#spoke" transform="rotate(15)"/><use href="#spoke" transform="rotate(30)"/>
+    </g>
+    <g id="rim">
+     <circle r="109" stroke="#142637" stroke-width="13"/>
+     <circle r="108" stroke="#e2b987" stroke-width="4.5"/>
+     <circle r="99.5" stroke="#172837" stroke-width="8"/>
+     <circle r="101" stroke="#5e6a6c" stroke-width="1"/>
+     <path d="M-83 54a99 99 0 0 0 24 26M82-56a99 99 0 0 0-24-25" stroke="#f6edd9" stroke-width="3"/>
+     <use href="#quad"/><use href="#quad" transform="rotate(45)"/><use href="#quad" transform="rotate(90)"/><use href="#quad" transform="rotate(135)"/>
+     <circle r="7" fill="#172837"/><circle r="3" fill="#e5c592"/>
+     <path d="M0 97v-10" stroke="#172837" stroke-width="3"/>
+    </g>
+   </defs>
+   <!-- Morning above the hills -->
+   <circle cx="384" cy="102" r="95" fill="#ff8249"/>
+   <circle cx="384" cy="102" r="95" fill="url(#grain)" opacity=".55"/>
+   <path d="M286 83h43m-55 10h80m-57 13h73m92-49h44m-55 8h43m-80 9h63m-100 47h90" stroke="#f8f6ee" stroke-width="3"/>
+   <path d="M164 38q8-3 15 5 4-10 14-11m-52 27q6-2 10 2 4-6 11-6m60-31q5-2 10 2 2-5 9-7" stroke="#172837" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M18 192l46-33 43-5 26-19 32 2 35-27 40-6 23 11 35-5 30-25 25 1 14 12 51 9 34 26 30-2 23 12 35 2 64 54-260 70Z" fill="#e6d8ba"/>
+   <path d="M18 192l46-33 43-5 26-19 32 2 35-27 40-6-21 9-4 8-56 28-40 9-48 38zm244-54 66-53 25 1-26 6-7 11-37 20-6 13Z" fill="url(#slope)"/>
+   <path d="M0 223l63-15 70-38 52-7 53-31 46 9 35 20 21-8 54-5 55-12 39 31 75 12 43 37-68 40-402 20Z" fill="#a9b7a4"/>
+   <path d="M39 240l110-69 49-7 40-32 46 9 35 20-44-12-21 13-51 9-44 32Z" fill="url(#grain)"/>
+   <path d="M52 248q100-27 127-19t138-25l112-34 36 12 54 1 65 23 23 19-57 5-39 29-333 38-99-33Z" fill="#6c8b81"/>
+   <path d="M98 267q162-51 244-55l72-17 45 19 99 19-59 18-304 51Z" fill="#486864"/>
+   <g opacity=".97">
+    <use href="#fir" transform="translate(536 205) scale(.73 1.2)"/><use href="#fir" transform="translate(552 217) scale(.73 1.05)"/>
+    <use href="#fir" transform="translate(568 228) scale(.86 1.9)"/><use href="#fir" transform="translate(585 230) scale(.82 1.3)"/>
+    <use href="#fir" transform="translate(604 230) scale(.52 .82)"/>
+    <use href="#fir" transform="translate(48 224) scale(.62 1.42)"/><use href="#fir" transform="translate(67 232) scale(.96 2.2)"/>
+    <use href="#fir" transform="translate(29 231) scale(.64 1.05)"/>
+   </g>
+   <path d="M29 229l83-8 44 24 90 2 107-17 98 7 106-27 57 18-113 28-38-4-95 24-143 21-88-36Z" fill="#25434a"/>
+   <path d="M27 244l110 12 121 2 168-15 88 6 103-12-89 22-93-3-96 9-94 21-102 1Z" fill="#e4d8ba"/>
+   <path d="M0 248l94 8m27 40h133m57-10h64m73-18h42m-75 24h80M33 310h179m12 12h102m52-8h175" stroke="#c1bba4" stroke-width="2"/>
+   <path d="M19 352h582M87 361h113m9 0h27m49 0h229m-359 9h180m56 0h62" stroke="#172837" stroke-width="2" stroke-linecap="round"/>
+   <path d="M107 349h97m214 0h109" stroke="#172837" stroke-width="5" stroke-linecap="round"/>
+   <!-- Wheels, crank and chain -->
+   <use href="#rim" x="156" y="236"/><use href="#rim" x="470" y="236"/>
+   <g stroke="#172837" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M283 236l34-33m-12-1h25" stroke-width="7"/>
+    <circle cx="156" cy="236" r="16" fill="#f4e6c9" stroke-width="3"/>
+    <circle cx="156" cy="236" r="11" stroke-width="4"/>
+    <path d="M156 220L283 205a31 31 0 1 1 0 62l-124 15q-9 1-9-10l-7-29q-6-20 13-23Z" stroke-width="3.5"/>
+    <path d="M156 241l-9 17 10 16" stroke-width="8"/>
+    <circle cx="157" cy="275" r="3" fill="#f4e6c9"/>
+    <!-- Cables, seatpost and stem -->
+    <path d="M485 94Q509 130 444 117C398 109 390 138 369 142L281 226M488 86Q444 74 423 144L442 158" stroke-width="2.2"/>
+    <path d="M251 119l-16-55M421 111l-9-35m3 10 37-8" stroke-width="11"/>
+    <path d="M206 57q12 6 71 4l9 3-5 5-41 2-25 5q-12 0-9-19Z" fill="#172837" stroke-width="2"/>
+    <path d="M213 61l19 3" stroke="#f5deb5" stroke-width="2"/>
+    <path d="M216 76q22 8 46-4" stroke-width="3"/>
+    <path d="M450 78l37 4 6-11 7 4-4 17c26 20 8 50-12 48h-20" stroke-width="13"/>
+    <path d="M460 73l-1 11m7-10-1 11m7-10-1 10m7-9-1 9m4 50v10m-6-10v10m-6-10v10" stroke="#636e70" stroke-width="2"/>
+    <path d="M504 86q11 8 16 29" stroke-width="4"/>
+    <!-- Frame with fine dark outlines and bright fork -->
+    <path d="M249 113l-93 123h127m149-99q22 83 38 99" stroke-width="11"/>
+    <path d="M249 113l-93 123h127m149-99q22 83 38 99" stroke="#fb5828" stroke-width="7"/>
+    <path d="M249 113l172-10 11 34-149 99Z" stroke-width="18"/>
+    <path d="M249 113l172-10 11 34-149 99Z" stroke="#ff5727" stroke-width="14"/>
+    <path d="M252 109l163-9m18 41-139 93M254 117l30 108" stroke="#ff9253" stroke-width="2"/>
+    <path d="M244 100l11-3 6 17-11 3Z" fill="#fe5926" stroke-width="2"/>
+    <path d="M445 187l6-2m-4 8 6-2m-4 8 6-2m-197-45 14-4m-12 11 14-4m-12 11 14-4" stroke-width="3.5"/>
+    <path d="M406 99l1 9m-8-9 1 10" stroke="#facc86" stroke-width="4"/>
+    <g transform="translate(283 236)">
+     <circle r="29" fill="#1b2a35" stroke-width="5"/>
+     <circle r="23" stroke="#f1d9b6" stroke-width="7" stroke-dasharray="17 11.9" stroke-linecap="butt"/>
+     <path d="M0 0l-33 35m-13 0h26" stroke-width="9"/>
+     <path d="M-6 4l-23 24m-13 5h14" stroke="#89908b" stroke-width="2"/>
+     <circle r="5" fill="#f4dcc0"/>
+    </g>
+    <circle cx="156" cy="236" r="5" fill="#f3d9ae" stroke-width="3"/>
+    <circle cx="470" cy="236" r="5" fill="#f3d9ae" stroke-width="3"/>
+   </g>
+   <text transform="translate(359 190) rotate(-33.6)" text-anchor="middle" font-size="12" font-weight="900" font-style="italic" letter-spacing="1.2" fill="#172837">DAYMARK</text>
+  </svg>
+ </section>
+ <section class="booking" aria-label="Book a tune-up" tabindex="-1">
+  <div class="sr" role="status" id="status"></div>
+  <div id="message" hidden>
+   <div class="symbol"><svg class="ico" aria-hidden="true"><use href="#date"/></svg></div>
+   <h2 tabindex="-1" id="messageTitle"></h2>
+   <p id="messageText"></p>
+   <button type="button" class="cta" id="retry">Try again</button>
+  </div>
+  <noscript><p>Enable JavaScript to view available times and book your appointment.</p></noscript>
+  <div id="choose" hidden>
+   <div class="row">
+    <h2 tabindex="-1">Select date &amp; time</h2>
+    <div class="progress first"><span>Step 1 of 2</span></div>
+   </div>
+   <p class="notice" role="alert" id="conflict"></p>
+   <div class="calendar">
+    <div class="row">
+     <h3 id="month" aria-live="polite"></h3>
+     <div class="controls">
+      <button type="button" aria-label="Previous available month" id="prev"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" aria-label="Next available month" id="next"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+     </div>
+    </div>
+    <div class="week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <div class="days" role="group" aria-labelledby="month"></div>
+   </div>
+   <div class="row time-row">
+    <h3 id="timeTitle">Available times</h3>
+    <span class="zone">Pune time (IST)</span>
+   </div>
+   <div id="times" role="radiogroup" aria-labelledby="timeTitle" aria-describedby="timeError"></div>
+   <p id="timeError" class="error" role="alert"></p>
+   <button type="button" class="cta" id="continue">Continue <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+  <form hidden id="details" novalidate method="post" action="/api/bookings">
+   <div class="row">
+    <h2 tabindex="-1">Your details</h2>
+    <div class="progress"><span>Step 2 of 2</span></div>
+   </div>
+   <div class="summary">
+    <div><strong id="dateText"></strong><span id="timeText"></span></div>
+    <button type="button" id="change" class="change">Change</button>
+   </div>
+   <div class="field">
+    <label for="name">Full name</label>
+    <input required autocomplete="name" id="name" name="name" maxlength="120" aria-describedby="nameError">
+    <p class="error" id="nameError"></p>
+   </div>
+   <div class="field">
+    <label for="email">Email address</label>
+    <input required autocomplete="email" type="email" id="email" name="email" maxlength="254" aria-describedby="emailError">
+    <p class="error" id="emailError"></p>
+   </div>
+   <p class="notice" id="formError" role="alert"></p>
+   <button type="submit" id="book" class="cta">Confirm booking</button>
+  </form>
+  <div id="confirmed" hidden>
+   <div class="symbol"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div>
+   <h2 tabindex="-1">Booking confirmed</h2>
+   <p>You're booked for a free 30-minute bike tune-up at Daymark, Pune.</p>
+   <div class="summary"><strong id="visit"></strong><span id="when"></span></div>
+   <p>Booking reference</p><strong id="ref"></strong>
+  </div>
+ </section>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const panel = document.querySelector('.booking');
+const days = document.querySelector('.days');
+const format = (options,zone='Asia/Kolkata') =>
+  new Intl.DateTimeFormat('en-US',{timeZone:zone,...options}).format;
+const dateLabel = format({weekday:'long',month:'long',day:'numeric',year:'numeric'});
+const monthLabel = format({month:'long',year:'numeric'});
+const dayNumber = format({day:'numeric'});
+const timeLabel = format({hour:'numeric',minute:'2-digit',hour12:true});
+const views = ['message','choose','details','confirmed'];
+let monthIndex = 0, months = [], dates = new Map(), chosenDay, selected;
+let posting = false, operation, needsCheck = false, lastConflict = '';
+function show(view, focus=true){
+  for (const id of views) $(id).hidden = id !== view;
+  $('status').textContent = $(view).querySelector('h2').textContent;
+  if (focus) {
+    $(view).querySelector('h2').focus({preventScroll:true});
+    if(panel.getBoundingClientRect().top < 0 || panel.getBoundingClientRect().top > innerHeight * .3)
+      panel.scrollIntoView({block:'start'});
+  }
+}
+function message(title, explanation, loading=false, focus=true){
+  $('messageTitle').textContent = title;
+  $('messageText').textContent = explanation;
+  $('retry').hidden = loading;
+  show('message',focus);
+}
+function setSummary(date, time, instant){
+  $(date).textContent = dateLabel(instant);
+  $(time).textContent = timeLabel(instant) + ' to ' + timeLabel(instant+1800000) + ' IST';
+}
+function validText(value){
+  return typeof value === 'string' && !!value.trim();
+}
+function validInstant(value){
+  if(!validText(value) || !/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)$/i.test(value)) return false;
+  const [y,m,d] = value.slice(0,10).split('-').map(Number);
+  return m>=1 && m<=12 && d>=1 && d<=new Date(Date.UTC(y,m,0)).getUTCDate() && Number.isFinite(Date.parse(value));
+}
+function validBooking(item){
+  return item && validText(item.reference) && validText(item.slotId) && validInstant(item.start);
+}
+function confirmVisit(item, focus=true){
+  setSummary('visit','when',Date.parse(item.start));
+  $('ref').textContent = item.reference;
+  $('details').reset();
+  operation = null;
+  show('confirmed',focus);
+}
+// The session cookie identifies the visitor. Never cache personal or time-sensitive reads.
+async function request(path,options={}){
+  const controller = new AbortController();
+  const timer = setTimeout(()=>controller.abort(),12000);
+  try {
+    const response = await fetch('/api/'+path,{
+      cache:'no-store',credentials:'same-origin',signal:controller.signal,redirect:'error',...options
+    });
+    if (!response.ok) throw Object.assign(new Error('Request failed'),{status:response.status});
+    return {status:response.status,data:await response.json()};
+  } finally { clearTimeout(timer); }
+}
+async function current(){
+  const {data} = await request('bookings/current');
+  if (data!==null && !validBooking(data)) throw new Error('Invalid booking');
+  return data;
+}
+function indexSlots(data){
+  const ids = new Set();
+  if(!Array.isArray(data?.slots)) throw new Error('Invalid schedule');
+  const slots = data.slots.map(slot=>{
+    if(!validText(slot?.id) || ids.has(slot.id) || !validInstant(slot.start)) throw new Error('Invalid slot');
+    ids.add(slot.id);
+    return {id:slot.id,instant:Date.parse(slot.start)};
+  }).sort((a,b)=>a.instant-b.instant);
+  dates = new Map();
+  months = [];
+  for(const item of slots){
+    if(item.id===lastConflict) continue;
+    const month = monthLabel(item.instant);
+    if(!dates.has(month)){
+      dates.set(month,new Map());
+      months.push(month);
+    }
+    const monthDates = dates.get(month);
+    const day = Number(dayNumber(item.instant));
+    if(!monthDates.has(day)) monthDates.set(day,[]);
+    monthDates.get(day).push(item);
+  }
+}
+async function load(focus=true){
+  message('Checking availability','Looking up appointments in Pune.',true,false);
+  try {
+    const saved = await current();
+    if(saved){confirmVisit(saved,focus);return;}
+    indexSlots((await request('slots')).data);
+    if(!months.length){
+      message(lastConflict?'That time was just taken':'No times available',
+        'All appointments are booked. Check again later for new times.',false,focus);
+      return;
+    }
+    $('conflict').textContent = lastConflict ? 'That time was just taken. Please choose another appointment.' : '';
+    const previous = months.indexOf($('month').textContent);
+    renderMonth(Math.max(0,previous),chosenDay);
+    show('choose',focus);
+  } catch {
+    message('Couldn’t load appointments',
+      (lastConflict?'That time was taken. ':'')+'Check your connection and try again to see current availability.',false,focus);
+  }
+}
+function renderMonth(index,preferred){
+  monthIndex = index;
+  const month = months[index];
+  const entries = dates.get(month);
+  $('month').textContent = month;
+  $('prev').disabled = index===0;
+  $('next').disabled = index===months.length-1;
+  const first = entries.keys().next().value;
+  const instant = entries.get(first)[0].instant;
+  const year = Number(format({year:'numeric'})(instant));
+  const monthNum = Number(format({month:'numeric'})(instant));
+  const offset = (new Date(Date.UTC(year,monthNum-1,1)).getUTCDay()+6)%7;
+  const count = new Date(Date.UTC(year,monthNum,0)).getUTCDate();
+  days.replaceChildren();
+  for(let day=1;day<=count;day++){
+    const items = entries.get(day);
+    const el = document.createElement(items?'button':'span');
+    el.textContent = String(day);
+    if(day===1) el.style.gridColumnStart = String(1+offset);
+    if(items){
+      el.type = 'button';
+      el.setAttribute('aria-label',dateLabel(items[0].instant));
+      el.addEventListener('click',()=>{if(chosenDay!==day) pick(day);});
+    } else el.setAttribute('aria-hidden','true');
+    days.append(el);
+  }
+  pick(entries.has(preferred)?preferred:first);
+}
+function pick(day){
+  chosenDay = day;
+  selected = null;
+  $('timeError').textContent = '';
+  days.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.textContent===day)));
+  $('times').replaceChildren();
+  const items = dates.get(months[monthIndex]).get(day);
+  for(const slot of items){
+    const label = document.createElement('label');
+    label.className = 'time';
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'time';
+    radio.value = slot.id;
+    radio.addEventListener('change',()=>{
+      selected = slot;
+      $('timeError').textContent = '';
+      $('conflict').textContent = '';
+    });
+    const text = document.createElement('span');
+    text.textContent = timeLabel(slot.instant);
+    label.append(radio,text);
+    $('times').append(label);
+  }
+  $('status').textContent = dateLabel(items[0].instant)+'. '+items.length+' available.';
+}
+$('retry').onclick = ()=>load();
+$('prev').onclick = ()=>{renderMonth(monthIndex-1); if($('prev').disabled) $('next').focus();};
+$('next').onclick = ()=>{renderMonth(monthIndex+1); if($('next').disabled) $('prev').focus();};
+$('continue').onclick = ()=>{
+  if(!selected){
+    $('timeError').textContent = 'Choose a time to continue.';
+    $('times').querySelector('input').focus();
+    return;
+  }
+  setSummary('dateText','timeText',selected.instant);
+  $('formError').textContent = '';
+  show('details');
+};
+$('change').onclick = ()=>{
+  show('choose');
+  $('times').querySelector(':checked')?.focus();
+};
+function mark(field,error){
+  $(field+'Error').textContent = error;
+  $(field).setAttribute('aria-invalid',String(!!error));
+}
+for(const id of ['name','email']) $(id).oninput = ()=>mark(id,'');
+function busy(value){
+  posting = value;
+  for(const id of ['name','email','book','change']) $(id).disabled = value;
+  $('book').textContent = value?'Booking…':'Confirm booking';
+  if(value) $('status').textContent = 'Booking your appointment.';
+}
+function newKey(){
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+}
+// A lost POST response can mean the write already succeeded. Check the session
+// before retrying, and keep the key stable for an unchanged booking request.
+async function reconcile(){
+  const saved = await current();
+  needsCheck = false;
+  if(saved) confirmVisit(saved);
+  return !!saved;
+}
+$('details').onsubmit = async event=>{
+  event.preventDefault();
+  if(posting || !selected || $('details').hidden) return;
+  const name = $('name').value.trim(), email = $('email').value.trim();
+  mark('name',name?'':'Enter your full name.');
+  mark('email',email && $('email').validity.valid && /@[^@\s]+\.[^@\s.]+$/.test(email)?'':'Enter a valid email address.');
+  const invalid = $('details').querySelector('[aria-invalid=true]');
+  if(invalid){invalid.focus();return;}
+  const body = JSON.stringify({slotId:selected.id,name,email});
+  $('formError').textContent = '';
+  busy(true);
+  try {
+    if(needsCheck && await reconcile()) return;
+    if(operation?.body!==body) operation = {body,key:newKey()};
+    needsCheck = true;
+    const {status,data} = await request('bookings',{
+      method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':operation.key},body
+    });
+    if(![200,201].includes(status) || !validBooking(data) ||
+       data.slotId!==selected.id || Date.parse(data.start)!==selected.instant) throw new Error('Invalid response');
+    needsCheck = false;
+    confirmVisit(data);
+  } catch(error){
+    if(error.status===409){
+      needsCheck = false;
+      operation = null;
+      lastConflict = selected.id;
+      await load();
+      return;
+    }
+    if(needsCheck){
+      try { if(await reconcile()) return; } catch { /* Status remains unknown until retry. */ }
+    }
+    $('formError').textContent = needsCheck ?
+      'We couldn’t verify your booking. Try again to check its status before resubmitting.' :
+      'Booking failed. Check your details and try again.';
+    $('status').textContent = '';
+    $('formError').tabIndex = -1;
+    $('formError').focus();
+  } finally { busy(false); }
+};
+window.addEventListener('pageshow',event=>{if(event.persisted && !posting) load(false);});
+load(false);
+</script>
+</body>
+</html>

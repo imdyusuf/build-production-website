@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Book a free 30-minute bicycle tune-up at Daymark, a bicycle repair studio in Pune, India. Choose an available date and time online.">
+<meta name="theme-color" content="#f7f6ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle fill='%23ff632f' cx='16' cy='16' r='16'/%3E%3Cpath stroke='%23172935' stroke-width='4' d='M0 18H32M4 25H28'/%3E%3C/svg%3E">
+<title>Free bike tune-up in Pune | Daymark Bicycle Repair Studio</title>
+<style>
+:root{--ink:#172935;--muted:#556169;--paper:#f7f6ee;--line:#dcded9;--accent:#ff693b;--danger:#a13212}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.45 "Helvetica Neue",Arial,sans-serif}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;background:none}
+button:disabled{cursor:wait;opacity:.7}
+:focus-visible{outline:3px solid #156ea0;outline-offset:4px}
+:focus:not(:focus-visible),[tabindex="-1"]:focus{outline:none}
+svg{display:block;flex:none}
+.icon{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}
+.wrap{max-width:1176px;width:88%;margin:auto}
+header{border-bottom:1px solid #d8dad4}
+header .wrap,.brand,.pair, .row, .facts{display:flex;align-items:center}
+header .wrap,.row{justify-content:space-between}
+header .wrap{min-height:91px}
+.brand{font-size:34px;font-weight:900;letter-spacing:-2px;font-style:italic;gap:10px}
+.brand svg{width:47px}
+.studio{margin-right:auto;margin-left:25px;padding-left:24px;border-left:1px solid #bcc2bf;font-size:15px;letter-spacing:-.2px}
+.pair{gap:8px}
+.location{font-weight:600;font-size:15px}
+main.wrap{display:grid;grid-template-columns: minmax(0,1fr) minmax(458px, .99fr);align-items:center;gap:7%;padding:clamp(38px,6vh,90px) 0;min-height:calc(100svh - 92px)}
+.intro{align-self:center}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(78px,7.5vw,106px);font-weight:750;line-height:.92;letter-spacing:-.063em;margin-left:-.051em}
+h1 span{color:#ed5020}
+.facts{margin:28px 0 0;gap:20px;font-size:18px;letter-spacing:-.3px}
+.facts .pair+.pair{padding-left:20px;border-left:1px solid #bfc4bf}
+.facts .pair{gap:10px}
+.art{width:102%;margin:26px auto 0 -2%;height:auto;overflow:visible}
+.panel{background:#fff;border:1px solid #dddfd8;border-radius:22px;padding:clamp(26px,3vw,41px);min-width:0;box-shadow:0 9px 25px rgba(41,55,37,.05),0 2px 3px rgba(41,55,37,.03)}
+h2{font-size:32px;letter-spacing:-1.45px;line-height:1.15}
+form{margin-top:26px}
+h3,label{font-size:16px;font-weight:600;letter-spacing:-.28px}
+.row{gap:6px;flex-wrap:wrap;margin:22px 0 11px}
+.small{font-size:14px;font-weight:400;color:var(--muted)}
+.pair.small{gap:5px}
+#dates,#times{display:grid;gap:9px}
+#dates{grid-template-columns:repeat(var(--count,5),minmax(0,1fr))}
+#times{grid-template-columns:repeat(3,minmax(0,1fr))}
+#times .choice[aria-pressed=true]{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px;text-decoration-thickness:2px}
+#times .choice:only-child{grid-column:1/-1}
+#times:has(:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel:has(#status:not([hidden])):has(#retry[hidden]){min-height:610px}
+.choice{background:#fff;min-height:47px;border-radius:9px;border:1px solid #c7cfce;display:flex;align-items:center;justify-content:center;gap:3px;font-size:15px;font-weight:500;padding:7px 3px}
+.choice:enabled:hover,.nav:enabled:hover{border-color:var(--ink);background:#f5f5ef}
+.choice[aria-pressed=true],.choice[aria-pressed=true]:hover{background:var(--ink);color:white;border-color:var(--ink);font-weight:bold}
+.day{flex-direction:column;gap:2px;line-height:1.2;min-height:75px}
+.day span{font-size:14px}
+.day b{font-size:23px;letter-spacing:-.7px}
+.day[aria-pressed=true] b{border-bottom:2px solid var(--accent);margin-bottom:-2px}
+.day:only-child{flex-direction:row;gap:10px;min-height:56px}
+.nav{border:1px solid var(--line);border-radius:50%;padding:6px}
+.nav:disabled{cursor:default;opacity:.42}
+hr{margin:26px 0 21px;border:none;border-top:1px solid var(--line)}
+label{display:block;margin:16px 0 7px}
+input{border:1px solid #c7cfce;border-radius:9px;width:100%;padding:13px 15px;line-height:1.35}
+input::placeholder{color:#67737b;opacity:1}
+input[aria-invalid=true]{border-color:var(--danger)}
+.primary{width:100%;display:flex;align-items:center;gap:12px;justify-content:center;min-height:56px;background:var(--accent);border:none;border-radius:10px;margin-top:25px;font-weight:700;font-size:17px;letter-spacing:-.4px}
+.primary:enabled:hover{background:#ff784b}
+.primary .icon{width:24px}
+button:active:enabled{transform:translateY(1px)}
+.error,.notice:not(:empty){font-size:15px;margin-top:8px;color:var(--danger);overflow-wrap:anywhere}
+.notice:not(:empty){padding:13px 16px;background:#fff1e9;border-radius:8px;margin-top:18px}
+#status{margin-top:20px;line-height:1.6;color:var(--muted)}
+#receipt{overflow-wrap:anywhere}
+#receipt .stamp{border-radius:50%;background:var(--accent);display:inline-grid;place-items:center;width:58px;height:58px;font-size:26px;margin-bottom:23px}
+#receipt h2{font-size:37px}
+#receipt p{margin-top:10px}
+#receipt .pair{margin-top:15px;font-weight:bold;font-size:18px;gap:12px}
+#receipt .ref{margin-top:25px;padding:18px;border-radius:9px;background:var(--paper)}
+#receipt strong{font-size:23px;display:block}
+@media(max-width:1080px){
+  .wrap{width:92%}main.wrap{gap:4%;grid-template-columns:minmax(0,1fr) minmax(423px,1.12fr)}
+  .facts{font-size:16px;gap:12px}.facts .pair+.pair{padding-left:12px}
+  .art{margin-top:37px}
+}
+@media(max-width:870px){
+  main.wrap{max-width:580px;display:block;padding:30px 0}
+  header .wrap{max-width:580px;min-height:73px}
+  .brand{font-size:29px;gap:7px}.brand svg{width:38px}
+  .studio{display:none}
+  .intro{position:relative;margin:0 4px 25px}
+  h1{font-size:clamp(48px,10.6vw,66px)}
+  .facts{font-size:15px;margin-top:18px}
+  .art{position:absolute;right:-2px;top:0;width:50%;margin:0}
+  .panel{padding:30px}
+}
+@media(max-width:540px){
+  header .wrap{min-height:68px}.location{font-size:14px;gap:5px}
+  .brand{font-size:27px}.brand svg{width:34px}
+  main.wrap{padding:24px 0}.intro{margin-bottom:20px}
+  h1{font-size:11.8vw}.art{width:48%;top:4px}
+  .facts{font-size:14px;gap:10px;margin-top:13px}.facts .pair{gap:6px}
+  .panel{padding:22px 18px;border-radius:17px}
+  .art{width:46%}
+  h2{font-size:27px;letter-spacing:-1px}
+  form{margin-top:20px}.row{margin:17px 0 9px}
+  .small,.day span{font-size:13px}
+  #dates,#times{gap:6px}.day{min-height:65px}.day b{font-size:20px}
+  hr{margin:20px 0 16px}.choice{font-size:14px}
+  .nav{padding:5px}.nav .icon{width:16px;height:16px}
+  label{margin-top:13px}
+}
+@media(max-width:370px){
+  .panel{padding:20px 14px}.small{font-size:12px}
+  h3{font-size:15px}.choice{font-size:13px}
+  #pager{gap:4px}.day span{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 -3 51 42" fill="#ff6334">
+        <path d="M8 19a21 21 0 0 1 42 0Z M4 22h46l-2 5H2Zm-2 8h44l-6 5H0Z"/>
+      </svg>Daymark
+    </div>
+    <div class="studio">Bicycle Repair Studio</div>
+    <div class="pair location"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Pune, India</div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Free bike<br>tune-up<span>.</span></h1>
+    <div class="facts">
+      <div class="pair"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l4 2"/></svg>30 minutes</div>
+      <div class="pair"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12v9h16v-9M2 8l2-5h16l2 5a3.33 3.33 0 0 1-6.67 0 3.33 3.33 0 0 1-6.66 0A3.33 3.33 0 0 1 2 8ZM9 21v-6h6v6"/></svg>In studio</div>
+    </div>
+    <svg class="art" aria-hidden="true" viewBox="0 0 560 310" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <defs>
+        <g id="spokes" stroke-width=".85">
+          <path d="M0-84 5 0 0 84M-84 0 0 5 84 0"/>
+          <path d="M0-84 5 0 0 84M-84 0 0 5 84 0" transform="rotate(15)"/>
+        </g>
+        <g id="wheel">
+          <circle r="93" stroke-width="10"/>
+          <circle r="86" stroke-width="2.6"/>
+          <use href="#spokes"/><use href="#spokes" transform="rotate(30)"/><use href="#spokes" transform="rotate(60)"/>
+          <circle r="6" fill="currentColor"/>
+          <path d="M0-80v-5" stroke-width="3"/>
+          <path d="M-83-43A94 94 0 0 1-36-87" stroke="#f7f6ee" stroke-width="1.4"/>
+        </g>
+        <path id="bird" d="M0 0q7-3 12 4 3-7 11-8" stroke-width="2.6"/>
+      </defs>
+      <circle cx="309" cy="137" r="126" fill="#ff693b" stroke="none"/>
+      <path fill="#f7f6ee" stroke="none" d="M142 190q52-8 91-11l36-19 16 2 31-8 54 6 14-14 54-10v143H142Z"/>
+      <g stroke-width="1.7">
+        <path d="M19 222h97l37-23 45-6 14-10 23-4 34-19 16 2 31-8 54 6 14-14 54-10 49 27 28 5 25 16"/>
+        <path d="m186 221 47-17 45-2 40-16 35-5 45 10 50-13 17 3 23-5 48 14M234 218l39-6 25-12 47-4 47 9M340 220H113m331 0h87"/>
+        <path d="M15 295h524m-408 6h80m162 0h76M18 246h62m-51 6h12m456-21h43M9 171h53m-27-8h46m-33-11h16"/>
+      </g>
+      <use href="#bird" x="85" y="81"/><use href="#bird" transform="translate(124 60) scale(.7)"/><use href="#bird" transform="translate(119 93) scale(.52)"/>
+      <use href="#wheel" x="133" y="197"/><use href="#wheel" x="423" y="197"/>
+      <g stroke-width="4">
+        <path d="M133 197 222 87l39 127Z" stroke-width="6.5"/>
+        <path d="m217 87 155-6 10 36-121 97-44-127" stroke-width="11"/>
+        <path d="M382 117q20 62 41 80M216 85l-9-30M371 79l-8-28 43-8" stroke-width="8"/>
+        <path d="M387 127l17 43" stroke="#ff693b" stroke-width="3"/>
+        <path d="m207 59-9-9m7 5 19-6"/>
+        <path d="M177 43q14-2 28 1l42 1q8 4-1 6l-53 3q-11-2-16-11Z" fill="currentColor"/>
+        <path d="M406 43c26-4 30 25 10 32l-19 4" stroke-width="9"/>
+        <path d="m422 44 7-7m-4 10q13 24 6 38" stroke-width="5"/>
+        <path d="M366 55q57 0 52 38-6 31-48 14M405 42q-18 0-20 22l-5 18-159 9-46 40" stroke-width="1.7"/>
+        <path d="m225 99 3 10m2 6 2 7M372 90l4 15" stroke="#ff693b" stroke-width="6"/>
+        <path d="M283 81l-5 7m14-8-5 8m14-8-5 8" stroke="#f7f6ee" stroke-width="3"/>
+        <path d="m267 204 24-31 2-13h-8" stroke-width="2.5"/>
+        <path d="m274 160 12-10 24 26-13 11z" fill="#f7f6ee" stroke-width="2.6"/>
+        <path d="m278 154-4-5 3-3 5 4m2 20 11-9" stroke-width="4"/>
+        <path d="M132 185 261 191a23 23 0 0 1-3 46L129 209a12 12 0 0 1 3-24Z" stroke-width="2.5"/>
+        <circle cx="133" cy="197" r="10"/><circle cx="133" cy="197" r="3.8" fill="#f7f6ee"/>
+        <circle cx="261" cy="214" r="20" stroke-width="5"/>
+        <path d="m241 214 40 0m-20 20v-40m-18 45 36-50" stroke-width="6"/>
+        <path d="M231 239h23m13-50h23" stroke-width="5"/>
+        <circle cx="261" cy="214" r="4" fill="#ff693b" stroke-width="2.5"/>
+        <path d="M415 188l6 8" stroke-width="6"/>
+        <circle cx="423" cy="197" r="3.5" fill="#f7f6ee" stroke-width="2.4"/>
+      </g>
+    </svg>
+  </div>
+  <section class="panel" aria-label="Booking">
+    <div id="booking">
+      <h2>Book your visit</h2>
+      <noscript>Enable JavaScript to check times and book your tune-up.</noscript>
+      <p id="status" role="status" hidden></p>
+      <button class="primary" id="retry" type="button" hidden>Try again</button>
+      <form id="form" hidden novalidate method="post">
+        <div class="row">
+          <h3 id="dayLabel">Select a date</h3>
+          <div class="pair" id="pager">
+            <span id="month" class="small" aria-live="polite"></span>
+            <button class="nav" type="button" aria-label="Previous dates" id="prev">
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>
+            </button>
+            <button class="nav" type="button" aria-label="Next dates" id="next">
+              <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="dates" role="group" aria-labelledby="dayLabel"></div>
+        <div class="row">
+          <h3 id="timeLabel">Select a time</h3>
+          <span class="small">Pune time (IST)</span>
+        </div>
+        <div id="times" role="group" aria-labelledby="timeLabel" aria-describedby="timeError"></div>
+        <p id="timeError" role="alert" class="error" hidden></p>
+        <hr>
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" autocomplete="name" placeholder="Your full name" required aria-describedby="nameError">
+        <p id="nameError" role="alert" class="error" hidden></p>
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="emailError">
+        <p id="emailError" role="alert" class="error" hidden></p>
+        <div class="notice" id="notice" role="alert" tabindex="-1"></div>
+        <button class="primary" id="confirm" type="submit"><span>Confirm booking</span>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+    <div id="receipt" hidden>
+      <div class="stamp"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></div>
+      <h2 id="outcome" tabindex="-1"></h2>
+      <p id="message"></p>
+      <hr>
+      <div class="pair"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span id="visitDate"></span></div>
+      <div class="pair"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg><span id="visitTime"></span></div>
+      <div class="ref">Booking reference<strong id="reference"></strong></div>
+    </div>
+  </section>
+</main>
+<script type="module">
+const get = id => document.getElementById(id);
+const form = get('form');
+const name = get('name');
+const email = get('email');
+const submit = get('confirm');
+const retry = get('retry');
+const status = get('status');
+const notice = get('notice');
+const dates = get('dates');
+const times = get('times');
+const format = options => {
+  const formatter = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', ...options });
+  return instant => formatter.format(new Date(instant));
+};
+const calendarDay = format({weekday:'long',month:'long',day:'numeric',year:'numeric'});
+const month = format({month:'long',year:'numeric'});
+const dateNumber = format({day:'numeric'});
+const weekday = format({weekday:'short'});
+const clock = format({hour:'numeric',minute:'2-digit',hour12:true});
+const nonempty = value => typeof value === 'string' && value.trim().length > 0;
+const instant = value => nonempty(value) && /T.*(Z|[+-]\d\d:?\d\d)$/i.test(value) && Number.isFinite(Date.parse(value));
+const validBooking = data => nonempty(data?.slotId) && nonempty(data.reference) && instant(data.start);
+let pages = [], pageIndex = 0, selected = null, busy = false;
+let retryAction = null;
+let activeRequest;
+const storageKey = 'daymark.pending';
+let pending;
+// Persist only an opaque key and a request fingerprint to recognize a retry after reload.
+try { pending = JSON.parse(sessionStorage.getItem(storageKey)); } catch {}
+function remember(value) {
+  pending = value;
+  try {
+    if (value) sessionStorage.setItem(storageKey,JSON.stringify(value));
+    else sessionStorage.removeItem(storageKey);
+  } catch {}
+}
+async function identify(slot, body) {
+  if (activeRequest?.body === body && pending) return pending.key;
+  const key = crypto.randomUUID?.() || Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+  if (crypto.subtle) {
+    const fingerprint = async salt => {
+      const bytes = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt + body));
+      return Array.from(new Uint8Array(bytes)).join('.');
+    };
+    if (nonempty(pending?.key) && pending.fingerprint === await fingerprint(pending.key)) {
+      activeRequest = {body};
+      return pending.key;
+    }
+    remember({key,slotId:slot.id,start:slot.start,fingerprint:await fingerprint(key)});
+  } else {
+    remember({key,slotId:slot.id,start:slot.start});
+  }
+  activeRequest = {body};
+  return key;
+}
+async function request(path, options) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  try {
+    const response = await fetch('/api/' + path, {cache:'no-store', credentials:'same-origin',
+      signal:controller.signal, ...options});
+    let data;
+    try {data = await response.json();} catch {}
+    return {code:response.status,data};
+  } finally { clearTimeout(timeout); }
+}
+async function current() {
+  const {code,data} = await request('bookings/current');
+  if (code !== 200 || !(data === null || validBooking(data))) throw Error('Invalid booking status');
+  return data;
+}
+function showBooking(booking, focus) {
+  const mismatch = pending && (pending.slotId !== booking.slotId || +new Date(pending.start) !== +new Date(booking.start));
+  get('outcome').textContent = mismatch ? 'Existing appointment' : 'Booking confirmed';
+  get('message').textContent = mismatch ?
+    'Your current booking differs from the time you selected. Check the details below.' :
+    'See you at Daymark Bicycle Repair Studio in Pune. Keep this reference for your visit.';
+  get('visitDate').textContent = calendarDay(booking.start);
+  get('visitTime').textContent = clock(booking.start) + ' IST (Pune time)';
+  get('reference').textContent = booking.reference;
+  get('booking').hidden = true;
+  get('receipt').hidden = false;
+  form.reset();
+  remember(null);
+  activeRequest = null;
+  if (focus) get('outcome').focus();
+}
+function message(text, action, label='Try again') {
+  form.hidden = true;
+  status.textContent = text;
+  status.hidden = false;
+  retryAction = action;
+  retry.hidden = !action;
+  retry.textContent = label;
+  if (action) retry.focus();
+}
+retry.onclick = () => retryAction?.();
+
+function buildCalendar(data) {
+  const ids = new Set();
+  if (!Array.isArray(data?.slots)) throw Error('Invalid availability');
+  for (const item of data.slots) {
+    if (!nonempty(item?.id) || ids.has(item.id) || !instant(item.start)) throw Error('Invalid time');
+    ids.add(item.id);
+  }
+  const calendar = [];
+  for (const slot of data.slots.sort((a,b) => Date.parse(a.start)-Date.parse(b.start))) {
+    let page = calendar.at(-1);
+    if (!page || month(page[0][0].start) !== month(slot.start) ||
+        (page.length === 5 && calendarDay(page.at(-1)[0].start) !== calendarDay(slot.start))) {
+      page = [];
+      calendar.push(page);
+    }
+    if (!page.length || calendarDay(page.at(-1)[0].start) !== calendarDay(slot.start)) page.push([]);
+    page.at(-1).push(slot);
+  }
+  return calendar;
+}
+function choice(group, choose) {
+  const button = document.createElement('button');
+  button.className = 'choice';
+  button.type = 'button';
+  button.setAttribute('aria-pressed','false');
+  button.onclick = () => {
+    for (const item of group.children) item.setAttribute('aria-pressed',String(item === button));
+    choose();
+  };
+  group.append(button);
+  return button;
+}
+function setError(id, text='') {
+  const el = get(id+'Error');
+  el.textContent = text;
+  el.hidden = !text;
+  if (id !== 'time') get(id).setAttribute('aria-invalid',String(!!text));
+}
+function selectDay(slots) {
+  selected = null;
+  setError('time');
+  times.replaceChildren();
+  for (const slot of slots) {
+    const button = choice(times,() => {
+      selected = slot;
+      notice.textContent = '';
+      setError('time');
+    });
+    button.textContent = clock(slot.start);
+  }
+}
+function renderPage(index) {
+  pageIndex = index;
+  const page = pages[index];
+  get('month').textContent = month(page[0][0].start);
+  get('prev').hidden = get('next').hidden = pages.length === 1;
+  get('prev').disabled = index === 0;
+  get('next').disabled = index === pages.length-1;
+  dates.replaceChildren();
+  dates.style.setProperty('--count', page.length);
+  for (const day of page) {
+    const date = day[0].start;
+    const button = choice(dates, () => { if (!selected || !day.includes(selected)) selectDay(day); });
+    button.classList.add('day');
+    button.setAttribute('aria-describedby','month');
+    const short = document.createElement('span');
+    const number = document.createElement('b');
+    short.textContent = weekday(date);
+    number.textContent = dateNumber(date);
+    button.append(short,' ',number);
+  }
+  dates.firstChild.click();
+}
+get('next').onclick = () => {renderPage(pageIndex+1);dates.firstChild.focus();};
+get('prev').onclick = () => {renderPage(pageIndex-1);dates.firstChild.focus();};
+
+async function load(focus=false, conflict=false) {
+  message('Checking your booking…');
+  let existing;
+  try {
+    existing = await current();
+  } catch {
+    message('We couldn’t check your booking. Check your connection and try again.',() => load(true,conflict),'Check booking status');
+    return;
+  }
+  if (existing) return showBooking(existing,focus);
+  if (conflict) remember(null);
+  const prefix = conflict ? 'That time was just taken. ' : '';
+  message(prefix+'Checking available times…');
+  try {
+    const {code,data} = await request('slots');
+    if (code !== 200) throw Error('Availability unavailable');
+    pages = buildCalendar(data);
+  } catch {
+    message(prefix+'We couldn’t load available times. Please try again.',() => load(true,conflict));
+    return;
+  }
+  if (!pages.length) {
+    message(prefix+'No appointments are available right now. Please check back later.',() => load(true),'Refresh availability');
+    return;
+  }
+  status.hidden = true;
+  form.hidden = false;
+  // Release controls before selecting the first available day.
+  lock(false);
+  renderPage(0);
+  notice.textContent = conflict ? prefix+'Choose another time.' :
+    pending ? 'We found no current booking. Choose a time and enter your details to try again.' : '';
+  if (focus) (notice.textContent ? notice : dates.firstChild).focus();
+}
+function lock(locked) {
+  busy = locked;
+  for (const el of form.elements) {
+    if (!el.classList.contains('nav')) el.disabled = locked;
+  }
+  get('prev').disabled = locked || pageIndex === 0;
+  get('next').disabled = locked || pageIndex === pages.length-1;
+  submit.querySelector('span').textContent = locked ? 'Checking booking…' : 'Confirm booking';
+  form.setAttribute('aria-busy',String(locked));
+}
+function validate() {
+  const missing = !name.value.trim();
+  const invalid = !email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+  setError('time', selected ? '' : 'Select a time for your visit.');
+  setError('name',missing ? 'Enter your full name.' : '');
+  setError('email',invalid ? 'Enter a valid email address.' : '');
+  if (!selected) times.firstChild.focus();
+  else if (missing) name.focus();
+  else if (invalid) email.focus();
+  return selected && !missing && !invalid;
+}
+for (const el of [name,email]) el.oninput = () => setError(el.id);
+async function reconcile(reason) {
+  message('Checking whether your appointment was booked…');
+  let saved;
+  try {
+    saved = await current();
+  } catch {
+    message('Your booking status is unclear. Check again before submitting another request.',() => reconcile(reason),'Check booking status');
+    return;
+  }
+  if (saved) return showBooking(saved,true);
+  status.hidden = true;
+  form.hidden = false;
+  lock(false);
+  notice.textContent = reason + ' No booking was found. Check your details and try again.';
+  notice.focus();
+}
+form.onsubmit = async event => {
+  event.preventDefault();
+  if (busy || !validate()) return;
+  notice.textContent = '';
+  lock(true);
+  const body = JSON.stringify({slotId:selected.id,name:name.value.trim(),email:email.value.trim()});
+  let result;
+  try {
+    const key = await identify(selected,body);
+    result = await request('bookings',{method:'POST',body,keepalive:true,
+      headers:{'Content-Type':'application/json','Idempotency-Key':key}});
+  } catch {
+    return reconcile('The connection was interrupted.');
+  }
+  const {code,data} = result;
+  if (code === 409) return load(true,true);
+  if ((code === 201 || code === 200) && validBooking(data) &&
+      data.slotId === selected.id && Date.parse(data.start) === Date.parse(selected.start)) {
+    return showBooking(data,true);
+  }
+  return reconcile(code >= 400 && nonempty(data?.error) ? data.error : 'We couldn’t verify your request.');
+};
+window.addEventListener('pageshow',event => { if (event.persisted) location.reload(); });
+load();
+</script>
+</body>
+</html>

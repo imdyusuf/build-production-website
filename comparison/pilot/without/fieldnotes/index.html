@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f7ef">
+<title>Weekend walks · Fieldnotes</title>
+<style>
+:root {
+  --paper: #f8f7ef;
+  --ink: #18392e;
+  --body: #46584e;
+  --rust: #ae4023;
+  --poppy: #db542f;
+  --line: #c5ccbd;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { margin:0; color:var(--ink); background:var(--paper); font-family:Arial,Helvetica,sans-serif; -webkit-font-smoothing:antialiased }
+h1,h2,p { margin:0 }
+button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; touch-action:manipulation }
+:focus-visible { outline:3px solid #165bd8; outline-offset:4px }
+svg { display:block; flex-shrink:0 }
+.wrap { width:min(86%,1250px); margin-inline:auto }
+.sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0 }
+header { display:flex; align-items:center; justify-content:space-between; min-height:99px; border-bottom:1px solid var(--line) }
+.brand { display:inline-flex; align-items:center; gap:10px; font:italic 700 38px/1 var(--serif); letter-spacing:-2.1px }
+.brand svg { width:50px; height:auto }
+.filters { display:flex; align-items:center; gap:36px }
+.filters button { display:inline-flex; align-items:center; gap:8px; position:relative; font-weight:600; font-size:16px; min-height:46px }
+.filters button[aria-pressed=true]::after { content:''; position:absolute; bottom:0; width:100%; height:2px; background:var(--poppy) }
+.filters button:hover { color:var(--rust) }
+.filters svg { width:18px; height:20px }
+.count { font:600 13px/23px Arial,sans-serif; min-width:23px; text-align:center; border-radius:50%; background:#e1e5d8 }
+.count.has-saved { color:white; background:var(--ink) }
+.intro { position:relative; padding:57px 0 43px; isolation:isolate }
+.issue { display:flex; align-items:center; gap:12px; color:var(--rust); font:700 13px/1.2 "Courier New",monospace; text-transform:uppercase; letter-spacing:1.7px }
+.issue::before { content:''; width:28px; height:2px; background:var(--poppy) }
+h1 { font:400 clamp(54px,6.7vw,100px)/1 var(--serif); letter-spacing:-.055em; margin:15px 0 0 -.04em }
+h1 i { font-weight:400 }
+.map { position:absolute; top:0; bottom:0; right:0; height:100%; width:min(44%,525px); z-index:-1 }
+.walks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px clamp(24px,2.1vw,32px) }
+article { position:relative; display:flex; flex-direction:column }
+.landscape { display:block; width:100%; height:auto; border-radius:4px; background:#dde1d6 }
+.bookmark { position:absolute; top:16px; right:16px; display:grid; place-items:center; width:46px; height:46px; color:var(--ink); background:var(--paper); border-radius:50%; box-shadow:0 1px 4px #16250e24; transition:transform .15s ease,background .15s }
+.bookmark svg { width:22px; height:22px }
+.bookmark[data-saved=true] { background:var(--ink); color:var(--paper) }
+.bookmark[data-saved=true] svg { fill:currentColor }
+.bookmark:focus-visible { box-shadow:0 0 0 7px white }
+@media (hover:hover) { .bookmark:hover { transform:scale(1.08) } }
+.bookmark:active { transform:scale(.95) }
+h2 { font:400 clamp(34px,3.1vw,48px)/1.1 var(--serif); letter-spacing:-.045em; margin:22px 0 12px }
+article p { font-size:clamp(16px,1.21vw,18px); line-height:1.56; color:var(--body); text-wrap:pretty; flex-grow:1 }
+.meta { display:flex; align-items:center; gap:clamp(12px,1.2vw,20px); margin:18px 0 0; font:600 14px/1.4 Arial,sans-serif }
+.meta span { display:flex; align-items:center; gap:7px; white-space:nowrap }
+.meta svg { width:18px; height:18px; color:var(--rust) }
+.footer { display:flex; align-items:center; justify-content:center; gap:21px; padding:66px 0 42px; color:#738374 }
+.footer::before,.footer::after { content:''; height:1px; flex:1; background:var(--line) }
+.empty { max-width:540px; margin:24px auto; text-align:center; padding:34px 16px }
+.empty svg { margin:auto; width:35px; height:35px }
+.empty h2 { font-size:34px }
+.empty p { color:var(--body); line-height:1.55 }
+.action { background:var(--ink); color:var(--paper); font-weight:bold; padding:13px 22px; border-radius:4px; min-height:46px }
+.empty .action { margin-top:24px }
+.notice { display:flex; align-items:center; justify-content:space-between; gap:18px; border:1px solid #cb7e5b; border-radius:4px; background:#fce9d9; padding:14px 18px; color:#662706; margin:0 0 20px; line-height:1.5; flex-wrap:wrap }
+@media (max-width:1100px) {
+  .wrap { width:90% }
+  .intro { padding:43px 0 36px }
+  .meta { font-size:13px; gap:12px }
+  .meta span { gap:5px }
+}
+@media (max-width:930px) {
+  .walks { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  header { min-height:84px }
+  .footer { padding-top:45px }
+}
+@media (max-width:660px) {
+  .wrap { width:calc(100% - 40px); max-width:480px }
+  header { min-height:75px }
+  .brand { font-size:29px; gap:6px; letter-spacing:-1.5px }
+  .brand svg { width:35px }
+  .filters { gap:17px }
+  .filters button { font-size:14px; gap:5px; min-height:44px }
+  .filters svg { display:none }
+  .count { font-size:12px; line-height:20px; min-width:20px }
+  .intro { padding:34px 0 29px }
+  h1 { font-size:clamp(41px,12.2vw,64px); margin-top:12px }
+  .issue { font-size:11px; gap:8px; letter-spacing:1.4px }
+  .issue::before { width:19px }
+  .map { display:none }
+  .walks { grid-template-columns:1fr; gap:34px }
+  .bookmark { inset:13px 13px auto auto }
+  h2 { font-size:37px; margin:17px 0 9px }
+  .meta { margin-top:14px; gap:17px; font-size:14px }
+  article p { font-size:16px; line-height:1.5 }
+  .notice { font-size:15px }
+}
+@media (max-width:365px) {
+  .wrap { width:calc(100% - 32px) }
+  .filters { gap:12px }
+  .filters button { font-size:13px }
+  .brand { font-size:26px }
+  .brand svg { width:29px }
+  .meta { font-size:13px; gap:12px }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none!important } }
+</style>
+</head>
+<body>
+<svg class="sr" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M6 3.25H18Q19 3.25 19 4.25V21L12 16.6L5 21V4.25Q5 3.25 6 3.25Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="route" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18h10a3 3 0 0 0 0-6h-11a3 3 0 0 1 0-6h10"/></g></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="1.85"/><path stroke="currentColor" stroke-width="1.85" stroke-linecap="round" fill="none" d="M12 6.5V12l3.5 2.5"/></symbol>
+  <symbol id="mountain" viewBox="0 0 24 24"><path d="M1 19L10 4l9 15H1ZM14 10l2.5-4L23 19h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"/></symbol>
+  <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <g id="grain"><rect x="0" y="0" width="600" height="438" filter="url(#paper)" opacity=".32" style="mix-blend-mode:soft-light"/></g>
+</defs>
+</svg>
+<header class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 57 46" aria-hidden="true"><circle fill="#db542f" cx="40.5" cy="11.5" r="9"/><path fill="currentColor" d="M18 0 8 19l5-2L3 31l7-2L0 41l16-2v6h4v-6l14 2-9-12 7 2-10-14 5 2zM37 18l-5 10 4-1-5 6 6 9 3-2v4h3v-4l13 2-9-10 5 1-8-9 4 1-7-12z"/></svg>
+    Fieldnotes
+  </div>
+  <div role="group" aria-label="Filter walks" class="filters">
+    <button id="all" aria-pressed="true">All walks</button>
+    <button id="saved" aria-pressed="false"><svg fill="none" aria-hidden="true"><use href="#flag"/></svg>Saved <span class="count">0</span></button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <p class="issue">Trail journal &nbsp;/&nbsp; Vol. 01</p>
+    <h1><span id="title">Weekend</span> <i>walks</i></h1>
+    <svg viewBox="0 0 530 210" preserveAspectRatio="xMaxYMid meet" class="map" aria-hidden="true">
+      <defs>
+        <linearGradient id="fade"><stop stop-color="#f8f7ef"/><stop offset=".34" stop-color="#f8f7ef" stop-opacity=".12"/><stop offset=".8" stop-color="#f8f7ef" stop-opacity=".05"/><stop offset="1" stop-color="#f8f7ef"/></linearGradient>
+      </defs>
+      <g id="contours" fill="none" stroke="#c8cdbb" stroke-width="1"/>
+      <path d="M0 0H530V210H0z" fill="url(#fade)"/>
+      <g fill="none" stroke="#c04f2c" stroke-linecap="round" stroke-width="2.5">
+        <path d="M115 148C135 121 180 173 210 133S147 79 219 69 242 120 320 110Q368 104 385 60" stroke-dasharray="5 7"/>
+        <circle cx="115" cy="148" r="6" fill="#f8f7ef"/>
+        <path d="M378 48l14 14m0-14-14 14"/>
+      </g>
+      <g transform="translate(483 122)" fill="none" stroke="currentColor">
+        <circle r="26" stroke-width="1" opacity=".6"/><path d="M0-32V32M-32 0H32" opacity=".65"/>
+        <path d="M0-24L6 0 0 24-6 0Z" fill="#f8f7ef"/><path d="M0-24L6 0 0 24Z" fill="currentColor"/>
+        <text y="-39" text-anchor="middle" font-family="Georgia,serif" font-size="15" stroke="none" fill="currentColor">N</text>
+      </g>
+    </svg>
+  </div>
+  <div class="notice" hidden>
+    <p role="alert"></p>
+    <button class="action" id="retry">Retry</button>
+  </div>
+  <div class="walks">
+    <article data-slug="mist">
+      <svg class="landscape" viewBox="0 0 600 438" role="img" aria-label="A footpath weaving between firs above a misty blue valley">
+        <defs>
+          <linearGradient id="mistSky" x2="0" y2="1"><stop stop-color="#9dbab5"/><stop offset=".55" stop-color="#fff0ce"/></linearGradient>
+          <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#fff6df" stop-opacity="0"/><stop offset=".8" stop-color="#f1ebd7" stop-opacity=".85"/><stop offset="1" stop-color="#fff6df" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path fill="url(#mistSky)" d="M0 0h600v438H0Z"/>
+        <circle cx="355" cy="99" r="53" fill="#fff4cc"/>
+        <path fill="#83a9a7" d="M0 93Q58 108 81 121L123 119 179 145 223 150 291 173 351 151 410 143 485 117 532 110 600 70V438H0Z"/>
+        <g id="mistFar"/>
+        <path fill="url(#haze)" d="M0 111h600v165H0Z"/>
+        <g id="mistMiddle"/>
+        <g fill="#f9ecd0" opacity=".5">
+          <path d="M-10 186Q95 173 228 208L402 217 189 219 252 231 31 222ZM169 252L304 229 417 224 577 205Q517 231 421 238Z"/>
+        </g>
+        <path fill="url(#haze)" d="M0 177h600v137H0Z"/>
+        <g id="mistNear"/>
+        <path fill="#47746a" d="M0 295L136 277 266 308 330 307 441 335 600 290V438H0Z"/>
+        <path fill="#afae71" d="M0 316Q171 296 303 329T600 347V438H0Z"/>
+        <path fill="#e8c790" d="M345 317Q267 327 315 339T332 368Q252 389 302 403L402 438H232Q181 389 296 361T310 344Q261 325 345 317"/>
+        <g id="mistGround"/>
+        <path fill="#163f36" d="M0 262Q121 324 177 325L130 331 212 361 158 361 250 386Q182 424 232 438H0ZM600 256L513 308 401 334 468 334 359 365 411 365 315 398 423 438H600Z"/>
+        <g id="mistFront"/>
+        <use href="#grain"/>
+      </svg>
+      <h2>Mist Trail</h2>
+      <button class="bookmark" aria-label="Save Mist Trail"><svg aria-hidden="true" fill="none"><use href="#flag"/></svg></button>
+      <p>Follow a ribbon of soft pine needles above the valley, where morning fog gathers in the firs.</p>
+      <div class="meta">
+        <span><svg aria-hidden="true"><use href="#route"/></svg>3.2 mi</span>
+        <span><svg aria-hidden="true"><use href="#clock"/></svg>1h 30m</span>
+        <span><svg aria-hidden="true"><use href="#mountain"/></svg>Easy</span>
+      </div>
+    </article>
+    <article data-slug="ridge">
+      <svg class="landscape" viewBox="0 0 600 438" role="img" aria-label="Sunlit ochre peaks and a switchback on a golden ridge">
+        <defs><linearGradient id="ridgeSky" x2="0" y2="1"><stop stop-color="#e79765"/><stop offset=".5" stop-color="#ffe8af"/></linearGradient></defs>
+        <path fill="url(#ridgeSky)" d="M0 0h600v438H0Z"/>
+        <circle fill="#fff1bf" cx="187" cy="104" r="57"/>
+        <g fill="#ffe6b6" opacity=".8">
+          <path d="M-5 63L73 59 104 68 157 72 52 74-5 83ZM373 51L451 46 467 41 571 32 600 56 495 50ZM50 121L138 110 185 111 275 120Z"/>
+        </g>
+        <path fill="#e59969" d="M0 109L37 122 91 116 120 142 147 149 182 169 234 152 259 165 304 123 349 138 408 114 443 121 509 81 565 107 600 81V438H0Z"/>
+        <path fill="#bd6645" d="M0 109L46 128 89 159 126 165 227 208 254 177 282 166 309 136 325 132 355 95 369 102 388 70 430 111 451 119 478 155 535 168 569 198 600 185V438H0Z"/>
+        <path fill="#ffd593" d="M124 249L210 204 246 186 282 166 309 136 325 132 355 95 369 102 388 70 354 147 366 144 308 201 313 173 292 200 239 221 278 181Z"/>
+        <path fill="#fff0bf" d="M309 136L325 132 355 95 369 102 388 70 375 108 360 122 344 117 321 146Z"/>
+        <path fill="#833f37" d="M388 70L430 111 451 119 478 155 535 168 569 198 600 185 600 260 537 243 493 209 477 183 448 170 444 150 425 142 432 172 390 121 403 123Z"/>
+        <path fill="#994533" d="M0 150L44 181 106 188 142 210 181 211 242 247 335 226 395 173 424 186 461 178 501 208 546 219 600 194V438H0Z"/>
+        <path fill="#e57e41" d="M82 288L235 240 297 229 341 213 395 173 358 218 366 211 323 255Z"/>
+        <path fill="#77382e" d="M0 169Q98 201 178 255L253 274 340 263 383 252 462 225 513 235 600 209V438H0Z"/>
+        <g id="ridgeFar"/>
+        <path fill="#eab04f" d="M0 287L127 271 252 286 361 257 421 251 600 228V438H0Z"/>
+        <path fill="#c06732" d="M19 367L144 304 234 302 147 327 326 301 522 263 600 277V438H0Z"/>
+        <path fill="#f7d48c" d="M418 251C320 273 310 276 378 284S409 306 320 329C257 344 277 350 331 364Q398 381 264 438H139Q350 390 287 369C200 341 266 328 305 320C421 294 398 294 355 288S291 278 418 251Z"/>
+        <g id="ridgeGround"/>
+        <path fill="#4f3e30" d="M600 296L474 340 330 348 389 364 356 390 280 438H600ZM0 272L116 302 236 350 184 358 248 373 198 403 93 438H0Z"/>
+        <g id="ridgeNear"/>
+        <g fill="none" stroke="#523426" stroke-width="3.4" stroke-linecap="round">
+          <path d="M86 82q8 0 13 7 4-9 13-10M122 64q6 0 10 5 3-6 9-7M82 49q5 0 8 4 4-6 9-6"/>
+        </g>
+        <use href="#grain"/>
+      </svg>
+      <h2>Ridge Loop</h2>
+      <button class="bookmark" aria-label="Save Ridge Loop"><svg aria-hidden="true" fill="none"><use href="#flag"/></svg></button>
+      <p>Climb through golden grass to a windswept spine, with a new peak at every turn.</p>
+      <div class="meta">
+        <span><svg aria-hidden="true"><use href="#route"/></svg>5.4 mi</span>
+        <span><svg aria-hidden="true"><use href="#clock"/></svg>3h 15m</span>
+        <span><svg aria-hidden="true"><use href="#mountain"/></svg>Moderate</span>
+      </div>
+    </article>
+    <article data-slug="fern">
+      <svg class="landscape" viewBox="0 0 600 438" role="img" aria-label="A pale green creek under an arch of trees and bright fern fronds">
+        <defs><linearGradient id="greenSky" x2="0" y2="1"><stop stop-color="#f8e8a8"/><stop offset=".68" stop-color="#b2bd6e"/></linearGradient></defs>
+        <path fill="url(#greenSky)" d="M0 0h600v438H0Z"/>
+        <g id="fernFar"/>
+        <path fill="#84994c" d="M0 150Q150 196 280 235L362 224 600 135V438H0Z"/>
+        <g id="fernMiddle"/>
+        <path fill="#557335" d="M0 139L90 190 207 211 271 243 390 239 600 151V438H0Z"/>
+        <path fill="#b7bb55" d="M0 189L214 243 313 251 409 224 600 206V438H0Z"/>
+        <path fill="#335b34" d="M0 137L106 196 195 225 250 252 184 245 242 265 191 269 292 308 0 392ZM600 99L430 211 348 242 422 235 381 260 479 239 362 311 600 265Z"/>
+        <g id="fernGround"/>
+        <path fill="#88b3a0" d="M310 242Q258 255 325 267T281 299T291 363T335 438H136Q318 406 253 376T250 291T310 268Q257 255 310 242Z"/>
+        <path fill="#e6e6ac" d="M310 242Q258 255 325 267T281 299T291 363T335 438H297Q344 415 274 360T269 298Q369 280 318 270T310 242Z"/>
+        <g id="water"/>
+        <path fill="#fff6b2" opacity=".24" d="M305 0H363L218 232 188 221ZM259 0H280L122 256 92 251ZM371 0H397L286 172Z"/>
+        <g id="fernNear"/>
+        <path fill="#153e2c" d="M0 225L115 267 216 300 156 317 186 356 242 379 234 402 157 438H0ZM600 215L458 253 357 331 303 345 389 397 354 438H600Z"/>
+        <g id="ferns"/>
+        <use href="#grain"/>
+      </svg>
+      <h2>Fern Hollow</h2>
+      <button class="bookmark" aria-label="Save Fern Hollow"><svg aria-hidden="true" fill="none"><use href="#flag"/></svg></button>
+      <p>Wander beside a clear, shallow creek through a cool hollow of moss and unfurling ferns.</p>
+      <div class="meta">
+        <span><svg aria-hidden="true"><use href="#route"/></svg>2.1 mi</span>
+        <span><svg aria-hidden="true"><use href="#clock"/></svg>1h</span>
+        <span><svg aria-hidden="true"><use href="#mountain"/></svg>Easy</span>
+      </div>
+    </article>
+  </div>
+  <div class="empty" hidden>
+    <svg aria-hidden="true" fill="none"><use href="#flag"/></svg>
+    <h2>No saved walks yet</h2>
+    <p>Use the bookmark on a walk to save it here.</p>
+    <button class="action" id="browse">Browse all walks</button>
+  </div>
+  <div class="sr" role="status" id="status"></div>
+</main>
+<footer aria-hidden="true" class="wrap footer">
+  <svg viewBox="0 0 60 24" width="57" height="23">
+    <path d="M1 22L17 6 23 12 34 1 46 14 50 10 59 22M14 21L24 11M46 14L41 19M28 8l4 3 3-4 5 2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </svg>
+</footer>
+<script>
+'use strict';
+const select = selector => document.querySelector(selector);
+const articles = [...document.querySelectorAll('article')];
+const names = new Map(articles.map(article => [article.dataset.slug,article.querySelector('h2').textContent]));
+const all = select('#all'), saved = select('#saved'), retry = select('#retry');
+const notice = select('.notice'), statusText = select('#status');
+let selection = new Set(), savedOnly = false, pending = null;
+
+function render() {
+  const count = select('.count');
+  count.textContent = selection.size;
+  count.classList.toggle('has-saved',selection.size>0);
+  all.setAttribute('aria-pressed',!savedOnly);
+  saved.setAttribute('aria-pressed',savedOnly);
+  select('#title').textContent = savedOnly ? 'Saved' : 'Weekend';
+  select('.empty').hidden = !savedOnly || selection.size>0;
+  for (const article of articles) {
+    const slug = article.dataset.slug;
+    const button = article.querySelector('button');
+    const on = selection.has(slug);
+    article.hidden = savedOnly && !on;
+    button.dataset.saved = on;
+    button.setAttribute('aria-label',(on ? 'Remove ' : 'Save ')+names.get(slug));
+  }
+}
+function filter(showSaved) {
+  savedOnly = showSaved;
+  render();
+  const total = showSaved ? selection.size : articles.length;
+  statusText.textContent = 'Showing '+total+(showSaved?' saved':'')+(total===1?' walk':' walks')+'.';
+}
+all.onclick = () => filter(false);
+saved.onclick = () => filter(true);
+select('#browse').onclick = () => { filter(false); all.focus(); };
+
+function readSelection() {
+  const data = JSON.parse(localStorage.getItem('walks') || '[]');
+  return new Set(Array.isArray(data) ? data.filter(slug => names.has(slug)) : []);
+}
+function showError(change, text) {
+  pending = change;
+  notice.hidden = false;
+  notice.querySelector('p').textContent = text;
+  if (change) retry.focus();
+}
+function clearError() {
+  pending = null;
+  notice.hidden = true;
+  notice.querySelector('p').textContent = '';
+}
+function loadSelection() {
+  try {
+    selection = readSelection();
+    clearError();
+  } catch {
+    showError(null,'Could not read your walks. Allow site storage, then retry.');
+  }
+  render();
+}
+function commit(change) {
+  const {slug, add} = change;
+  const name = names.get(slug);
+  // Merge with the latest stored set. Only commit to the screen after the write succeeds.
+  let next;
+  try {
+    next = readSelection();
+    if (add) next.add(slug);
+    else next.delete(slug);
+    localStorage.setItem('walks',JSON.stringify([...next]));
+  } catch {
+    showError(change,'Could not '+(add ? 'save ' : 'remove ')+name+'. Check site storage or free up space, then retry.');
+    return;
+  }
+  selection = next;
+  clearError();
+  render();
+  statusText.textContent = name+(add?' saved.':' removed from saved walks.');
+  const original = articles.find(article => article.dataset.slug === slug);
+  const focusTarget = original.hidden ? select('article:not([hidden]) button') || select('#browse') : original.querySelector('button');
+  focusTarget.focus();
+}
+for (const article of articles) {
+  const slug = article.dataset.slug;
+  article.querySelector('button').onclick = () => commit({slug,add:!selection.has(slug)});
+}
+retry.onclick = () => {
+  if (pending) commit(pending);
+  else {
+    loadSelection();
+    if (notice.hidden) {
+      statusText.textContent = 'Walks loaded.';
+      (savedOnly ? saved : all).focus();
+    }
+  }
+};
+window.addEventListener('storage', event => {
+  if (!pending && (event.key === 'walks' || event.key === null)) loadSelection();
+});
+loadSelection();
+</script>
+<script>
+// Seeded pen strokes give each print consistent silhouettes at every size.
+(() => {
+let state = 7597;
+const rnd = () => (state = (Math.imul(1664525,state)+1013904223) >>> 0)/4294967296;
+const round = Math.round;
+function path(group,d,fill,stroke,width) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg','path');
+  node.setAttribute('d',d);
+  node.setAttribute('fill',fill);
+  if (stroke) {
+    node.setAttribute('stroke',stroke);
+    node.setAttribute('stroke-width',width);
+  }
+  document.getElementById(group).appendChild(node);
+}
+// A topographic pattern of nested contours.
+for (let i=0;i<48;i++) {
+  const x=i*10;
+  const top=x-46+Math.sin(i*.18)*30, mid=x+17*Math.sin(i*.15);
+  path('contours','M'+top+' -14 C'+(top+93)+' 18 '+(mid+8)+' 40 '+mid+' 62 S'+(mid-32)+' 86 '+(mid-18)+' 118 S'+(x+138)+' 167 '+(x+98)+' 225','none');
+}
+// A trunk and alternating clusters of swept boughs.
+function fir(x,y,h) {
+  const at = (dx,dy) => round(x+dx*h)+' '+round(y-h+dy*h)+' ';
+  const w = .11+.085*rnd();
+  let d = 'M'+at(-.012,1)+'L'+at(0,0)+at(.012,1)+'Z';
+  for (const side of [-1,1]) {
+    let u=.04;
+    while (u<.9) {
+      const length = side*w*(u+.1)*(.68+.43*rnd());
+      const spread = .05+u*.065;
+      d+='M'+at(0,u-.055)+'L'+at(length*.38,u)+at(length*.27,u-.004)+at(length*.72,u+spread*.38)+at(length*.59,u+spread*.32)+at(length,u+spread)+at(length*.57,u+spread*.87)+at(length*.66,u+spread*1.08)+at(length*.29,u+spread*.86)+at(length*.32,u+spread*1.03)+at(0,u+spread*.7)+'Z';
+      u += (.025+rnd()*.038)*(u+.58);
+    }
+  }
+  return d;
+}
+function forest(group,profile,height,fill,step) {
+  let d='M-15 445', trees='';
+  for (let x=-10;x<=616;x+=step) {
+    const y=round(profile(x)+rnd()*6);
+    d+='L'+x+' '+y;
+    trees+=fir(x,y+8,height*(.42+.73*rnd()));
+  }
+  path(group,d+'V445Z'+trees,fill);
+}
+forest('mistFar',x=>140+75*Math.sin(x*.006),41,'#719691',6);
+forest('mistMiddle',x=>189+73*Math.sin((x-80)*.0058),78,'#527d78',10);
+forest('mistNear',x=>255+68*Math.sin((x-24)*.0049),106,'#345e56',13);
+forest('ridgeFar',x=>267+22*Math.sin((x-140)*.0095),34,'#543b30',7);
+
+function needles(group,list,fill) { path(group,list.map(tree=>fir(...tree)).join(''),fill) }
+needles('mistFront',[[457,343,127],[513,345,169],[588,350,284],[161,343,167],[126,358,210],[230,332,86],[69,345,254]],'#205047');
+needles('mistFront',[[548,365,252],[475,370,162],[574,370,203],[609,389,350],[10,360,322],[88,373,348],[157,377,198],[20,372,244]],'#123c35');
+needles('ridgeNear',[[0,328,166],[35,332,114],[77,335,72],[593,337,189],[554,325,130],[503,353,84],[470,356,66]],'#42382b');
+
+function flecks(group,fill,count,test,x0=0,y0=260) {
+  let d='';
+  for (let i=0; i<count;i++) {
+    const x=round(x0+rnd()*600), y=round(y0+rnd()*(438-y0));
+    if (!test(x,y)) continue;
+    const w=2+round(rnd()*10);
+    d+='M'+x+' '+y+'l'+w+' -'+round(rnd()*9)+' -3 6Z';
+  }
+  path(group,d,fill);
+}
+for(const [id,accent,shadow] of [['mist','#d3bd65','#57804f'],['ridge','#e9a342','#9d5434']]) {
+  flecks(id+'Ground',shadow,420,(x,y)=>Math.abs(x-308)>90,0,292);
+  flecks(id+'Ground',accent,350,(x,y)=>Math.abs(x-300)>100,0,311);
+  flecks(id==='ridge'?'ridgeNear':'mistFront',shadow,500,(x,y)=>Math.abs(x-306)>225-(y-320)*.6,0,322);
+}
+function tree(group,x,y,w,fill,lean) {
+  const k=round(w*.7),top=x+lean;
+  path(group,'M'+(x-w*2)+' '+y+'l'+w+' -12L'+(top-k)+' -10H'+(top+k)+'L'+(x+w)+' '+(y-9)+'l'+w*1.6+' 15Z'+
+    'M'+(x-w*.2)+' '+(y*.62)+'l'+(-w*3.6)+' -56 -49 -26 51 19 '+(w*3.7)+' 44Z'+
+    'M'+x+' '+(y*.47)+'l'+(w*2.3)+' -30 37 -68 -35 84 '+(-w*2.2)+' 37Z',fill);
+}
+function leaves(group,fill,x,y,w,h,n,s) {
+  let d='';
+  for(let i=0;i<n;i++) {
+    const a=rnd()*Math.PI*2, r=Math.sqrt(rnd());
+    const X=round(x+w*r*Math.cos(a)),Y=round(y+h*r*Math.sin(a)),l=round(s*(rnd()+.6));
+    d+='M'+X+' '+Y+'q'+l+' '+(-l)+' '+(2*l)+' '+(-l*.6)+'q-'+l+' '+l+' '+(-2*l)+' '+l*.6+'Z';
+  }
+  path(group,d,fill);
+}
+for(let i=0;i<31;i++) tree('fernFar',round(rnd()*600),220+round(rnd()*35),2+round(rnd()*6),'#a8aa60',round(rnd()*48-24));
+for(let i=0;i<21;i++) leaves('fernFar',i%2?'#c4c465':'#b0b351',round(rnd()*600),round(rnd()*145),59,60,74,9);
+for (const [x,y,w,l] of [[0,250,18,-15],[83,231,11,9],[153,245,13,30],[227,231,6,-5],[401,235,8,15],[447,222,13,1],[506,238,11,12],[561,210,31,24]]) tree('fernMiddle',x,y,w,'#557235',l);
+for(let i=0;i<19;i++) leaves('fernMiddle',i%2?'#768d34':'#97ab3e',i%3 ? round(rnd()*240) : 365+round(rnd()*240),round(rnd()*95),84,48,120,12);
+for(let i=0;i<15;i++) leaves('fernGround',i%2?'#9aaa3e':'#65852e',i%2 ? round(rnd()*170) : 385+round(rnd()*226),222+round(rnd()*35),63,22,90,8);
+for(let i=0;i<90;i++) {
+  const x=round(rnd()*210+208),y=round(266+rnd()*163);
+  path('water','M'+x+' '+y+'l'+(round(9+rnd()*40))+' -1 -12 3Z',i%2?'#faf0ae':'#60967e');
+}
+for(const [x,y,w,l] of [[10,267,29,24],[95,262,18,-36],[525,263,21,27],[590,272,32,-31]]) tree('fernNear',x,y,w,'#1c462d',l);
+for(let i=0;i<15;i++) leaves('fernNear',i%2?'#204d2b':'#395d28',i%2 ? round(rnd()*152) : 450+round(rnd()*170),round(rnd()*65),105,54,160,14);
+// Each fern follows an arch. Leaflets taper at both ends.
+function fern(x,y,dx,dy,color) {
+  const point=(t,side=0,reach=0) => {
+    const amount=Math.pow(Math.max(0,Math.sin(Math.PI*t)),.75);
+    const rx=x+t*dx, ry=y+t*dy-173*t*(1-t);
+    const tx=dx,ty=dy-173*(1-2*t),len=Math.hypot(tx,ty);
+    return round(rx+amount*(ty*side+tx*reach)/len)+' '+round(ry+amount*(-tx*side+ty*reach)/len)+' ';
+  };
+  let d='M'+point(0);
+  for (let j=1;j<=36;j++) d+='L'+point(j/36);
+  path('ferns',d,'none',color,2.3);
+  let fronds='';
+  for (const sign of [-1,1]) {
+    for (let j=2;j<22;j++) {
+      const t=j/22;
+      const span=sign*(19+rnd()*14);
+      fronds+='M'+point(t)+'Q'+point(t,span*.5,-4)+point(t,span,16)+'Q'+point(t,span*.4,13)+point(t+.035)+'Z';
+    }
+  }
+  path('ferns',fronds,color);
+}
+for(const f of [[46,440,124,-206,'#60913b'],[33,450,-29,-184,'#849f35'],[570,433,-111,-201,'#90a937'],[603,435,-12,-248,'#4b752e'],[64,442,164,-99,'#b1bd4e'],[596,422,-209,-126,'#4e822f'],[569,454,-182,-62,'#acb843'],[-12,459,129,-103,'#416934']]) fern(...f);
+})();
+</script>
+</body>
+</html>

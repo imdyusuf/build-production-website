@@ -2,6 +2,35 @@
 
 Use the [test setup](install.md#browser-checks) first. Run the commands from the distribution root. They start their own ephemeral loopback servers, use disposable records and close them when finished. Keep test output out of public directories.
 
+## Does the skill change the outcome?
+
+[Replay the paired pilot](../comparison/README.md) with `npm run compare`. Two fresh coding sessions received the same two-site brief. Follow the [scoring plan](../comparison/plan.md) and inspect the [browser observations](../comparison/pilot/results.json). The fixed examples below test the tools themselves and stay outside the paired results.
+
+## Does a short brief change the result?
+
+[The booking pilot](../comparison/booking/README.md) uses two sentences of business requirements and an API reference. Both original submissions passed the 14 behaviors at 390 and 1440 CSS pixels. The development preview is reported separately. Use `npm run compare:booking -- --verify` to replay all three.
+
+## Can a weaker test pass the release gate?
+
+Run `npm run proof:plan` on `main`. An isolated server saves the reservation and Playwright interrupts the reply. The first report checks only the banner. The second checks the server count, the interrupted response and the restored reservation after reload. The older release format accepts the first report. A [reviewed journey plan](../skills/build-production-website/references/short-briefs.md) blocks it and accepts the second. The planner cannot authenticate supplied measurements or detect intent omitted from a plan. Review the test itself.
+
+## Can the release check detect visual changes?
+
+Run `npm run proof:visual` after installing Playwright. [See the screenshots](https://imdyusuf.github.io/build-production-website/visual/) or inspect the [test driver](../tools/proof-visual.mjs) and [view plan](../tools/visual/views.json). The approved [HTML](../tools/visual/reference/index.html), [CSS](../tools/visual/reference/style.css) and [JavaScript](../tools/visual/reference/app.js) come from the [v1.0.0 workshop](https://github.com/imdyusuf/build-production-website/tree/v1.0.0/examples/press). The driver verifies their hashes and serves them with an empty schedule of reservations. A second local server runs the current example. Rendering both in the same environment reduces differences across platforms and installed fonts.
+
+The current page must pass at all four widths. An isolated second pass adds one deliberate CSS change per width after navigation. The reference and example files remain untouched.
+
+| Width | Deliberate change | Expected finding |
+| ---: | --- | --- |
+| 320 | Force a 380 px form | Horizontal overflow |
+| 390 | Move the button up 48 px | Schedule and button overlap |
+| 768 | Move the heading left 18 px | Heading position changed |
+| 1440 | Change the booking button background | Pixel changes with stable geometry |
+
+The sample permits 32 changed pixels per capture after repeated runs showed eight pixels of variation on a rounded border. Default plans use zero. The independent geometry checks remain active even inside that allowance. Pixel counts may vary with Chromium and fonts. This proof checks four specific changes. It cannot estimate detection rates for other sites or establish accessibility.
+
+Every run creates a fresh `artifacts/visual-*` folder. Open `current/review.html` and `changed/review.html` to inspect the comparisons. See the [reference workflow](../skills/build-production-website/references/visual-regression.md) before updating any baseline. Keep reference changes distinct from candidate fixes.
+
 ## Version 1.0.0 results
 
 The local build `8f0c6d9884bf90b0` passed all six requirements with Chromium 158.0.8127.0. Each score below is the median of three mobile Lighthouse 13.9.1 loads on a local server. Run `npm run audit:examples` to repeat the experiment.

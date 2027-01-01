@@ -2,13 +2,13 @@
 name: build-production-website
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0-dev.2"
 description: Build a responsive JavaScript or TypeScript website from scratch and test real user flows with Playwright. Use for complete frontend development from a brief, design or prototype, including landing pages, portfolios, storefronts, SaaS dashboards and multi-page apps. Covers vanilla JS, React, Next.js, Angular, Vue, Nuxt, Svelte, SvelteKit and Astro. Design layouts, implement forms and integrations, verify saved state and failure recovery, check accessibility, performance and SEO, and prepare a production build. Skip isolated fixes, brainstorming and unrelated code reviews.
 ---
 
 # Build Production Website
 
-Build the site and verify the visitor's goal. For a booking flow, verify that the confirmation survives a reload. A failed save should leave zero reservations and a retry should create exactly one. Test invalid input, a sold-out session and two people competing for the last seat. Choose equivalent checks for the actual product.
+Build the site and verify the visitor's goal. For a booking flow, verify that the confirmation survives a reload. A rejected save should leave zero reservations. If the save succeeded but the reply was lost, reconcile the original reservation before retrying. Test invalid input, a sold-out session and two people competing for the last seat. Choose equivalent checks for the actual product.
 
 Deliver working source and the evidence for each critical flow. Continue from planning into implementation unless the user asks for planning alone.
 
@@ -17,6 +17,8 @@ Deliver working source and the evidence for each critical flow. Continue from pl
 Treat the folder containing this file as `SKILL_DIR`. Read linked references as their phase begins. Run commands from the target project. Keep the skill separate from the website.
 
 ## 1. Turn the brief into testable outcomes
+
+When the brief leaves behavior unstated, use [short briefs](references/short-briefs.md) before designing the flow. Infer what must hold for the visitor's action to succeed. Check the actual service contract, test the most consequential interruption and state any assumptions. Keep optional features out of scope. For a repeatable starting plan, use [the journey planner](scripts/plan-journeys.mjs).
 
 - Inspect the target directory, project instructions, changes in progress, routes, package manager, design assets, APIs and hosting constraints. Preserve work already present. In an empty directory, initialize the project. In an existing application, extend its conventions.
 - Identify audience, main action, sections or routes, content source, brand, required integrations and release target. Reuse provided answers. Ask only for missing information that changes the product or prevents a safe decision. If no purpose is given, ask what the site is for and what a visitor should accomplish. Keep working on independent tasks.
@@ -62,6 +64,8 @@ For each distinct rendering strategy, [compare a stable element with JavaScript 
 Treat the page check as a snapshot. For each required journey, create and run project-owned success and recovery tests. Use the native runner or [check-journeys.mjs](scripts/check-journeys.mjs) with a reviewed project plan and test module. Verify writes independently of UI text. For forms, use [isolated test receipts](references/journeys.md#contact-form-receipts). Keep submissions off live targets. Record the tested revision and status for each case. Missing evidence is blocked.
 
 Run [the visual review](references/visual-checks.md) at phone and desktop widths. Inspect the actual images, fix reproducible problems and check the same views again. A visual warning requires human or agent judgment. Verify one changed state and both default and reduced motion when movement is present. Cover all requested content and every relevant layout. Check user-triggered states separately. If tooling is unavailable, use equivalent browser or source checks where possible. Identify every remaining gap. A successful build alone cannot establish readiness.
+
+For repeat releases, [compare the current build against the approved design](references/visual-regression.md) with [check-visual.mjs](scripts/check-visual.mjs) or equivalent project tests. Check breakpoint widths, movement of important elements and unintended overlaps. Review differences before accepting a new baseline. Keep reference screenshots outside the published site.
 
 Run [performance and accessibility checks](references/quality.md) on representative built routes. Use `audit-quality.mjs` with a reviewed interaction when available. Measure load and responsiveness separately. Verify JS, CSS and image budgets against the intended browser output. Inspect accessibility before and after interaction, address manual review items and repeat failed checks. Distinguish local measurements from real visitor data.
 
