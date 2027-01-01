@@ -14,6 +14,8 @@ Write a working design brief in a few lines. Keep it in working notes unless a s
 - **Adaptation.** Describe how hierarchy, navigation, content and controls change at narrow widths, with long text and under reduced motion.
 - **Verification.** List an observable outcome for each major choice. For example, the next available date stays readable beside the booking action on the narrowest supported phone.
 
+Use the [design planner](design-planner.md) for a repeatable starting point. Select the task per route and vary composition with visitor intent. Reuse the approved type and color roles across related pages.
+
 ## Choose the composition from the task
 
 Treat these as starting points. Never import the same homepage structure into every project.

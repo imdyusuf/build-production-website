@@ -1,6 +1,6 @@
 {
   "name": "build-production-website",
-  "version": "1.1.0-dev.2",
+  "version": "1.1.0-dev.3",
   "description": "A JavaScript and TypeScript website skill with executable checks for real visitor outcomes.",
   "private": true,
   "license": "MIT",
@@ -19,14 +19,16 @@
     "test:quality": "node skills/build-production-website/scripts/test-quality.mjs",
     "benchmark": "npm run build && node tools/benchmark.mjs",
     "audit:examples": "npm run build && node tools/benchmark.mjs --audit",
-    "test": "npm run check && npm run test:agents && npm run test:frameworks && npm run test:quality && npm run proof && npm run benchmark && npm run test:comparison && npm run test:plans && npm run proof:plan && npm run test:visual && npm run proof:visual",
+    "test": "npm run check && npm run test:agents && npm run test:frameworks && npm run test:quality && npm run proof && npm run benchmark && npm run test:comparison && npm run test:plans && npm run proof:plan && npm run test:visual && npm run proof:visual && npm run test:design",
     "compare": "node comparison/run.mjs",
     "test:comparison": "node --test comparison/test.mjs && node comparison/verify.mjs",
     "test:plans": "node --test tools/test-plans.mjs tools/test-booking-pilot.mjs",
     "compare:booking": "node comparison/booking/run.mjs",
     "proof:plan": "node tools/proof-plan.mjs",
     "test:visual": "node --test tools/test-visual.mjs",
-    "proof:visual": "node tools/proof-visual.mjs"
+    "proof:visual": "node tools/proof-visual.mjs",
+    "demo:design": "node tools/design-preview.mjs",
+    "test:design": "tsc --noEmit --strict --module nodenext --target es2022 tools/design-types.mts && node --test tools/test-design.mjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",

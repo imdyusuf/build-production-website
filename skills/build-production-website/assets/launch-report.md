@@ -22,6 +22,8 @@ List every required ID from the original scope. Mark missing or stale results as
 
 ## Visual review
 
+[Record the first decision a visitor makes, the alternative composition considered, the reason for the chosen layout and what changed on mobile. Include verified text and background pairs.]
+
 [Summarize the design intent and the main action. Include a meaningful state change. Check default and reduced motion where applicable.]
 
 [For repeat releases, identify the approved reference and pixel allowance. Link private comparisons and record the decision for each changed view.]

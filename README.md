@@ -3,7 +3,7 @@
 [![Site checks](https://github.com/imdyusuf/build-production-website/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/imdyusuf/build-production-website/actions/workflows/ci.yml)
 [![Install count on skills.sh](https://skills.sh/b/imdyusuf/build-production-website)](https://skills.sh/imdyusuf/build-production-website)
 
-[Website](https://imdyusuf.github.io/build-production-website/) · [Watch 27 seconds](https://imdyusuf.github.io/build-production-website/watch/) · [Try the demo](https://imdyusuf.github.io/build-production-website/#demo) · [Showcases](showcases/README.md) · [Installation guide](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [v1.0.0](https://github.com/imdyusuf/build-production-website/releases/tag/v1.0.0)
+[Website](https://imdyusuf.github.io/build-production-website/) · [Watch 27 seconds](https://imdyusuf.github.io/build-production-website/watch/) · [Try the demo](https://imdyusuf.github.io/build-production-website/#demo) · [Design lab](https://imdyusuf.github.io/build-production-website/design/) · [Showcases](showcases/README.md) · [Installation guide](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [v1.0.0](https://github.com/imdyusuf/build-production-website/releases/tag/v1.0.0)
 
 Build a responsive JavaScript or TypeScript website with **Codex, Claude Code or Cursor**. This open-source frontend skill takes a brief through design, implementation and Playwright tests. It checks whether a booking survives a reload and whether a failed submission can be retried without creating a duplicate.
 
@@ -70,6 +70,16 @@ npx skills add imdyusuf/build-production-website#main --skill build-production-w
 
 In a local checkout with browser dependencies installed, run `npm run proof:plan`. The test service saves a seat and drops the reply. A report checking only the banner passes the legacy rule. The reviewed plan blocks it until the test verifies the saved record and the restored confirmation.
 
+### How should the page change for a returning visitor?
+
+[Try the design lab](https://imdyusuf.github.io/build-production-website/design/). Select a festival workshop and switch to **Act first**. The schedule moves above the poster and your choice stays open. Explore five examples, try a brand color, then export the brief, design plan or CSS variables.
+
+Use the [design planner](skills/build-production-website/references/design-planner.md) on `main` with JavaScript or TypeScript. It accepts a structured brief, proposes a composition for each screen size and checks five color pairs. Use the included [festival brief](design/brief.json) to try it without additional dependencies.
+
+```sh
+node skills/build-production-website/scripts/plan-design.mjs --brief design/brief.json --css
+```
+
 ### Would a layout regression stop a release?
 
 [Inspect four visual changes](https://imdyusuf.github.io/build-production-website/visual/) or run `npm run proof:visual` in the checkout. The same Chromium environment renders the v1.0.0 workshop and the current page. The proof then introduces a wide form, an overlapping booking button, a shifted heading and a color change. Each should fail at its assigned width.
@@ -120,13 +130,15 @@ These are local demonstrations. Reservations live in memory until the server res
 | `npm run check` | Skill metadata, skills.sh listing configuration, local links, syntax, copy rules, workflow settings and an isolated installation |
 | `npm run test:agents` | Project installs for Codex, Claude Code and Cursor, file comparisons, stack detection, removal and overwrite protection |
 | `npm run compare:booking -- --verify` | Replay the short brief and compare each result with the published observations |
+| `npm run demo:design` | Open the five interactive design examples locally |
+| `npm run test:design` | Check type definitions, design decisions, palette conflicts, browser layouts and exports |
 | `npm run proof:visual` | Compare the print workshop with the frozen release and detect four CSS changes |
 | `npm run test:visual` | Check reference integrity, geometry, comparison output and release decisions |
 | `npm run proof:plan` | Compare banner-only evidence with independent storage and reload observations |
 | `npm run compare` | Replay the paired pilot with 72 checks per condition |
 | `npm run benchmark` | Both sites at 390 and 1440 CSS pixels, four rendering comparisons, eight journey scenarios and a last-seat race |
 | `npm run audit:examples` | The benchmark plus an interaction audit and three mobile Lighthouse loads per site |
-| `npm test` | Package checks, 9 installation tests, 54 framework and quality tests, the booking proof, the benchmark, 10 comparison tests, 14 planning and booking tests, 7 visual tests, the release evidence and visual demos, and input verification |
+| `npm test` | Package checks, 9 installation tests, 54 framework and quality tests, the booking proof, the benchmark, 10 comparison tests, 14 planning and booking tests, 7 visual tests, 8 design tests, the release evidence and visual demos, and input verification |
 
 See [benchmark protocol](docs/benchmarks.md) for expected results and limitations. Browser checks run in a trusted test workspace. Use `CHROMIUM_PATH` to point to a compatible installed Chromium if necessary.
 

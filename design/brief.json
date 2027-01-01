@@ -1,0 +1,8 @@
+{
+  "subject": "Offset",
+  "audience": "print festival visitors",
+  "action": "choose a workshop",
+  "intent": "attend",
+  "priority": "explore",
+  "artwork": true
+}

@@ -2,7 +2,7 @@
 name: build-production-website
 license: MIT
 metadata:
-  version: "1.1.0-dev.2"
+  version: "1.1.0-dev.3"
 description: Build a responsive JavaScript or TypeScript website from scratch and test real user flows with Playwright. Use for complete frontend development from a brief, design or prototype, including landing pages, portfolios, storefronts, SaaS dashboards and multi-page apps. Covers vanilla JS, React, Next.js, Angular, Vue, Nuxt, Svelte, SvelteKit and Astro. Design layouts, implement forms and integrations, verify saved state and failure recovery, check accessibility, performance and SEO, and prepare a production build. Skip isolated fixes, brainstorming and unrelated code reviews.
 ---
 
@@ -41,6 +41,8 @@ Apply [JavaScript and TypeScript foundations](references/javascript-typescript.m
 Choose [performance budgets and release requirements](references/quality.md) before testing. Identify the critical interaction, visible result and states that need an accessibility review. Decide which content must arrive in HTML, which behavior needs JavaScript and where writes are confirmed. Use the installed framework's own checks for components and templates.
 
 ## 2. Design and implement a complete path
+
+When visual decisions are open, translate the brief into the visitor's task, readiness to act and available assets. Use the [design planner](references/design-planner.md) to compare compositions and [export CSS variables](scripts/plan-design.mjs) when helpful. Preserve the existing brand and design system. Verify the chosen hierarchy in the browser.
 
 1. Choose [a design direction](references/design-direction.md) grounded in the actual brief. Apply [interface design](references/interface.md) across routes, mobile layouts and interactive states. Keep existing design systems intact unless a redesign is requested.
 2. Create the runnable project, scripts, page structure and shared components. Connect the first meaningful screen to the primary action and verify its result. Run it early. Use the actual persistence or service boundary.

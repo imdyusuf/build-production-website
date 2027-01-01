@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.1.0-dev.3
+
+Development preview on `main`. The latest tagged install remains v1.0.0.
+
+- Translate a structured design brief into responsive layout guidance, a type scale, color pairs and reusable CSS variables.
+- Check the contrast of supplied colors before exporting CSS. Use the CLI or the typed JavaScript module.
+- Explore [five interactive examples](design/README.md) and change the visitor priority while keeping selections intact.
+
 ## 1.1.0-dev.2
 
 Development preview on `main`. The latest tagged install remains v1.0.0.
