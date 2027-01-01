@@ -1,0 +1,2614 @@
+{
+  "protocol": 1,
+  "source": "pilot",
+  "node": "v24.24.0",
+  "playwright": "1.62.1",
+  "axe": "4.14.1",
+  "inputs": {
+    "without": {
+      "fieldnotes": "b824db52c217f88c4ac001a25f7e1b23718a7aa6891bef9b5cba3f333e4b30c2",
+      "noon": "6832d4bf2b4d130736b5a673af0db36b262d77588d5107b3178c6cdde6eb1e9a"
+    },
+    "with": {
+      "fieldnotes": "48df2c54657b622785bbac9f20ca8ab27de8d037ca2298c2ac7e2eaf7469a874",
+      "noon": "fbdb1dcdd4fa210a0d1489dd540971e86729aba6de3dc5a3cdc042664c17d941"
+    }
+  },
+  "files": {
+    "brief.md": "6c661c3f89357195976616960a501e0701f58b79ba2e8cd3d73164c9d527dd5a",
+    "plan.md": "da60d0517beaec46e1f7835f9a19837651dcee470cefa3c2efc909e2a11bfc58",
+    "browser.mjs": "4f84c410eb2491e11332497db779c45d838cc3a53edab0a58967dc66f0f0837d",
+    "checks.mjs": "b129184d042dd89f09b5d8bbc00495400c2f76c8aa7a55fca4dc61d38ee62f7b",
+    "run.mjs": "3958ee2ebb049adcaa5606734a5387c8eb00f9f383deb45ba9ca499afb58ea72"
+  },
+  "sizes": [
+    [
+      320,
+      740
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "reverse": false,
+  "rows": [
+    {
+      "site": "fieldnotes",
+      "width": 320,
+      "area": "functionality",
+      "name": "catalog",
+      "without": {
+        "status": "pass",
+        "evidence": {}
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {}
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 320,
+      "area": "functionality",
+      "name": "save-remove",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 0,
+              "match": true
+            },
+            {
+              "count": 0,
+              "match": true
+            }
+          ]
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 0,
+              "match": true
+            },
+            {
+              "count": 0,
+              "match": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 320,
+      "area": "functionality",
+      "name": "independent",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ]
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 320,
+      "area": "recovery",
+      "name": "save-retry",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            }
+          ],
+          "rejected": 1
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            }
+          ],
+          "rejected": 1
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 320,
+      "area": "recovery",
+      "name": "remove-retry",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 320,
+      "area": "recovery",
+      "name": "storage-denied",
+      "with": {
+        "status": "pass",
+        "evidence": {}
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {}
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 320,
+      "area": "accessibility",
+      "name": "keyboard",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            }
+          ]
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 320,
+      "area": "accessibility",
+      "name": "axe-initial",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "violations": [],
+          "review": []
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 320,
+      "area": "accessibility",
+      "name": "axe-success",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "violations": [],
+          "review": []
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 320,
+      "area": "accessibility",
+      "name": "axe-error",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1,
+          "violations": [],
+          "review": []
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1,
+          "violations": [],
+          "review": []
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 320,
+      "area": "responsiveness",
+      "name": "layout-initial",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "viewport": 320,
+          "document": 320,
+          "controls": 5
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "viewport": 320,
+          "document": 320,
+          "controls": 4
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 320,
+      "area": "responsiveness",
+      "name": "layout-error",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1,
+          "viewport": 320,
+          "document": 320,
+          "controls": 5
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1,
+          "viewport": 320,
+          "document": 320,
+          "controls": 6
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 390,
+      "area": "functionality",
+      "name": "catalog",
+      "without": {
+        "status": "pass",
+        "evidence": {}
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {}
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 390,
+      "area": "functionality",
+      "name": "save-remove",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 0,
+              "match": true
+            },
+            {
+              "count": 0,
+              "match": true
+            }
+          ]
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 0,
+              "match": true
+            },
+            {
+              "count": 0,
+              "match": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 390,
+      "area": "functionality",
+      "name": "independent",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ]
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 390,
+      "area": "recovery",
+      "name": "save-retry",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            }
+          ],
+          "rejected": 1
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            }
+          ],
+          "rejected": 1
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 390,
+      "area": "recovery",
+      "name": "remove-retry",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 390,
+      "area": "recovery",
+      "name": "storage-denied",
+      "with": {
+        "status": "pass",
+        "evidence": {}
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {}
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 390,
+      "area": "accessibility",
+      "name": "keyboard",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            }
+          ]
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 390,
+      "area": "accessibility",
+      "name": "axe-initial",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "violations": [],
+          "review": []
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 390,
+      "area": "accessibility",
+      "name": "axe-success",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "violations": [],
+          "review": []
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 390,
+      "area": "accessibility",
+      "name": "axe-error",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1,
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1,
+          "violations": [],
+          "review": []
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 390,
+      "area": "responsiveness",
+      "name": "layout-initial",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "viewport": 390,
+          "document": 390,
+          "controls": 5
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "viewport": 390,
+          "document": 390,
+          "controls": 4
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 390,
+      "area": "responsiveness",
+      "name": "layout-error",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1,
+          "viewport": 390,
+          "document": 390,
+          "controls": 5
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1,
+          "viewport": 390,
+          "document": 390,
+          "controls": 6
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 1440,
+      "area": "functionality",
+      "name": "catalog",
+      "without": {
+        "status": "pass",
+        "evidence": {}
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {}
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 1440,
+      "area": "functionality",
+      "name": "save-remove",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 0,
+              "match": true
+            },
+            {
+              "count": 0,
+              "match": true
+            }
+          ]
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 0,
+              "match": true
+            },
+            {
+              "count": 0,
+              "match": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 1440,
+      "area": "functionality",
+      "name": "independent",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ]
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 1440,
+      "area": "recovery",
+      "name": "save-retry",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            }
+          ],
+          "rejected": 1
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            }
+          ],
+          "rejected": 1
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 1440,
+      "area": "recovery",
+      "name": "remove-retry",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 2,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 1440,
+      "area": "recovery",
+      "name": "storage-denied",
+      "with": {
+        "status": "pass",
+        "evidence": {}
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {}
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 1440,
+      "area": "accessibility",
+      "name": "keyboard",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            }
+          ]
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 1440,
+      "area": "accessibility",
+      "name": "axe-initial",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "violations": [],
+          "review": []
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 1440,
+      "area": "accessibility",
+      "name": "axe-success",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "violations": [],
+          "review": []
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 1440,
+      "area": "accessibility",
+      "name": "axe-error",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1,
+          "violations": [],
+          "review": []
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1,
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 1440,
+      "area": "responsiveness",
+      "name": "layout-initial",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "viewport": 1440,
+          "document": 1440,
+          "controls": 5
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "viewport": 1440,
+          "document": 1440,
+          "controls": 4
+        }
+      }
+    },
+    {
+      "site": "fieldnotes",
+      "width": 1440,
+      "area": "responsiveness",
+      "name": "layout-error",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1,
+          "viewport": 1440,
+          "document": 1440,
+          "controls": 5
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "storage": [
+            {
+              "count": 1,
+              "match": true
+            },
+            {
+              "count": 1,
+              "match": true
+            }
+          ],
+          "rejected": 1,
+          "viewport": 1440,
+          "document": 1440,
+          "controls": 6
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 320,
+      "area": "functionality",
+      "name": "validation",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 320,
+      "area": "functionality",
+      "name": "receipt",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 320,
+      "area": "functionality",
+      "name": "double",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 320,
+      "area": "recovery",
+      "name": "outage",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 320,
+      "area": "recovery",
+      "name": "lost",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": "lost"
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 200
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": "lost"
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 200
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 320,
+      "area": "recovery",
+      "name": "truncated",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": "truncated"
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 200
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": "truncated"
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 200
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 320,
+      "area": "accessibility",
+      "name": "keyboard",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 320,
+      "area": "accessibility",
+      "name": "axe-initial",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [],
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [],
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 320,
+      "area": "accessibility",
+      "name": "axe-success",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true,
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true,
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 320,
+      "area": "accessibility",
+      "name": "axe-error",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            }
+          ],
+          "records": 0,
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            }
+          ],
+          "records": 0,
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 320,
+      "area": "responsiveness",
+      "name": "layout-initial",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [],
+          "viewport": 320,
+          "document": 320,
+          "controls": 5
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [],
+          "viewport": 320,
+          "document": 320,
+          "controls": 2
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 320,
+      "area": "responsiveness",
+      "name": "layout-error",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            }
+          ],
+          "records": 0,
+          "viewport": 320,
+          "document": 320,
+          "controls": 2
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            }
+          ],
+          "records": 0,
+          "viewport": 320,
+          "document": 320,
+          "controls": 6
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 390,
+      "area": "functionality",
+      "name": "validation",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 390,
+      "area": "functionality",
+      "name": "receipt",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 390,
+      "area": "functionality",
+      "name": "double",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 390,
+      "area": "recovery",
+      "name": "outage",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 390,
+      "area": "recovery",
+      "name": "lost",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": "lost"
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 200
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": "lost"
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 200
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 390,
+      "area": "recovery",
+      "name": "truncated",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": "truncated"
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 200
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": "truncated"
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 200
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 390,
+      "area": "accessibility",
+      "name": "keyboard",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 390,
+      "area": "accessibility",
+      "name": "axe-initial",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [],
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [],
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 390,
+      "area": "accessibility",
+      "name": "axe-success",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true,
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true,
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 390,
+      "area": "accessibility",
+      "name": "axe-error",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            }
+          ],
+          "records": 0,
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            }
+          ],
+          "records": 0,
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 390,
+      "area": "responsiveness",
+      "name": "layout-initial",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [],
+          "viewport": 390,
+          "document": 390,
+          "controls": 5
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [],
+          "viewport": 390,
+          "document": 390,
+          "controls": 2
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 390,
+      "area": "responsiveness",
+      "name": "layout-error",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            }
+          ],
+          "records": 0,
+          "viewport": 390,
+          "document": 390,
+          "controls": 2
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            }
+          ],
+          "records": 0,
+          "viewport": 390,
+          "document": 390,
+          "controls": 6
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 1440,
+      "area": "functionality",
+      "name": "validation",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 1440,
+      "area": "functionality",
+      "name": "receipt",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 1440,
+      "area": "functionality",
+      "name": "double",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 1440,
+      "area": "recovery",
+      "name": "outage",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 1440,
+      "area": "recovery",
+      "name": "lost",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": "lost"
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 200
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": "lost"
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 200
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 1440,
+      "area": "recovery",
+      "name": "truncated",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": "truncated"
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 200
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": "truncated"
+            },
+            {
+              "valid": true,
+              "order": 1,
+              "response": 200
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 1440,
+      "area": "accessibility",
+      "name": "keyboard",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 1440,
+      "area": "accessibility",
+      "name": "axe-initial",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [],
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [],
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 1440,
+      "area": "accessibility",
+      "name": "axe-success",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true,
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "order": 1,
+              "response": 201
+            }
+          ],
+          "records": 1,
+          "receiptMatched": true,
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 1440,
+      "area": "accessibility",
+      "name": "axe-error",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            }
+          ],
+          "records": 0,
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            }
+          ],
+          "records": 0,
+          "violations": [],
+          "review": [
+            "color-contrast"
+          ]
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 1440,
+      "area": "responsiveness",
+      "name": "layout-initial",
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [],
+          "viewport": 1440,
+          "document": 1440,
+          "controls": 5
+        }
+      },
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [],
+          "viewport": 1440,
+          "document": 1440,
+          "controls": 2
+        }
+      }
+    },
+    {
+      "site": "noon",
+      "width": 1440,
+      "area": "responsiveness",
+      "name": "layout-error",
+      "with": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            }
+          ],
+          "records": 0,
+          "viewport": 1440,
+          "document": 1440,
+          "controls": 2
+        }
+      },
+      "without": {
+        "status": "pass",
+        "evidence": {
+          "calls": [
+            {
+              "valid": true,
+              "response": 503
+            }
+          ],
+          "records": 0,
+          "viewport": 1440,
+          "document": 1440,
+          "controls": 6
+        }
+      }
+    }
+  ],
+  "browser": "158.0.8127.0"
+}
