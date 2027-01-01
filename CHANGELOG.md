@@ -1,5 +1,14 @@
 # Release notes
 
+## 1.1.0-rc.1
+
+The v1.1 feature set is complete on `main`. The stable install remains v1.0.0.
+
+- Build from [six reusable components](skills/build-production-website/references/components.md) with native controls, CSS variables, JavaScript modules and TypeScript declarations. No runtime package is required.
+- Try the [interactive kit](https://imdyusuf.github.io/build-production-website/components/) with keyboard controls, narrow containers, a dark theme and a simulated form failure. Copy or download the original files.
+- Run `npm run test:components` to check interaction, focus return, failed submissions, disposal, script-free behavior, responsive layouts and automated accessibility.
+- Includes the journey planner, visual regression checks and design planner introduced in the three development previews below.
+
 ## 1.1.0-dev.3
 
 Development preview on `main`. The latest tagged install remains v1.0.0.

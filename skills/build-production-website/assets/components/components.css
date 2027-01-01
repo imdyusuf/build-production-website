@@ -1,0 +1,149 @@
+/* Scope these styles to the example roots. Override the --bpw-* roles on a parent. */
+.bpw {
+  --paper: var(--bpw-paper, #fbfaf6);
+  --ink: var(--bpw-ink, #181c28);
+  --muted: var(--bpw-muted, #52596a);
+  --primary: var(--bpw-accent, #153bc0);
+  --button-ink: var(--bpw-on-accent, #fff);
+  --line: color-mix(in srgb, var(--ink) 22%, var(--paper));
+  --tint: color-mix(in srgb, var(--primary) 7%, var(--paper));
+  --radius: var(--bpw-radius, .65rem);
+  container-type: inline-size;
+  min-inline-size: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--bpw-body-size, 1rem)/var(--bpw-body-leading, 1.5) var(--bpw-body-font, system-ui, sans-serif);
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.bpw, .bpw * { box-sizing: border-box }
+.bpw [hidden] { display: none !important }
+.bpw :is(p, h3, fieldset, legend) { margin: 0 }
+.bpw :is(h3, legend, caption) {
+  font: 670 clamp(1.55rem, 1.2rem + 2.3cqi, 2.65rem)/1.12 var(--bpw-display-font, system-ui, sans-serif);
+  letter-spacing: -.045em;
+  text-align: start;
+  text-wrap: balance;
+}
+.bpw :is(button, input) { font: inherit; color: inherit; margin: 0 }
+.bpw button { background: none; padding: 0; border: 0; text-align: start; cursor: pointer }
+.bpw :is(button, a) { min-block-size: 44px; display: inline-flex; gap: .6rem; align-items: center }
+.bpw :is(button, a):hover { text-decoration: underline; text-underline-offset: .25em }
+.bpw :is(button:disabled, [aria-disabled=true]) { cursor: default }
+.bpw :is(a, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--bpw-focus, #9d3514);
+  outline-offset: 3px;
+}
+.bpw .bpw-action {
+  background: var(--primary);
+  color: var(--button-ink);
+  border-radius: var(--radius);
+  justify-content: center;
+  padding: .75rem 1.15rem;
+  font-weight: 640;
+  text-decoration: none;
+}
+.bpw .bpw-action[aria-disabled=true] { cursor: wait }
+.bpw .bpw-action:disabled { background: var(--muted); color: var(--paper) }
+.bpw .bpw-label {
+  color: var(--muted);
+  font: 650 .77rem/1.5 ui-monospace, monospace;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  margin-block-end: .9rem;
+}
+.bpw [role=status] { color: var(--muted); margin-block-start: 1rem; font-size: .94rem }
+.bpw fieldset { min-inline-size: 0; padding: 0; border: 0 }
+.bpw legend { padding: 0 }
+.bpw label { font-size: .96rem; font-weight: 590; display: block }
+.bpw input:not([type=radio]) {
+  display: block;
+  inline-size: 100%;
+  padding: .75rem;
+  margin-block-start: .4rem;
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  font-weight: 430;
+  font-size: 1rem;
+}
+.bpw input::placeholder { color: var(--muted); opacity: 1 }
+.bpw input[type=radio] { accent-color: var(--primary); inline-size: 1.12rem; block-size: 1.12rem; flex: none }
+.bpw [aria-invalid=true] { outline: 2px dashed var(--ink) }
+.bpw .bpw-error:not(:empty) { display: block; margin-block-start: .4rem; font-weight: 600 }
+.bpw .bpw-error:not(:empty)::before { content: "! "; font-weight: 850 }
+.bpw-form label, .bpw-form button { margin-block-start: 1.25rem }
+.bpw-form .bpw-action { inline-size: 100% }
+
+.bpw-nav, .bpw-nav [data-links] {
+  display: flex;
+  align-items: center;
+  gap: .5rem 1.25rem;
+  flex-wrap: wrap;
+}
+.bpw-nav b { font-size: 1.7rem; letter-spacing: -.07em; margin-inline-end: auto }
+.bpw-nav a { text-decoration: none; font-weight: 520; color: inherit; font-size: .95rem }
+.bpw-nav [data-toggle] { display: none; border: 1px solid var(--muted); border-radius: var(--radius); padding-inline: .85rem }
+.bpw-nav [data-toggle]::after { content: "+" }
+.bpw-nav [aria-expanded=true]::after { content: "−" }
+@container (max-width: 35rem) {
+  .bpw-nav [data-toggle] { display: inline-flex }
+  .bpw-nav [data-links] { flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0 }
+  .bpw-nav [data-toggle]:not([hidden])[aria-expanded=false] + [data-links] { display: none }
+  .bpw-nav a { border-block-start: 1px solid var(--line) }
+}
+
+.bpw-dialog dialog {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.2rem, 5vw, 2.5rem);
+  inline-size: min(28rem, 100% - 2rem);
+  max-block-size: 85dvh;
+  overflow: auto;
+}
+.bpw-dialog dialog::backdrop { background: #080c19b8 }
+.bpw-dialog h3 + p, .bpw-layout h3 + p { margin-block: 1rem 1.5rem; max-inline-size: 46ch }
+.bpw-layout { display: flex; align-items: center; flex-wrap: wrap; gap: var(--bpw-gap, 2rem) }
+.bpw-layout > * { flex: 1 1 15rem; min-inline-size: 0 }
+.bpw-layout svg { inline-size: 100%; max-block-size: 24rem; block-size: auto; display: block }
+.bpw-layout h3 { font-size: clamp(2rem, 6.4cqi, 3.7rem) }
+
+.bpw-pricing fieldset { margin-block-start: 1.35rem }
+.bpw-pricing legend { font: 610 .87rem/1.5 system-ui, sans-serif; letter-spacing: 0; margin-block-end: .5rem }
+.bpw-pricing label { cursor: pointer; border: 1px solid var(--muted); border-radius: var(--radius) }
+.bpw-pricing label:hover { border-color: var(--ink) }
+.bpw-pricing label:has(:checked) { box-shadow: 0 0 0 1px var(--primary); border-color: var(--primary); background: var(--tint) }
+.bpw-pricing [data-periods] { display: flex; flex-wrap: wrap; gap: .65rem }
+.bpw-pricing [data-periods] label { display: flex; align-items: center; gap: .55rem; padding: .58rem .9rem; min-height: 44px }
+.bpw-pricing [data-plans] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); gap: 1rem }
+.bpw-pricing [data-plans] label { display: grid; align-content: start; grid-template-columns: 1fr auto; gap: .8rem; padding: clamp(1rem, 3cqi, 1.55rem) }
+.bpw-pricing [data-plans] input { grid-area: 1/2; align-self: center }
+.bpw-pricing [data-name] { font-size: 1.21rem; letter-spacing: -.03em }
+.bpw-pricing [data-price] { font-size: clamp(1.26rem, 3.4cqi, 1.75rem); line-height: 1.23; font-weight: 680; letter-spacing: -.05em; font-variant-numeric: tabular-nums }
+.bpw-pricing [data-plans] span:not([data-name]) { grid-column: 1/-1 }
+.bpw-pricing [data-plans] span:last-child { color: var(--muted); font-size: .94rem; font-weight: 450 }
+
+.bpw-table .bpw-scroll { overflow: auto; margin-block-start: 1.4rem }
+.bpw-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 15rem }
+.bpw-table caption { font-size: 1.5rem; padding-block: .2rem .75rem }
+.bpw-table :is(td,th) { border-block-end: 1px solid var(--line); padding: .82rem .55rem; text-align: start }
+.bpw-table tr > :last-child { text-align: end }
+.bpw-table tbody th { font-weight: 540 }
+.bpw-table thead th { padding-block: .12rem; color: var(--muted); font-size: .87rem }
+.bpw-table [data-sort] { font-weight: 620 }
+.bpw-table [data-sort]:focus-visible { outline-offset: -3px }
+.bpw-table [data-sort]::after { content: ""; inline-size: .47rem; block-size: .47rem; border-right: 2px solid; border-bottom: 2px solid; transform: rotate(45deg) translate(-1px, -1px); opacity: .8 }
+.bpw-table [aria-sort] { color: var(--ink); background: var(--tint) }
+.bpw-table [aria-sort=ascending] button::after { transform: rotate(225deg) }
+.bpw-table [data-empty] { padding-block: 1rem }
+@container (max-width: 24rem) {
+  .bpw-table :is(td,th) { padding-inline: .3rem }
+  .bpw-table tbody { font-size: .94rem }
+  .bpw-table [data-sort] { gap: .35rem; white-space: nowrap }
+  .bpw-table [data-sort]::after { flex: none; margin-inline-end: .15rem }
+}
+@media (forced-colors: active) {
+  .bpw .bpw-action, .bpw-pricing label:has(:checked) { outline: 2px solid ButtonText }
+}

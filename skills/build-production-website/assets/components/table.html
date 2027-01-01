@@ -1,0 +1,23 @@
+<div class="bpw bpw-table">
+  <label>Find a workshop
+    <input type="search" disabled placeholder="Search titles, dates or seats">
+  </label>
+  <div class="bpw-scroll" role="region" aria-label="Workshop schedule" tabindex="0">
+    <table>
+      <caption>February workshops</caption>
+      <thead><tr>
+        <th scope="col"><button type="button" disabled data-sort="text">Workshop</button></th>
+        <th scope="col"><button type="button" disabled data-sort="number">Date</button></th>
+        <th scope="col"><button type="button" disabled data-sort="number">Seats</button></th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row">Letterpress</th><td data-value="3">3 Feb</td><td>12</td></tr>
+        <tr><th scope="row">Block printing</th><td data-value="10">10 Feb</td><td>2</td></tr>
+        <tr><th scope="row">Risograph</th><td data-value="17">17 Feb</td><td>8</td></tr>
+        <tr><th scope="row">Book binding</th><td data-value="24">24 Feb</td><td>2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p data-empty hidden>No workshops match. Clear the search or try another term.</p>
+  <p role="status"></p>
+</div>

@@ -24,6 +24,8 @@ Build for the actual product. A dashboard should start with work a user can perf
 
 ## Make interaction complete
 
+Use the [component guide](components.md) for native patterns, typed integration and cleanup. Recheck keyboard behavior after adapting them.
+
 - Use semantic landmarks, a descriptive primary heading, logical heading levels, real links, buttons and visible labels. Make repeated navigation skippable. Keep visual order and reading order aligned.
 - Provide clear hover, active, disabled, error, loading and keyboard focus states. Support reduced motion, coarse pointers and zoom. Avoid color-only signals. Check contrast and keyboard operation against the requested accessibility target.
 - Test keyboard navigation in both directions. Keep focus on meaningful content across route transitions. Give dialogs an accessible name, contain focus while modal, support Escape where appropriate and return focus on close. Provide alternatives to dragging and hover-only controls.

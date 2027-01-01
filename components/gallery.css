@@ -1,0 +1,95 @@
+:root {
+  --bg: #0b0d0d;
+  --line: #353937;
+  --dim: #bec5c0;
+  --lime: #b0f954;
+  background: var(--bg);
+  color: #f5f6f3;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+[hidden] { display: none !important }
+a { color: inherit; text-underline-offset: .22em }
+button { color: inherit; font: inherit; cursor: pointer }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, pre:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px }
+.skip, .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.skip:focus { width: auto; height: auto; clip-path: none; background: var(--bg); padding: 1rem }
+.wrap { width: min(calc(100% - clamp(2rem, 10vw, 10rem)), 82rem); margin: auto }
+header { border-block-end: 1px solid var(--line) }
+header .wrap, .brand, .intro, .toolbar, .controls, #copy, .downloads, footer {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+}
+header .wrap { min-height: 4.6rem }
+.brand, .source { font-weight: 650; text-decoration: none }
+.brand { font-size: 1.12rem; letter-spacing: -.045em; gap: .6rem }
+.source { font-size: .93rem; border: 1px solid #545956; border-radius: .5rem; padding: .6rem 1rem }
+.source span { margin-inline-start: .45rem }
+.intro { justify-content: start; gap: clamp(1.5rem,4vw,4rem); padding-block: clamp(1.6rem,3.4vw,3.25rem) }
+h1 { font-size: clamp(2.25rem,5.1vw,4.8rem); font-weight: 630; line-height: 1.06; letter-spacing: -.068em }
+h1 span, #picker [aria-current], .source:hover, #picker a:hover, .guide, footer a:hover, .downloads a:hover { color: var(--lime) }
+.intro p, aside p { color: var(--dim) }
+.intro p { max-width: 27rem; font-size: clamp(1rem,1.3vw,1.16rem) }
+#picker { display: flex; gap: 0 clamp(.8rem,3vw,3rem); border-block-end: 1px solid var(--line) }
+#picker a { padding-block: .6rem .9rem; font-weight: 550; border-bottom: 2px solid transparent; text-decoration: none; color: var(--dim) }
+#picker [aria-current] { border-color: var(--lime) }
+.workspace { display: grid; grid-template-columns: minmax(0,1fr) clamp(17rem,24vw,20rem); gap: clamp(1.5rem,3.2vw,3.25rem); padding-block: 1.75rem }
+.preview { overflow: clip; border-radius: .95rem; border: 1px solid #404542; background: #181b1a }
+.toolbar { padding: .65rem 1.1rem; flex-wrap: wrap; border-bottom: 1px solid #404542 }
+.indicator, #index { font: 650 .77rem/1.5 ui-monospace,monospace; text-transform: uppercase; letter-spacing: .08em }
+#index { color: var(--lime) }
+.indicator::before { content: ""; display: inline-block; width: .53rem; height: .53rem; background: var(--lime); border-radius: 50%; margin-inline-end: .55rem }
+.controls { gap: .45rem }
+.controls button { padding: .4rem .85rem; min-height: 44px; font-size: .94rem; background: #202422; border: 1px solid #777f7a; border-radius: .5rem }
+.controls button:hover, .controls button[aria-pressed=true] { background: #eff4ec; color: #131615 }
+.backdrop { background: radial-gradient(#444b47 .85px,transparent .85px) 0 0/14px 14px; display: grid; align-items: center; min-height: 25rem }
+#stage { padding: clamp(1.2rem,4vw,3.3rem); width: 100%; min-width: 0; margin: auto; background: var(--bpw-paper,#fbfaf6); align-content: center; min-height: inherit }
+#stage:focus-visible { outline: 3px solid var(--bpw-focus,#9d3514); outline-offset: -4px }
+#stage.phone { max-width: 23.5rem; padding: 1.35rem }
+#stage.dark {
+  --bpw-paper: #16202e;
+  --bpw-ink: #f4f6fc;
+  --bpw-muted: #bdcada;
+  --bpw-accent: #accaff;
+  --bpw-on-accent: #122445;
+  --bpw-focus: #ffb98a;
+  color-scheme: dark;
+}
+.bpw-form { max-width: 29rem; margin-inline: auto }
+#simulation { display: flex; align-items: center; gap: .6rem; padding: 1rem; cursor: pointer }
+#simulation input { accent-color: var(--lime); width: 1.2rem; height: 1.2rem }
+aside { padding-block-start: .5rem }
+aside h2 { font-size: 1.75rem; letter-spacing: -.045em; line-height: 1.16; margin-block: .65rem .8rem }
+.files { border-top: 1px solid var(--line); margin-block-start: 1.7rem; padding-block-start: 1.4rem }
+.files h3 { font-size: 1.1rem; letter-spacing: -.025em; margin-bottom: .5rem }
+.files p { font-size: .95rem }
+#copy { width: 100%; padding: .8rem 1.1rem; background: var(--lime); color: var(--bg); border-radius: .5rem; border: 0; font-weight: 650; margin-top: 1.3rem }
+#copy:hover { background: #cdff89 }
+#copy:disabled { opacity: .7; cursor: wait }
+.downloads a { padding-block: .8rem; font-size: .94rem; font-weight: 550 }
+.guide { display: inline-block; margin-block: .85rem; font-weight: 580 }
+details { border-block: 1px solid var(--line) }
+summary { padding-block: 1.3rem; cursor: pointer; font-weight: 620 }
+pre { overflow: auto; color: #def3c7; padding: 1.2rem; background: #171b18; border-radius: .5rem; font-size: .94rem }
+footer { flex-wrap: wrap; color: var(--dim); font-size: .92rem; padding-block: 2rem 3rem }
+@media (max-width: 59rem) {
+  .workspace { grid-template-columns: minmax(0,1fr) }
+  .intro { display: block }
+  .intro p { margin-top: .7rem; max-width: 36rem }
+  .files { max-width: 32rem }
+}
+@media (max-width: 42rem) {
+  .wrap { width: calc(100% - 2rem) }
+  .brand { font-size: .97rem; gap: .37rem }
+  .brand svg { width: 1.65rem; flex: none }
+  .source { padding-inline: .6rem }
+  .source span { display: none }
+  #picker { display: grid; grid-template-columns: repeat(3,1fr); gap: 0 .3rem }
+  #picker a { font-size: .94rem; text-align: center; padding-block: .65rem }
+  .workspace { padding-block: 1.15rem }
+  .toolbar { padding: .6rem; gap: .4rem }
+  .indicator { font-size: .7rem }
+  .controls button { font-size: .87rem; padding-inline: .55rem }
+  .backdrop { min-height: 13rem; grid-template-columns: minmax(0,1fr) }
+  #stage, #stage.phone { padding: 1.1rem }
+}

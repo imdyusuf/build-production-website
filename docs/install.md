@@ -39,6 +39,16 @@ npx skills add imdyusuf/build-production-website@v1.0.0 --skill build-production
 
 Open the project folder in Cursor. In a new Agent chat, type `/`, choose `build-production-website` from the menu and paste the brief. [Copy a Cursor brief](https://imdyusuf.github.io/build-production-website/?agent=cursor#install).
 
+## Try the v1.1 release candidate
+
+Use a fresh test project to try the [component kit](../skills/build-production-website/references/components.md), journey planner, design planner and visual checks. This command follows the moving `main` branch. Keep the lockfile to record the installed revision.
+
+```sh
+npx skills add imdyusuf/build-production-website#main --skill build-production-website -a codex
+```
+
+Replace `codex` with `claude-code` or `cursor` as needed. Look for `assets/components/components.js` and `components.d.ts` inside the installed skill. The [live gallery](https://imdyusuf.github.io/build-production-website/components/) uses the same files.
+
 ## Choose a scope
 
 These instructions install into one project. The [agent directory list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) covers other clients and global paths. Keep one copy per discovery path.

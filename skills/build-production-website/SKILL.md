@@ -2,7 +2,7 @@
 name: build-production-website
 license: MIT
 metadata:
-  version: "1.1.0-dev.3"
+  version: "1.1.0-rc.1"
 description: Build a responsive JavaScript or TypeScript website from scratch and test real user flows with Playwright. Use for complete frontend development from a brief, design or prototype, including landing pages, portfolios, storefronts, SaaS dashboards and multi-page apps. Covers vanilla JS, React, Next.js, Angular, Vue, Nuxt, Svelte, SvelteKit and Astro. Design layouts, implement forms and integrations, verify saved state and failure recovery, check accessibility, performance and SEO, and prepare a production build. Skip isolated fixes, brainstorming and unrelated code reviews.
 ---
 
@@ -45,7 +45,7 @@ Choose [performance budgets and release requirements](references/quality.md) bef
 When visual decisions are open, translate the brief into the visitor's task, readiness to act and available assets. Use the [design planner](references/design-planner.md) to compare compositions and [export CSS variables](scripts/plan-design.mjs) when helpful. Preserve the existing brand and design system. Verify the chosen hierarchy in the browser.
 
 1. Choose [a design direction](references/design-direction.md) grounded in the actual brief. Apply [interface design](references/interface.md) across routes, mobile layouts and interactive states. Keep existing design systems intact unless a redesign is requested.
-2. Create the runnable project, scripts, page structure and shared components. Connect the first meaningful screen to the primary action and verify its result. Run it early. Use the actual persistence or service boundary.
+2. Create the runnable project, scripts, page structure and shared components. If the project lacks them, adapt the [reusable components](references/components.md) for navigation, forms, tables, dialogs, pricing and responsive layouts. Connect the first meaningful screen to the primary action and verify its result. Run it early. Use the actual persistence or service boundary.
 3. Complete all promised routes, navigation, footer destinations, forms, actions and state transitions. Add direct URL support, sensible page titles and a genuine missing-route response. Remove dead controls, sample scaffolding, placeholder links and invented endorsements.
 4. For authentication, forms, CMS, storage, payments or APIs, read [services](references/services.md). Implement required server behavior inside the authorized scope. If a dependency is missing, provide a usable adapter, configuration names and an isolated test substitute as appropriate. Make unavailable features explicit in production. Never display a fabricated confirmation.
 5. Finish responsive and keyboard behavior, content, public search metadata, performance, privacy and operational requirements. Resolve build and runtime errors at the cause.

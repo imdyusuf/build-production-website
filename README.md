@@ -3,7 +3,7 @@
 [![Site checks](https://github.com/imdyusuf/build-production-website/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/imdyusuf/build-production-website/actions/workflows/ci.yml)
 [![Install count on skills.sh](https://skills.sh/b/imdyusuf/build-production-website)](https://skills.sh/imdyusuf/build-production-website)
 
-[Website](https://imdyusuf.github.io/build-production-website/) · [Watch 27 seconds](https://imdyusuf.github.io/build-production-website/watch/) · [Try the demo](https://imdyusuf.github.io/build-production-website/#demo) · [Design lab](https://imdyusuf.github.io/build-production-website/design/) · [Showcases](showcases/README.md) · [Installation guide](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [v1.0.0](https://github.com/imdyusuf/build-production-website/releases/tag/v1.0.0)
+[Website](https://imdyusuf.github.io/build-production-website/) · [Watch 27 seconds](https://imdyusuf.github.io/build-production-website/watch/) · [Try the demo](https://imdyusuf.github.io/build-production-website/#demo) · [Design lab](https://imdyusuf.github.io/build-production-website/design/) · [Component kit](https://imdyusuf.github.io/build-production-website/components/) · [Showcases](showcases/README.md) · [Installation guide](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [v1.0.0](https://github.com/imdyusuf/build-production-website/releases/tag/v1.0.0)
 
 Build a responsive JavaScript or TypeScript website with **Codex, Claude Code or Cursor**. This open-source frontend skill takes a brief through design, implementation and Playwright tests. It checks whether a booking survives a reload and whether a failed submission can be retried without creating a duplicate.
 
@@ -60,7 +60,7 @@ Both submissions passed all 72 checks. This pilot found no advantage for either 
 
 A shorter [bike studio booking brief](comparison/booking/brief.md) supplied the service contract and left recovery to the engineer. Both submissions passed 14 behaviors at two widths. [View the browser evidence](https://imdyusuf.github.io/build-production-website/compare/booking/) or [replay the original pair](comparison/booking/README.md). The development preview has a separate retest.
 
-### Try the development preview
+### Try the v1.1 release candidate
 
 The [journey planner](skills/build-production-website/references/short-briefs.md) on `main` turns a short brief into a reviewable test plan. For critical flows it binds the release check to the agreed route, browser time zone and expected observations. Try it in a fresh project. The stable commands above still install v1.0.0.
 
@@ -69,6 +69,12 @@ npx skills add imdyusuf/build-production-website#main --skill build-production-w
 ```
 
 In a local checkout with browser dependencies installed, run `npm run proof:plan`. The test service saves a seat and drops the reply. A report checking only the banner passes the legacy rule. The reviewed plan blocks it until the test verifies the saved record and the restored confirmation.
+
+### What can I reuse?
+
+[Open the component kit](https://imdyusuf.github.io/build-production-website/components/). Switch billing periods, sort a table, or try a failed form submission and retry. Turn on **Phone** to try the menu with a keyboard. Each example uses the files installed by the command above.
+
+The [integration guide](skills/build-production-website/references/components.md) covers navigation, forms, tables, dialogs, pricing and responsive layouts. Copy only what you need. The JavaScript module ships with TypeScript declarations and uses native browser controls. Connect a real receiver before enabling a form.
 
 ### How should the page change for a returning visitor?
 
@@ -130,6 +136,9 @@ These are local demonstrations. Reservations live in memory until the server res
 | `npm run check` | Skill metadata, skills.sh listing configuration, local links, syntax, copy rules, workflow settings and an isolated installation |
 | `npm run test:agents` | Project installs for Codex, Claude Code and Cursor, file comparisons, stack detection, removal and overwrite protection |
 | `npm run compare:booking -- --verify` | Replay the short brief and compare each result with the published observations |
+| `npm run demo:components` | Try the six interactive examples at the printed local address |
+| `npm run build:components` | Build the static gallery in `artifacts/components/` from the installed patterns |
+| `npm run test:components` | Check types, keyboard and form behavior, cleanup, responsive layouts and accessibility |
 | `npm run demo:design` | Open the five interactive design examples locally |
 | `npm run test:design` | Check type definitions, design decisions, palette conflicts, browser layouts and exports |
 | `npm run proof:visual` | Compare the print workshop with the frozen release and detect four CSS changes |
@@ -138,7 +147,7 @@ These are local demonstrations. Reservations live in memory until the server res
 | `npm run compare` | Replay the paired pilot with 72 checks per condition |
 | `npm run benchmark` | Both sites at 390 and 1440 CSS pixels, four rendering comparisons, eight journey scenarios and a last-seat race |
 | `npm run audit:examples` | The benchmark plus an interaction audit and three mobile Lighthouse loads per site |
-| `npm test` | Package checks, 9 installation tests, 54 framework and quality tests, the booking proof, the benchmark, 10 comparison tests, 14 planning and booking tests, 7 visual tests, 8 design tests, the release evidence and visual demos, and input verification |
+| `npm test` | Package checks, 9 installation tests, 54 framework and quality tests, the booking proof, the benchmark, 10 comparison tests, 14 planning and booking tests, 7 visual tests, 8 design tests, 11 component tests, the release evidence and visual demos, and input verification |
 
 See [benchmark protocol](docs/benchmarks.md) for expected results and limitations. Browser checks run in a trusted test workspace. Use `CHROMIUM_PATH` to point to a compatible installed Chromium if necessary.
 
