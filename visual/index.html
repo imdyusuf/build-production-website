@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Visual regression demo | Build Production Website</title>
+  <meta name="description" content="Compare four deliberate CSS changes with an approved workshop page. Inspect the screenshots, changed pixels and release decisions.">
+  <link rel="canonical" href="https://imdyusuf.github.io/build-production-website/visual/">
+  <link rel="icon" type="image/svg+xml" href="../icon.svg">
+  <link rel="stylesheet" href="../site.css?v=1.0.0-demo">
+  <link rel="stylesheet" href="visual.css">
+  <script src="visual.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to visual checks</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="brand" viewBox="0 0 36 36">
+      <path d="M2 6H33M2 15H18M2 24H12" stroke="currentColor" stroke-width="4.5"/>
+      <path d="m17 24 5 5 12-13" fill="none" stroke="var(--lime)" stroke-width="4.5"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="../" class="brand"><svg aria-hidden="true"><use href="#brand"/></svg>Build Production Website</a>
+      <a class="github" aria-label="GitHub" href="https://github.com/imdyusuf/build-production-website"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="layout">
+      <section aria-labelledby="title">
+        <p class="eyebrow mono">Visual regression / Preview</p>
+        <h1 id="title">Would this <em>ship?</em></h1>
+        <p class="summary">The workshop passed at four screen widths. Then we changed one CSS rule at each width. See what the release check caught.</p>
+        <div id="cases" role="group" aria-label="Choose a deliberate change" hidden>
+          <button data-width="320"><span>320 px</span>Overflow</button>
+          <button data-width="390"><span>390 px</span>Overlap</button>
+          <button data-width="768"><span>768 px</span>Shift</button>
+          <button data-width="1440"><span>1440 px</span>Color</button>
+        </div>
+        <p id="notice" role="status">The viewer needs JavaScript. You can also <a href="report.json">read the raw results</a>.</p>
+        <div id="decision" hidden aria-live="polite" aria-atomic="true">
+          <div class="verdict"><span>Failed</span> <strong id="count"></strong></div>
+          <h2 id="finding"></h2>
+          <p id="reason"></p>
+          <code id="edit"></code>
+        </div>
+      </section>
+      <section id="viewer" aria-label="Screenshot comparison" hidden>
+        <div class="tabs" role="group" aria-label="Screenshot mode">
+          <button data-mode="reference">Before</button>
+          <button data-mode="current">After</button>
+          <button data-mode="split">Split</button>
+          <button data-mode="difference">Diff</button>
+        </div>
+        <div class="stage">
+          <div id="sheet">
+            <img id="reference" alt="">
+            <div id="layer"><img id="current" alt=""></div>
+            <img id="difference" alt="">
+            <div id="line" hidden></div>
+            <input id="slider" type="range" min="0" max="100" value="50" aria-label="Reveal more of the original on the left" hidden>
+          </div>
+        </div>
+        <div id="legend"><p id="hint"></p><a id="open">Open full size</a></div>
+      </section>
+    </div>
+    <section class="method">
+      <div>
+        <p class="eyebrow mono">Reproduce the test</p>
+        <h2>Run it on your machine.</h2>
+        <code>npm run proof:visual</code>
+      </div>
+      <div>
+        <p>We rendered the v1.0.0 workshop and the current page in the same Chromium environment. The four deliberate changes appear only in the test browser. No appointments were created.</p>
+        <p>The example allows 32 changed pixels for minor rendering variation. The default is zero. A covered control or an overlap between elements marked as separate fails independently. Movement between builds is different from layout shift during loading.</p>
+        <div class="resources">
+          <a href="https://github.com/imdyusuf/build-production-website/blob/main/docs/benchmarks.md#can-the-release-check-detect-visual-changes">Test protocol</a>
+          <a href="https://github.com/imdyusuf/build-production-website/blob/main/skills/build-production-website/references/visual-regression.md">Use your own site</a>
+          <a href="report.json">Raw results</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

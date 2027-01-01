@@ -1,0 +1,63 @@
+.bar{justify-content:space-between}
+.layout{display:grid;grid-template-columns: .95fr 1.15fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:clamp(2.4rem,5.6vw,6rem)}
+.layout>section{min-width:0}
+h1{font-size:clamp(2.8rem,4.95vw,4.45rem);margin:.7rem 0 1.2rem}
+.summary,.method p:not(.eyebrow),#reason,#notice{color:#c0c7c4;line-height:1.6}
+.summary{font-size:clamp(1.02rem,1.25vw,1.2rem);max-width:32rem}
+#cases,.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
+#cases{margin:2.1rem 0;gap:.55rem}
+#cases button,.tabs button{transition:none;border:1px solid transparent;border-radius:.5rem;font-size:.92rem;font-weight:570;color:#c9d1ce}
+#cases button{background:#171b1a;border-color:#343936;padding:.72rem .2rem}
+#cases button span{display:block;font:500 .78rem/1.75 var(--mono);color:#aab7b1}
+#cases button[aria-pressed=false]:hover,.tabs button[aria-pressed=false]:hover{background:#282f2b}
+#cases [aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:#172112}
+#cases [aria-pressed=true] span{color:#cdfbad}
+#decision{border-top:1px solid var(--line);padding-top:1.65rem;min-height:14rem}
+.verdict{display:flex;align-items:center;gap:.9rem;font:.82rem var(--mono)}
+.verdict span{color:#ffabc0;background:#311b23;border:1px solid #643141;border-radius:.35rem;padding:.3rem .55rem}
+.verdict strong{font-weight:470;color:#d3d8d5}
+.layout h2,.method h2{font-size:clamp(1.5rem,2vw,2rem);line-height:1.2;letter-spacing:-.04em;margin:1rem 0 .6rem;font-weight:590}
+code{font:500 .89rem/1.6 var(--mono);background:#131716;border:1px solid var(--line);display:block;padding:.9rem 1rem;border-radius:.5rem;color:#d6ebc3;margin-top:1.2rem;overflow-wrap:anywhere}
+#viewer{border:1px solid #353b38;background:#121514;border-radius:1rem;overflow:hidden}
+.tabs{margin:.65rem}
+.tabs button{padding:.57rem .1rem;min-height:44px}
+.tabs [aria-pressed=true]{color:#101412;background:var(--lime)}
+.tabs button:focus-visible{outline-offset:1px}
+.stage{background-color:#1a1e1d;background-image:radial-gradient(#343b38 1px,transparent 1px);background-size:16px 16px;display:grid;place-items:center;min-height:clamp(30rem,62vh,42rem);padding:1.2rem;border-block:1px solid #2b312e}
+#sheet{position:relative;width:min(100%,calc(var(--ratio) * clamp(27rem,58vh,39rem)));aspect-ratio:var(--ratio);box-shadow:0 .65rem 1.6rem #0004}
+#sheet img,#layer,#slider,#line{position:absolute;top:0;left:0;margin:0}
+#layer,#slider{height:100%;width:100%}
+#sheet img{display:block;height:auto}
+#layer{clip-path:inset(0 0 0 var(--reveal,50%))}
+#difference{width:100%}
+#line{left:var(--reveal,50%);height:100%;border-left:2px solid #151c16;box-shadow:-1px 0 var(--lime)}
+#line::before{content:'↔';position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);width:2.2rem;height:2.2rem;display:grid;place-items:center;font-size:1.2rem;color:#11200b;background:var(--lime);border-radius:50%;border:1px solid #171d16}
+#slider{opacity:0;cursor:ew-resize;touch-action:pan-y}
+#sheet:focus-within{outline:3px solid var(--lime);outline-offset:5px}
+#legend{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.95rem 1.15rem;color:#bbc6c1;font-size:.87rem}
+#legend a,.resources a,#notice a{color:var(--lime);text-decoration:underline;text-underline-offset:.25rem}
+#legend a{flex:none}
+.method{display:grid;grid-template-columns:.95fr 1.15fr;gap:clamp(2rem,5vw,5rem);border-top:1px solid var(--line);padding-block:3rem 6rem}
+.method p+p{margin-top:1rem}
+.resources{display:flex;flex-wrap:wrap;gap:1rem 1.45rem;margin-top:1.25rem}
+#notice{margin-top:1.5rem}
+@media(max-width:67rem){#cases{grid-template-columns:1fr 1fr}#cases button span{display:inline;margin-right:.5rem}}
+@media(max-width:54rem){
+  .layout,.method{grid-template-columns:minmax(0,1fr);gap:1.7rem}
+  main.wrap{max-width:40rem}
+  #decision{min-height:0;padding-top:1.25rem}
+  #cases{margin:1.4rem 0}
+  .stage{min-height:0}
+  .method{padding-block:2.1rem 4rem}
+  #sheet{width:min(100%,calc(var(--ratio) * 34rem))}
+}
+@media(max-width:28rem){
+  .tabs{gap:0;margin:.35rem}
+  .tabs button,#legend{font-size:.8rem}
+  #legend{padding:.8rem}
+  .stage{padding:1.1rem}
+  #cases button{font-size:.86rem}
+  #cases button span{font-size:.7rem;margin-right:.25rem}
+  .verdict{font-size:.74rem}
+  h1{font-size:clamp(2.2rem,10vw,2.8rem)}
+}

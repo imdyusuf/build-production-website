@@ -1,0 +1,246 @@
+{
+  "scope": "visual-comparison",
+  "revision": "b38c9bf875720773",
+  "status": "failed",
+  "passed": 0,
+  "failed": 4,
+  "blocked": 0,
+  "total": 4,
+  "results": [
+    {
+      "id": "press-320",
+      "route": "/",
+      "width": 320,
+      "maxDiffPixels": 32,
+      "images": {
+        "reference": "press-320-reference.png",
+        "current": "press-320-current.png",
+        "difference": "press-320-difference.png"
+      },
+      "issues": [
+        "Horizontal overflow or wrong viewport (399 px)",
+        "Outside layout or empty anchor reserve",
+        "Outside layout or empty anchor schedule",
+        "reserve width changed by 98.375 px",
+        "schedule width changed by 98.375 px",
+        "Full page dimensions changed",
+        "Pixel allowance exceeded"
+      ],
+      "status": "failed",
+      "baseline": "49c594761349db8f4bb2c24952712c0ba349d0730b6c6ad42cf81f95f2345fb6",
+      "boxes": {
+        "poster": {
+          "x": 19.1875,
+          "y": 95,
+          "width": 281.625,
+          "height": 112.640625
+        },
+        "reserve": {
+          "x": 19.1875,
+          "y": 605.9375,
+          "width": 380,
+          "height": 54.390625
+        },
+        "schedule": {
+          "x": 19.1875,
+          "y": 501.9375,
+          "width": 380,
+          "height": 90
+        },
+        "summary": {
+          "x": 19.1875,
+          "y": 416.84375,
+          "width": 281.625,
+          "height": 67.09375
+        },
+        "title": {
+          "x": 19.1875,
+          "y": 262.4375,
+          "width": 281.625,
+          "height": 49.90625
+        }
+      },
+      "pixels": 70698,
+      "bounds": {
+        "left": 105,
+        "top": 0,
+        "right": 398,
+        "bottom": 843
+      },
+      "dimensionsChanged": true
+    },
+    {
+      "id": "press-390",
+      "route": "/",
+      "width": 390,
+      "maxDiffPixels": 32,
+      "images": {
+        "reference": "press-390-reference.png",
+        "current": "press-390-current.png",
+        "difference": "press-390-difference.png"
+      },
+      "issues": [
+        "Overlap between schedule and reserve",
+        "Covered control at body > main:nth-of-type(1) > section:nth-of-type(1) > form:nth-of-type(1) > fieldset:nth-of-type(1) > label:nth-of-type(1) > input:nth-of-type(1)",
+        "Covered control at body > main:nth-of-type(1) > section:nth-of-type(1) > form:nth-of-type(1) > fieldset:nth-of-type(1) > label:nth-of-type(2) > input:nth-of-type(1)",
+        "reserve y changed by -48 px",
+        "Pixel allowance exceeded"
+      ],
+      "status": "failed",
+      "baseline": "11159cce87bb2f0857acf7e39f8a7b77a4ab5bffd0be401f3d0820a42c1a84ef",
+      "boxes": {
+        "poster": {
+          "x": 23.390625,
+          "y": 95,
+          "width": 343.21875,
+          "height": 137.28125
+        },
+        "reserve": {
+          "x": 23.390625,
+          "y": 558.671875,
+          "width": 343.21875,
+          "height": 54.390625
+        },
+        "schedule": {
+          "x": 23.390625,
+          "y": 502.671875,
+          "width": 343.21875,
+          "height": 90
+        },
+        "summary": {
+          "x": 23.390625,
+          "y": 417.578125,
+          "width": 343.21875,
+          "height": 67.09375
+        },
+        "title": {
+          "x": 23.390625,
+          "y": 287.078125,
+          "width": 343.21875,
+          "height": 51.5
+        }
+      },
+      "pixels": 33048,
+      "bounds": {
+        "left": 23,
+        "top": 559,
+        "right": 366,
+        "bottom": 660
+      },
+      "dimensionsChanged": false
+    },
+    {
+      "id": "press-768",
+      "route": "/",
+      "width": 768,
+      "maxDiffPixels": 32,
+      "images": {
+        "reference": "press-768-reference.png",
+        "current": "press-768-current.png",
+        "difference": "press-768-difference.png"
+      },
+      "issues": [
+        "title x changed by -18 px",
+        "Pixel allowance exceeded"
+      ],
+      "status": "failed",
+      "baseline": "2e3271d8a408ffea8944c8a3e97e7d5c36daf83003fc020be809db5d0f4bc0cc",
+      "boxes": {
+        "poster": {
+          "x": 38.390625,
+          "y": 188.75,
+          "width": 317.953125,
+          "height": 397.4375
+        },
+        "reserve": {
+          "x": 411.640625,
+          "y": 551.484375,
+          "width": 317.96875,
+          "height": 54.390625
+        },
+        "schedule": {
+          "x": 411.640625,
+          "y": 447.484375,
+          "width": 317.96875,
+          "height": 90
+        },
+        "summary": {
+          "x": 411.640625,
+          "y": 341.484375,
+          "width": 317.96875,
+          "height": 82
+        },
+        "title": {
+          "x": 393.640625,
+          "y": 169.875,
+          "width": 317.96875,
+          "height": 51.109375
+        }
+      },
+      "pixels": 3565,
+      "bounds": {
+        "left": 394,
+        "top": 178,
+        "right": 612,
+        "bottom": 211
+      },
+      "dimensionsChanged": false
+    },
+    {
+      "id": "press-1440",
+      "route": "/",
+      "width": 1440,
+      "maxDiffPixels": 32,
+      "images": {
+        "reference": "press-1440-reference.png",
+        "current": "press-1440-current.png",
+        "difference": "press-1440-difference.png"
+      },
+      "issues": [
+        "Pixel allowance exceeded"
+      ],
+      "status": "failed",
+      "baseline": "a265911feec8be77998e24cb5d9f1431c01bba69168fd9e423fc8871f23d7c2a",
+      "boxes": {
+        "poster": {
+          "x": 197,
+          "y": 169,
+          "width": 481.15625,
+          "height": 601.4375
+        },
+        "reserve": {
+          "x": 761.828125,
+          "y": 645.15625,
+          "width": 481.171875,
+          "height": 54.390625
+        },
+        "schedule": {
+          "x": 761.828125,
+          "y": 541.15625,
+          "width": 481.171875,
+          "height": 90
+        },
+        "summary": {
+          "x": 761.828125,
+          "y": 435.15625,
+          "width": 481.171875,
+          "height": 82
+        },
+        "title": {
+          "x": 761.828125,
+          "y": 240.6875,
+          "width": 481.171875,
+          "height": 90.46875
+        }
+      },
+      "pixels": 26243,
+      "bounds": {
+        "left": 762,
+        "top": 645,
+        "right": 1242,
+        "bottom": 699
+      },
+      "dimensionsChanged": false
+    }
+  ]
+}
