@@ -7,6 +7,7 @@ import { inspectPage } from '../skills/build-production-website/scripts/check-si
 import { inspectRender } from '../skills/build-production-website/scripts/check-render.mjs'
 import { runJourneys } from '../skills/build-production-website/scripts/check-journeys.mjs'
 import { auditQuality } from '../skills/build-production-website/scripts/audit-quality.mjs'
+import { requirements } from '../skills/build-production-website/scripts/plan-journeys.mjs'
 import { scoreRelease } from '../skills/build-production-website/scripts/score-release.mjs'
 
 const press = (page, name) => page.getByRole('button', { name, exact: true }).press('Enter')
@@ -196,16 +197,17 @@ try {
           ({ page }) =>
             id === 'reserve' ? ticket(page, site, retry) : bookmark(page, retry)
         const tests = { [id]: { success: run(false), recovery: run(true) } }
+        const inventory = [{ id, route, success: expected, recovery: { ...expected, unchanged: true } }]
+        plan.push(...requirements(inventory, [width]))
         const journeys = await runJourneys({
           origin: site.origin,
           revision,
           width,
           tests,
-          plan: [{ id, route, success: expected, recovery: { ...expected, unchanged: true } }],
+          plan: inventory,
         })
         assert.equal(journeys.status, 'passed', JSON.stringify(journeys))
         result.journeys.push(journeys)
-        plan.push({ kind: 'journey', id: id + '-' + width, journey: id, width })
         console.log(id, width, 'initial HTML, success and recovery passed')
       } finally {
         site.close()

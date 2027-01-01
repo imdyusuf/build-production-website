@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createHash } from 'node:crypto'
 import { realpathSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -20,7 +21,7 @@ const scalar = (value) =>
   Number.isFinite(value) ||
   (typeof value === 'string' && value.length <= 160 && value.trim().length > 0)
 
-function validate({ origin, revision, plan }) {
+export function validateJourneyPlan({ origin, revision, plan }) {
   const base = localOrigin(origin)
   if (typeof revision !== 'string' || !/^[a-z0-9][a-z0-9._-]{0,127}$/i.test(revision)) {
     throw Error(
@@ -41,7 +42,11 @@ function validate({ origin, revision, plan }) {
     }
     seen.add(row.id)
     validateRoute(row.route, base)
-    if (Object.keys(row).some((k) => !['id', 'route', ...phases].includes(k)))
+    if (Object.hasOwn(row, 'timezoneId')) {
+      if (typeof row.timezoneId !== 'string' || !row.timezoneId.trim()) throw Error('Expected a browser time zone.')
+      new Intl.DateTimeFormat('en', { timeZone: row.timezoneId })
+    }
+    if (Object.keys(row).some((k) => !['id', 'route', 'timezoneId', ...phases].includes(k)))
       throw Error('Unknown plan field for ' + row.id)
     for (const phase of phases) {
       const fields = row[phase]
@@ -57,14 +62,23 @@ function validate({ origin, revision, plan }) {
   return base.origin
 }
 
+// A stable fingerprint links the checked expectations to the agreed plan.
+// Keep actual values and customer data out of the evidence file.
+export function journeyContract(item) {
+  const sorted = phases.map(phase => Object.keys(item[phase]).sort().map(key => [key, item[phase][key]]))
+  const payload = [item.id, item.route, item.timezoneId ?? null, ...sorted]
+  return createHash('sha256').update(JSON.stringify(payload)).digest('hex')
+}
+
 async function measure(browser, origin, item, scenario, test, width) {
   const context = await browser.newContext({
     viewport: { width, height: 900 },
     serviceWorkers: 'block',
     baseURL: origin,
+    timezoneId: item.timezoneId,
   })
   const fields = Object.keys(item[scenario])
-  const base = { id: item.id, scenario, fields }
+  const base = { id: item.id, scenario, fields, contract: journeyContract(item) }
   let timer
   try {
     const page = await context.newPage()
@@ -108,7 +122,7 @@ async function measure(browser, origin, item, scenario, test, width) {
 }
 
 export async function runJourneys({ origin, revision, plan, tests = {}, width = 390 }) {
-  const base = validate({ origin, revision, plan })
+  const base = validateJourneyPlan({ origin, revision, plan })
   if (!Number.isInteger(width) || width < 240 || width > 4096)
     throw Error('Choose a CSS width from 240 to 4096.')
   if (!isObject(tests)) throw Error('Expected a named export called tests.')
@@ -167,7 +181,7 @@ async function main() {
   const origin = positionals[0]
   const plan = JSON.parse(await readFile(resolve(values.plan), 'utf8'))
   const config = { origin, plan, revision: values.revision, width: Number(values.width) }
-  validate(config)
+  validateJourneyPlan(config)
   if (values.tests) {
     const mod = await import(pathToFileURL(resolve(values.tests)).href)
     if (!isObject(mod.tests)) throw Error('Expected a named export called tests.')

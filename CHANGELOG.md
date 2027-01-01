@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.1.0-dev.1
+
+Development preview on `main`. The latest tagged install remains v1.0.0.
+
+- Turn a short brief into a reviewable browser test plan for bookings, inquiries, catalogs and saved selections.
+- Run a visitor journey in a specified browser time zone. Distinguish a rejected write from a saved record whose reply never arrived.
+- Bind release evidence to the reviewed route, time zone, expected fields and values. Existing hand-written release rows remain supported.
+
 ## 1.0.0
 
 Released December 31, 2026 under the MIT license.

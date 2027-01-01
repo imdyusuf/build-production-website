@@ -27,8 +27,19 @@ function validate(plan, revision, reports) {
     ids.add(item.id)
     if (item.kind === 'review' && validFields(item, [])) continue
     if (!validWidth(item.width)) throw Error('Check plan kind and width.')
-    if (item.kind === 'journey' && idOK(item.journey) && validFields(item, ['width', 'journey']))
+    if (item.kind === 'journey' && idOK(item.journey) &&
+        validFields(item, ['width', 'journey', 'contract', 'fields'])) {
+      if ('contract' in item || 'fields' in item) {
+        const fields = item.fields
+        if (typeof item.contract !== 'string' || !/^[0-9a-f]{64}$/.test(item.contract) ||
+            !object(fields) || Object.keys(fields).length !== 2 ||
+            !['success', 'recovery'].every(phase =>
+              Array.isArray(fields[phase]) && fields[phase].length &&
+              fields[phase].every(idOK) && new Set(fields[phase]).size === fields[phase].length))
+          throw Error('Invalid journey contract or required observation fields.')
+      }
       continue
+    }
     if (
       item.kind !== 'audit' ||
       !validFields(item, ['route', 'width', 'limits', 'interaction', 'lighthouseRuns', 'assets'])
@@ -124,6 +135,9 @@ function verdict(item, current) {
       row?.status !== 'passed' ||
       !Array.isArray(row.fields) ||
       !row.fields.length ||
+      (item.contract && (row.contract !== item.contract ||
+        row.fields.length !== item.fields[scenario].length ||
+        !item.fields[scenario].every(key => row.fields.includes(key)))) ||
       ['missing', 'mismatches', 'issues'].some((k) => !Array.isArray(row[k]) || row[k].length)
     )
       return 'blocked'

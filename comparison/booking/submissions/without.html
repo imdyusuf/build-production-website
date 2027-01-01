@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6ed">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath fill='%23fa5928' d='M1 21a21 21 0 0 1 42 0H1Zm0 3h42l-.9 4H1.9Zm2 7h38l-2.7 4H5.7Zm6 7h26q-13 10-26 0Z'/%3E%3C/svg%3E">
+<title>Free bike tune-up | Daymark Bicycle Repair Studio, Pune</title>
+<style>
+:root {
+  --ink:#142e29; --muted:#536560; --line:#d6dcd5; --paper:#f8f6ed;
+  --orange:#fa5928; --rust:#ad340c; --soft:#eef3ed; --error:#a12910;
+  font-family:"Helvetica Neue",Arial,sans-serif; color:var(--ink); background:var(--paper);
+  -webkit-text-size-adjust:100%;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,figure,dl,dd {margin:0}
+body {min-height:100vh; display:flex; flex-direction:column}
+button,input,a {font:inherit; color:inherit; touch-action:manipulation}
+button,a {cursor:pointer; -webkit-tap-highlight-color:transparent}
+button {background:none; padding:0; border:none; font-weight:600}
+button:disabled {cursor:default}
+button,a,input {transition:background-color .15s,border-color .15s,box-shadow .15s}
+:is(button,input,a):focus-visible {outline:3px solid #1864bb; outline-offset:3px}
+h2:focus {outline:0}
+svg {display:block; fill:none; flex-shrink:0}
+.ico {width:1.25em; height:1.25em; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.row {display:flex; align-items:center; gap:10px}
+.between {justify-content:space-between}
+.shell {width:min(88%,1192px); margin-inline:auto}
+header {border-bottom:1px solid #193c302f}
+header .shell {min-height:92px}
+.brand {gap:9px; font-size:34px; letter-spacing:-.052em; font-weight:900; -webkit-text-stroke:1px; transform:skew(-7deg); line-height:1}
+.brand svg {width:44px; height:44px; transform:skew(7deg)}
+.studio {font-weight:500; font-size:15px; letter-spacing:-.015em; border-left:1px solid #b7c0b5; padding:4px 0 4px 24px; margin-left:14px}
+.location {font-size:16px; font-weight:600; letter-spacing:-.025em; gap:7px}
+main {display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(44px,6vw,100px); padding-block:clamp(46px,6.5vh,88px); flex:1}
+h1 {font-size:clamp(74px,7.85vw,110px); line-height:.94; letter-spacing:-.052em; margin-left:-.043em; font-weight:800; -webkit-text-stroke:.011em}
+h1 span {color:var(--orange)}
+.lead {margin-top:24px; font-size:clamp(18px,1.45vw,21px); line-height:1.45; color:#374d47; letter-spacing:-.019em; max-width:22em; text-wrap:balance}
+.landscape {margin:22px -3% 0 -4%; width:107%}
+.landscape svg {width:100%; overflow:visible}
+.panel {width:100%; padding:clamp(26px,3vw,42px); border:1px solid #dfe2db; background:#fffffc; border-radius:24px; box-shadow:0 18px 46px #1933210b,0 4px 6px #19332106; align-self:center; scroll-margin:16px; min-width:0}
+.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.panel-top {padding-bottom:24px; margin-bottom:24px; border-bottom:1px solid var(--line)}
+h2 {font-size:clamp(28px,2.35vw,36px); letter-spacing:-.042em; line-height:1.1; font-weight:700}
+.step {font-size:14px; line-height:1.2; color:var(--muted); white-space:nowrap}
+h3,.label {font-size:18px; font-weight:600; letter-spacing:-.035em; gap:9px}
+.month {margin-bottom:16px}
+.nav {gap:8px}
+.nav button,.refresh {display:grid; place-items:center; border-radius:50%; width:38px; height:38px; border:1px solid var(--line)}
+.nav button:disabled {color:#adb5b2; border-color:#e8ebe6}
+.dates,.times {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px}
+.choice {transition:none; border:1px solid #cbd3cb; border-radius:11px; background:white; font-size:15px; font-variant-numeric:tabular-nums; font-weight:600}
+.choice.day {display:flex; flex-direction:column; gap:4px; align-items:center; justify-content:center; min-height:83px; font-size:14px; color:var(--muted); font-weight:500}
+.day strong {font-size:24px; color:var(--ink); letter-spacing:-.04em}
+.choice[aria-pressed=true] {color:white; background:var(--ink); border-color:var(--ink)}
+.choice[aria-pressed=true] strong {color:inherit}
+@media(hover:hover) {
+  :is(.choice[aria-pressed=false],.nav button,.refresh):hover:enabled {border-color:#456c61; background:var(--soft)}
+  .primary:hover:enabled,a.primary:hover {background:#ff7248}
+  .link:hover {color:#8d2c11}
+}
+.times-head {margin:30px 0 18px}
+.zone {font-size:13px; color:var(--muted)}
+.times {grid-template-columns:repeat(3,minmax(0,1fr)); max-height:260px; overflow:auto; padding:6px; margin:-6px; scrollbar-width:thin}
+.times button {min-height:49px; letter-spacing:-.015em}
+.primary {text-decoration:none; background:var(--orange); color:#0c211c; justify-content:center; gap:12px; width:100%; min-height:57px; font-size:18px; font-weight:700; letter-spacing:-.024em; border-radius:12px; margin-top:32px}
+.primary:disabled {background:#e3e9e2; color:#52645d}
+.link {text-decoration:underline; text-underline-offset:4px; padding-block:10px; font-size:15px}
+.notice {color:var(--error); border-radius:10px; font-size:15px; line-height:1.45; background:#fff1e9; padding:14px; margin-bottom:16px; overflow-wrap:anywhere}
+.summary {border-radius:14px; background:var(--soft); padding:20px; margin-bottom:24px; font-size:16px; line-height:1.5; letter-spacing:-.02em}
+.field {margin-top:19px}
+label {display:block; font-weight:600; font-size:16px; letter-spacing:-.015em}
+input {margin-top:9px; padding:14px; border-radius:10px; border:1px solid #96a89e; height:52px; width:100%; font-size:17px; background:#fff}
+input[aria-invalid=true] {border-color:var(--error)}
+.invalid {font-size:14px; color:var(--error); margin-top:6px}
+.status {min-height:380px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px}
+.note {font-size:16px; line-height:1.55; color:var(--muted); max-width:340px; overflow-wrap:anywhere}
+.status .primary {margin-top:10px}
+.symbol {background:var(--soft); width:66px; height:66px; border-radius:50%; display:grid; place-items:center; margin-bottom:10px; font-size:26px}
+.spinner {width:32px; height:32px; border-radius:50%; border:3px solid var(--line); border-top-color:var(--ink); animation:turn 1s linear infinite}
+@keyframes turn {to{transform:rotate(360deg)}}
+.receipt .symbol {background:var(--ink); color:white}
+.receipt h2 {margin-bottom:12px}
+.receipt dl {margin-block:28px}
+.receipt dl .row {border-bottom:1px solid var(--line); padding-block:16px; justify-content:space-between}
+dt {color:var(--muted)}
+dd {font-weight:600; text-align:right; overflow-wrap:anywhere}
+@media(max-width:1050px) {
+  .shell {width:92%}
+  main {gap:30px; grid-template-columns: .9fr 1.1fr}
+  .panel {padding:26px}
+}
+@media(min-width:821px) and (max-height:820px) {
+  header .shell {min-height:76px}
+  main {padding-block:23px}
+  h1 {font-size:min(8vw,94px)}
+  .landscape {width:99%; margin:12px 0 0 -2%}
+  .lead {margin-top:20px}
+  .panel {padding-block:29px}
+  .panel-top {padding-bottom:20px; margin-bottom:19px}
+  .times-head {margin-top:23px}
+  .primary {margin-top:25px}
+}
+@media(max-width:820px) {
+  .shell {width:min(92%,580px)}
+  header .shell {min-height:74px}
+  .brand {font-size:29px}
+  .brand svg {width:38px; height:38px}
+  .studio {display:none}
+  main {display:block; padding-block:36px}
+  .intro {display:grid; grid-template-columns:53% 47%; align-items:center}
+  h1 {font-size:clamp(46px,10.9vw,68px)}
+  .lead {grid-column:1/-1; font-size:17px; margin:16px 0 24px; max-width:30em}
+  .landscape {grid-area:1/2; width:100%; margin:0}
+  .panel {padding:30px}
+  .status {min-height:270px}
+}
+@media(max-width:540px) {
+  .shell {width:calc(100% - 32px)}
+  header .shell {min-height:67px}
+  .brand {font-size:26px; gap:6px}
+  .brand svg {width:33px; height:33px}
+  .location {font-size:14px; gap:4px}
+  main {padding-block:28px}
+  h1 {font-size:clamp(36px,11.2vw,60px)}
+  .intro {padding:0 4px}
+  .lead {font-size:16px; line-height:1.4; margin:14px 0 22px}
+  .panel {border-radius:18px; padding:24px 18px}
+  h2 {font-size:26px}
+  .panel-top {margin-bottom:17px; padding-bottom:18px}
+  .step,.zone {font-size:12px}
+  .month {margin-bottom:13px}
+  .nav {gap:6px}
+  .nav button {width:36px; height:36px}
+  h3 {font-size:16px; gap:6px}
+  .dates,.times {gap:7px}
+  .choice.day {min-height:66px; font-size:13px}
+  .day strong {font-size:20px}
+  .times-head {margin:23px 0 15px}
+  .times button {font-size:14px; min-height:46px}
+  .primary {min-height:52px; margin-top:24px; font-size:17px}
+  .summary {padding:14px; font-size:15px}
+}
+@media(max-width:370px) {
+  .shell {width:calc(100% - 20px)}
+  .panel {padding:21px 13px}
+  h2 {font-size:23px}
+  .times button {font-size:13px}
+  .zone {font-size:11px}
+  h3 {font-size:15px}
+
+}
+@media(prefers-reduced-motion:reduce) {*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M7.5 2v5m9-5v5M3 10h18M8 14h.15m3.85 0h.15m3.85 0h.15m-8.15 4h.15m3.85 0h.15"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2.5"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.5 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="retry" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.5 6M4 5v6h6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6m0 3.5h.01"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</defs>
+</svg>
+<header>
+  <div class="shell row between">
+    <div class="row">
+      <div class="brand row">
+        <svg aria-hidden="true" viewBox="0 0 44 44" fill="#fa5928">
+          <path fill="#fa5928" d="M1 21a21 21 0 0 1 42 0H1Zm0 3h42l-.9 4H1.9Zm2 7h38l-2.7 4H5.7Zm6 7h26q-13 10-26 0Z"/>
+          <path fill="#f8f6ed" d="m22 19-8 24h7Zm2 1 2 23h6Z"/>
+        </svg>
+        Daymark
+      </div>
+      <span class="studio">Bicycle Repair Studio</span>
+    </div>
+    <div class="location row"><svg class="ico" aria-hidden="true"><use href="#pin"/></svg>Pune, India</div>
+  </div>
+</header>
+<main class="shell">
+  <div class="intro">
+    <h1>Free bike<br>tune-up<span>.</span></h1>
+    <p class="lead">Give your bike 30 minutes of hands-on care at our Pune studio.</p>
+    <figure aria-hidden="true" class="landscape">
+    <svg viewBox="0 0 600 330">
+      <defs>
+        <g id="rays" stroke="#354c44" stroke-width=".92">
+          <path d="M-5 0 19-91 M5 0-19-91 M-5 0 19 91 M5 0-19 91"/>
+        </g>
+        <g id="wheel">
+          <circle r="96" stroke="#102b26" stroke-width="11"/>
+          <circle r="97.5" stroke="#536359" stroke-width="1.4"/>
+          <circle r="91" stroke="#cf995d" stroke-width="4"/>
+          <circle r="88" stroke="#142e29" stroke-width="4"/>
+          <circle r="88" stroke="#f8f6ed" stroke-width="1.2"/>
+          <use href="#rays"/><use href="#rays" transform="rotate(22.5)"/><use href="#rays" transform="rotate(45)"/>
+          <use href="#rays" transform="rotate(67.5)"/><use href="#rays" transform="rotate(90)"/>
+          <use href="#rays" transform="rotate(112.5)"/><use href="#rays" transform="rotate(135)"/>
+          <use href="#rays" transform="rotate(157.5)"/>
+          <path stroke="#102b26" stroke-width="3" d="M0-86v10"/>
+          <circle fill="#f8f6ed" r="6" stroke="#102b26" stroke-width="4"/>
+        </g>
+        <g id="pine" fill="currentColor">
+          <path d="M-1 0v-10h-12l8-13-6 2 8-15-5 3 8-24 8 24-5-3 8 15-6-2 8 13H1V0"/>
+        </g>
+        <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r=".68" fill="#192d20" opacity=".35"/>
+        </pattern>
+        <g id="pedal" stroke="#122e27" stroke-linejoin="round">
+          <path d="M0 0 35 35" stroke-width="9" stroke-linecap="round"/>
+          <path d="M0 0 35 35" stroke-width="4" stroke="#94a69a"/>
+          <path d="M21 33h29v5H21Z" fill="#133028" stroke-width="2"/>
+          <path d="M23 35h9m7 0h8" stroke="#f9a04f" stroke-width="2"/>
+        </g>
+      </defs>
+      <!-- Western Ghats -->
+      <circle cx="466" cy="94" r="74" fill="#ff7040"/>
+      <path d="M381 113h170m-166 10h160m-156 11h147m-143 12h137m-125 13h115" stroke="#f8f6ed" stroke-width="3"/>
+      <path fill="#d8dfcb" d="m15 215 62-61 18-5 46-37 31 20 31 8 69 43 74-35 30-5 45-22 39-18 25 7 34 32 15 6 49 48-14 72H43Z"/>
+      <path fill="#a6beab" d="m15 215 46-45 56-25-29 30 42-14 71-38 37 12 113 53 23-29 60-28-8 23 46-20 32-20 22-6 49 59 11 45-55 77H54Z"/>
+      <path fill="#678c79" d="m20 195 32-36 18 2 83 27 40 11 63-27 59-8 82 34 59-15 100-31 29 53L562 267l-492-7Z"/>
+      <path fill="url(#hatch)" d="M23 192 75 155 212 204 309 167 419 190 565 153 581 218 20 229Z"/>
+      <g color="#446e5c">
+        <use href="#pine" transform="translate(76 199) scale(1.1)"/><use href="#pine" transform="translate(97 197) scale(.88)"/>
+        <use href="#pine" transform="translate(536 176) scale(.95)"/><use href="#pine" transform="translate(522 186) scale(.76)"/>
+        <use href="#pine" transform="translate(504 181) scale(1.13)"/>
+      </g>
+      <g color="#214d40">
+        <use href="#pine" transform="translate(51 209) scale(1.56)"/><use href="#pine" transform="translate(29 221) scale(1.1)"/>
+        <use href="#pine" transform="translate(67 213) scale(.97)"/><use href="#pine" transform="translate(549 218) scale(1.47)"/>
+        <use href="#pine" transform="translate(575 222) scale(1.9)"/><use href="#pine" transform="translate(525 220) scale(1.28)"/>
+        <use href="#pine" transform="translate(598 227) scale(.72)"/>
+      </g>
+      <path fill="#214d40" d="m7 215 57-18 53 3 151 32 132-3 156-29 44 19-23 23-404 34-162-43Z"/>
+      <path fill="#f8f6ed" d="M-4 221q133-13 236-2c135 14 280 19 374 3v91H-4Z"/>
+      <path stroke="#152e29" stroke-width="2.7" stroke-linecap="round" d="M49 79q7-2 12 5 1-7 8-9m10-21q9-1 15 6 1-10 11-12m-6 36q6-2 10 4 1-6 7-8"/>
+      <g stroke="#94a598" stroke-width="1.6" stroke-linecap="round">
+        <path d="M19 266h78m-58-8h23m-56 42h44m-8-11h38m29-52h182m-171 12h90m-47 17h74m-30 29h94m42-30h60m-18 28h143m-9-23h52m-18-16h33m-17 48h40"/>
+      </g>
+      <path d="M20 320q283-8 565 0-293 8-565 0Z" fill="#15362c"/>
+      <use href="#wheel" x="146" y="219"/><use href="#wheel" x="450" y="219"/>
+      <use href="#pedal" transform="translate(276 236) rotate(180)"/>
+      <g stroke-linecap="round" stroke-linejoin="round" stroke="#112a22">
+        <!-- cables and cockpit -->
+        <path d="M430 75Q374 109 229 82M448 61C502 76 427 150 395 121" stroke-width="2.2"/>
+        <path d="M231 92 217 48M389 83l-7-25 37-7" stroke-width="11"/>
+        <path d="M231 92 217 48M389 83l-7-25 37-7" stroke-width="6" stroke="#c7d0c6"/>
+        <path d="m211 51-15-9 50-3-24 11Z" stroke-width="3"/>
+        <path fill="#162d27" d="M180 34q12-7 36-1l43 2q8 1 8 6h-32q-19 1-30 5-17 4-25-12Z" stroke-width="3"/>
+        <path stroke="#63736a" d="M185 35q10-5 30-1l41 3" stroke-width="2"/>
+        <path d="M416 51l21-1c31 0 33 44-11 44h-8" stroke-width="12"/>
+        <path d="M428 50l19-9 8 16-12-4Z" stroke-width="6" fill="#142e29"/>
+        <path d="m454 55 14 33" stroke-width="5"/>
+        <path d="M421 50q45-4 33 29-4 11-31 14" stroke="#f7d39c" stroke-width="3.5" stroke-dasharray="1 7"/>
+        <!-- frame, fork and stays -->
+        <path d="m146 219 84-129 46 146Z" stroke-width="9"/>
+        <path d="m146 219 84-129 46 146Z" stroke-width="4" stroke="#fa5321"/>
+        <path d="M399 115Q432 217 450 219" stroke-width="11"/>
+        <path d="M399 115Q432 217 450 219" stroke-width="6" stroke="#fa5321"/>
+        <path d="M230 90 390 82M276 236 399 115M390 80l12 44M228 82l48 154" stroke-width="15"/>
+        <path d="M230 90 390 82M276 236 399 115M390 80l12 44M228 82l48 154" stroke="#fa5321" stroke-width="10"/>
+        <path d="M238 87 378 80M278 231 391 120M233 91l40 127" stroke="#ffac6c" stroke-width="1.4"/>
+        <path d="m220 83 14-4m146-1 16-4m-1 52 14-4" stroke-width="5"/>
+        <path d="m389 91 6 17" stroke="#f8f6ed" stroke-width="4"/>
+        <path d="m369 153 14-14m-71 70 11-11" stroke="#f8f6ed" stroke-width="8"/>
+        <text transform="translate(331 190) rotate(-44)" font-size="9.3" font-weight="900" fill="#fff7dd" stroke="none" font-style="italic">DAYMARK</text>
+        <!-- drivetrain -->
+        <circle cx="146" cy="219" r="14" fill="#a4b1a5" stroke-width="3"/>
+        <circle cx="146" cy="219" r="8" stroke-width="4"/>
+        <path d="M146 219l-7 24 17 10" stroke-width="8"/>
+        <path d="M146 205 277 209A27 27 0 0 1 276 263L156 257q-14-2-20-13l-4-25q0-12 14-14Z" stroke-width="3"/>
+        <circle cx="276" cy="236" r="24" stroke-width="6"/>
+        <circle cx="276" cy="236" r="20" stroke-width="2"/>
+        <path d="m276 236-5-21m5 21 19-11m-19 11 15 15m-15-15-11 19m11-19-22-5" stroke-width="6"/>
+        <use href="#pedal" x="276" y="236"/>
+        <circle cx="276" cy="236" r="5" stroke-width="3" fill="#e7e9df"/>
+        <circle cx="450" cy="219" r="4" stroke-width="2" fill="#e7e9df"/>
+        <circle cx="146" cy="219" r="4" stroke-width="2" fill="#e7e9df"/>
+      </g>
+    </svg>
+    </figure>
+  </div>
+  <section class="panel" aria-label="Book a tune-up" id="booking" aria-live="polite">
+    <div class="status"><div class="spinner"></div><p>Checking availability…</p></div>
+    <noscript>Please enable JavaScript to book a tune-up.</noscript>
+  </section>
+</main>
+<script>
+'use strict';
+const panel = document.querySelector('#booking');
+const icon = name => `<svg aria-hidden="true" class="ico"><use href="#${name}"/></svg>`;
+const escapeText = value => String(value).replace(/[&<>"']/g,
+  c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
+const format = options => {
+  const formatter = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Kolkata', ...options});
+  return instant => formatter.format(new Date(instant));
+};
+const date = format({weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const month = format({month:'long',year:'numeric'});
+const weekday = format({weekday:'short'});
+const dayOfMonth = format({day:'2-digit'});
+const time = format({hour:'numeric',minute:'2-digit',hour12:true});
+const endTime = instant => time(Date.parse(instant) + 30*60*1000);
+const storageKey = 'daymark.pending.v1';
+let pending = restorePending();
+let pages = [], pageIndex = 0, dayIndex = 0, selected = null;
+let details = {name:'',email:''};
+let busy = false;
+let conflict = null;
+
+function display(html, moveFocus = true) {
+  panel.innerHTML = html;
+  if (!moveFocus) return;
+  const target = panel.querySelector('h2');
+  if (target) {
+    target.tabIndex = -1;
+    target.focus({preventScroll:true});
+    const bounds = panel.getBoundingClientRect();
+    if (bounds.y < 0 || bounds.bottom > innerHeight) panel.scrollIntoView({block:'start'});
+  }
+}
+function loading(message) {
+  display(`<div class="status" role="status"><div class="spinner"></div><p>${message}</p></div>`, false);
+}
+function status(symbol, title, text, action, handler, moveFocus = true) {
+  display(`<div class="status"><div class="symbol">${icon(symbol)}</div>
+    <h2>${title}</h2><p class="note">${escapeText(text)}</p>
+    <button class="primary row">${action} ${icon('retry')}</button></div>`, moveFocus);
+  panel.querySelector('button').onclick = handler;
+}
+function step(title, number) {
+  return `<div class="panel-top row between"><h2>${title}</h2><span class="step">Step ${number} of 2</span></div>`;
+}
+function validSlot(slot) {
+  return typeof slot?.id === 'string' && slot.id.length > 0 &&
+    typeof slot.start === 'string' && Number.isFinite(Date.parse(slot.start));
+}
+function validBooking(value) {
+  return typeof value?.reference === 'string' && value.reference.length > 0 &&
+    validSlot({id:value.slotId, start:value.start});
+}
+function restorePending() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey));
+    if (saved && typeof saved.key === 'string' && validSlot(saved.slot) &&
+        typeof saved.name === 'string' && typeof saved.email === 'string') return saved;
+  } catch {}
+  return null;
+}
+function savePending(value) {
+  pending = value;
+  try {
+    if (value) sessionStorage.setItem(storageKey,JSON.stringify(value));
+    else sessionStorage.removeItem(storageKey);
+  } catch {}
+}
+async function request(path, init = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(),12000);
+  try {
+    const response = await fetch('/api/' + path, {cache:'no-store',signal:controller.signal,...init});
+    let data;
+    try {data = await response.json()} catch {}
+    return {status:response.status, data};
+  } finally {clearTimeout(timer)}
+}
+async function current() {
+  const response = await request('bookings/current');
+  if (response.status !== 200 || !(response.data === null || validBooking(response.data))) throw Error();
+  return response.data;
+}
+async function load(moveFocus = true) {
+  if (busy) return;
+  busy = true;
+  loading('Checking availability…');
+  let stage = 'your booking';
+  try {
+    const existing = await current();
+    if (existing) return confirmation(existing,moveFocus);
+    // A lost response may mean a booking is still being processed.
+    if (pending) return uncertain(moveFocus);
+    stage = 'available times';
+    const {status:code,data} = await request('slots');
+    if (code !== 200 || !Array.isArray(data?.slots) || !data.slots.every(validSlot)) throw Error();
+    const available = data.slots.filter(slot => slot.id !== conflict?.id);
+    if (!available.length) {
+      return status('calendar','No times available',conflict
+        ? 'That time was just taken. Please check back later for more appointments.'
+        : 'There are no openings right now. Please check back later for new appointments.',
+        'Refresh availability',() => load(),moveFocus);
+    }
+    preparePages(available);
+    picker(moveFocus);
+  } catch {
+    if (pending) return uncertain(moveFocus);
+    status('alert','Connection issue',
+      (conflict ? 'That time was just taken. ' : '') + 'We couldn’t check ' + stage + '. Please try again.',
+      'Try again',() => load(),moveFocus);
+  } finally {busy = false}
+}
+function preparePages(slots) {
+  pages = [];
+  pageIndex = dayIndex = 0;
+  selected = null;
+  for (const slot of slots.sort((a,b) => Date.parse(a.start)-Date.parse(b.start))) {
+    let page = pages.at(-1);
+    let day = page?.at(-1);
+    if (!day || date(day.start) !== date(slot.start)) {
+      if (!page || page.length === 5 || month(day.start) !== month(slot.start)) {
+        page = [];
+        pages.push(page);
+      }
+      day = {start:slot.start,slots:[]};
+      page.push(day);
+      if (conflict && date(conflict.start) === date(slot.start)) {
+        pageIndex = pages.length - 1;
+        dayIndex = page.length - 1;
+      }
+    }
+    day.slots.push(slot);
+  }
+}
+function picker(moveFocus = true) {
+  display(`${step('Book your visit',1)}
+    ${conflict ? '<p class="notice" role="alert">That time was just taken. Choose another time to continue.</p>' : ''}
+    <div class="month row between">
+      <h3 class="row" id="month">${icon('calendar')}<span></span></h3>
+      <div class="row nav">
+        <button id="previous" aria-label="Previous dates">${icon('left')}</button>
+        <button id="next" aria-label="Next dates">${icon('right')}</button>
+      </div>
+    </div>
+    <div class="dates" role="group" aria-label="Available dates"></div>
+    <div class="row between times-head">
+      <h3 class="row">${icon('clock')}Available times</h3>
+      <span class="zone">IST (UTC+5:30)</span>
+    </div>
+    <div class="times" role="group"></div>
+    <button id="continue" class="primary row" disabled>Continue ${icon('arrow')}</button>`,moveFocus);
+  const previous = document.querySelector('#previous'), next = document.querySelector('#next');
+  const forward = document.querySelector('#continue');
+  const dates = panel.querySelector('.dates'), times = panel.querySelector('.times');
+  function drawTimes() {
+    const day = pages[pageIndex][dayIndex];
+    times.setAttribute('aria-label', 'Available times on ' + date(day.start) + ' in IST');
+    times.innerHTML = day.slots.map(s => `<button class="choice" aria-pressed="${selected?.id === s.id}">${time(s.start)}</button>`).join('');
+    each(times,(button,index) => {
+      button.onclick = () => {
+        selected = day.slots[index];
+        mark(times,index);
+        forward.disabled = false;
+        if (conflict) {
+          conflict = null;
+          panel.querySelector('.notice')?.remove();
+        }
+      };
+    });
+    forward.disabled = !selected;
+    const active = times.querySelector('[aria-pressed="true"]');
+    times.scrollTop = active ? active.getBoundingClientRect().top-times.getBoundingClientRect().top+times.scrollTop-6 : 0;
+  }
+  function each(group,fn) {group.querySelectorAll('button').forEach(fn)}
+  function mark(group,index) {
+    each(group,(b,i) => b.setAttribute('aria-pressed',String(i===index)));
+  }
+  function drawDays() {
+    const page = pages[pageIndex];
+    panel.querySelector('#month span').textContent = month(page[0].start);
+    previous.disabled = pageIndex === 0;
+    next.disabled = pageIndex === pages.length-1;
+    dates.innerHTML = page.map((d,i) =>
+      `<button class="choice day" aria-pressed="${dayIndex===i}">
+       ${weekday(d.start)} <strong>${dayOfMonth(d.start)}</strong><span class="sr"> ${month(d.start)}</span></button>`).join('');
+    each(dates,(button,index) => {
+      button.onclick = () => {
+        if (dayIndex === index) return;
+        selected = null;
+        dayIndex = index;
+        mark(dates,index);
+        drawTimes();
+      };
+    });
+    drawTimes();
+  }
+  function navigate(direction) {
+    pageIndex += direction;
+    dayIndex = 0;
+    selected = null;
+    drawDays();
+    if (direction === 1 ? next.disabled : previous.disabled) dates.firstElementChild.focus({preventScroll:true});
+  }
+  next.onclick = () => navigate(1);
+  previous.onclick = () => navigate(-1);
+  forward.onclick = () => {if (selected) form()};
+  drawDays();
+}
+function form(error = '') {
+  display(`${step('Your details',2)}
+   ${error ? `<p class="notice" role="alert">${escapeText(error)}</p>` : ''}
+   <div class="summary row between">
+     <div><strong>${date(selected.start)}</strong><br>${time(selected.start)} IST · 30 min · Free</div>
+     <button class="link" id="change" aria-label="Change date and time">Change</button>
+   </div>
+   <form novalidate>
+     <div class="field"><label for="name">Full name</label>
+       <input required autocomplete="name" name="name" id="name" aria-describedby="nameError">
+       <p class="invalid" id="nameError"></p>
+     </div>
+     <div class="field"><label for="email">Email address</label>
+       <input type="email" required autocomplete="email" name="email" id="email" aria-describedby="emailError">
+       <p class="invalid" id="emailError"></p>
+     </div>
+     <button class="primary row" type="submit">Confirm booking ${icon('arrow')}</button>
+   </form>`);
+  const fields = [...panel.querySelectorAll('input')];
+  fields.forEach(field => {
+    field.value = details[field.name];
+    field.oninput = () => {
+      field.removeAttribute('aria-invalid');
+      document.getElementById(field.name+'Error').textContent = '';
+    };
+  });
+  function collect() {
+    fields.forEach(field => details[field.name] = field.value.trim());
+  }
+  panel.querySelector('#change').onclick = () => {
+    if (busy) return;
+    collect();
+    picker();
+  };
+  panel.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    if (busy || pending) return;
+    collect();
+    let firstInvalid;
+    for (const field of fields) {
+      field.value = details[field.name];
+      const message = field.name === 'name'
+        ? (!details.name ? 'Enter your full name.' : '')
+        : (!field.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email)
+          ? 'Enter a valid email address.' : '');
+      field.setAttribute('aria-invalid',String(!!message));
+      document.getElementById(field.name+'Error').textContent = message;
+      if (message && !firstInvalid) firstInvalid = field;
+    }
+    if (firstInvalid) return firstInvalid.focus();
+    const key = Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+    savePending({key,slot:selected,...details});
+    submit();
+  };
+}
+function uncertain(moveFocus = true) {
+  const slot = pending.slot;
+  display(`<div class="status">
+    <div class="symbol">${icon('alert')}</div>
+    <h2>Booking not confirmed yet</h2>
+    <p class="note">We couldn’t verify your booking for ${date(slot.start)} at ${time(slot.start)} IST. Retry the same request or check its status again.</p>
+    <button class="primary row">Retry booking ${icon('retry')}</button>
+    <button class="link">Check booking status</button>
+  </div>`, moveFocus);
+  panel.querySelector('.primary').onclick = submit;
+  panel.querySelector('.link').onclick = () => load();
+}
+async function submit() {
+  if (busy || !pending) return;
+  busy = true;
+  const {key,slot,name,email} = pending;
+  details = {name,email};
+  selected = slot;
+  loading('Confirming your booking…');
+  let response;
+  try {
+    response = await request('bookings',{
+      method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':key},
+      body:JSON.stringify({slotId:slot.id,name,email})
+    });
+  } catch {}
+  if (response) {
+    const {status,data} = response;
+    busy = false;
+    if ((status === 201 || status === 200) && validBooking(data)) return confirmation(data);
+    if (status === 409) {
+      savePending(null);
+      conflict = slot;
+      return load();
+    }
+    if (status >= 400 && status < 500 && status !== 408) {
+      savePending(null);
+      if (!pages.length) {
+        // A retry after reload has no cached availability.
+        return load();
+      }
+      return form(typeof data?.error === 'string' && data.error ? data.error : 'We couldn’t book your visit. Check your details and try again.');
+    }
+  }
+  // A timeout, server error or malformed success can follow a committed booking.
+  busy = true;
+  loading('Checking your booking…');
+  try {
+    const booking = await current();
+    if (booking) return confirmation(booking);
+  } catch {}
+  finally {busy = false}
+  uncertain();
+}
+function confirmation(booking,moveFocus = true) {
+  savePending(null);
+  details = {name:'',email:''};
+  selected = null;
+  pages = [];
+  const {start,reference} = booking;
+  display(`<div class="receipt">
+    <div class="symbol">${icon('check')}</div>
+    <h2>Booking confirmed</h2>
+    <p class="note">Your free tune-up is booked. Bring your bike and keep this reference handy.</p>
+    <dl>
+      <div class="row"><dt>Date</dt><dd>${date(start)}</dd></div>
+      <div class="row"><dt>Time</dt><dd>${time(start)} to ${endTime(start)} IST</dd></div>
+      <div class="row"><dt>Studio</dt><dd>Daymark, Pune</dd></div>
+      <div class="row"><dt>Reference</dt><dd>${escapeText(reference)}</dd></div>
+    </dl>
+    <a class="primary row" download="Daymark.ics">${icon('download')} Add to calendar</a>
+  </div>`,moveFocus);
+  const stamp = instant => new Date(instant).toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+  const ref = String(reference).replace(/\\/g,'\\\\').replace(/\r?\n|\r/g,' ').replace(/[,;]/g,'\\$&');
+  const calendar = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Daymark//Bicycle studio//EN','BEGIN:VEVENT',
+    'UID:'+ref+'@daymark.pune','DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(start),
+    'DTEND:'+stamp(Date.parse(start)+1800000),'SUMMARY:Free bike tune-up at Daymark',
+    'LOCATION:Daymark Bicycle Repair Studio\\, Pune','DESCRIPTION:Booking reference '+ref,
+    'END:VEVENT','END:VCALENDAR',''
+  ].join('\r\n');
+  panel.querySelector('a').href = 'data:text/calendar;charset=utf-8,'+encodeURIComponent(calendar);
+}
+window.addEventListener('pageshow',event => {
+  if (event.persisted && !busy) {
+    pending = restorePending();
+    load(false);
+  }
+});
+load(false);
+</script>
+</body>
+</html>

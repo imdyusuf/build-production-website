@@ -6,6 +6,14 @@ Use the [test setup](install.md#browser-checks) first. Run the commands from the
 
 [Replay the paired pilot](../comparison/README.md) with `npm run compare`. Two fresh coding sessions received the same two-site brief. Follow the [scoring plan](../comparison/plan.md) and inspect the [browser observations](../comparison/pilot/results.json). The fixed examples below test the tools themselves and stay outside the paired results.
 
+## Does a short brief change the result?
+
+[The booking pilot](../comparison/booking/README.md) uses two sentences of business requirements and an API reference. Both original submissions passed the 14 behaviors at 390 and 1440 CSS pixels. The development preview is reported separately. Use `npm run compare:booking -- --verify` to replay all three.
+
+## Can a weaker test pass the release gate?
+
+Run `npm run proof:plan` on `main`. An isolated server saves the reservation and Playwright interrupts the reply. The first report checks only the banner. The second checks the server count, the interrupted response and the restored reservation after reload. The older release format accepts the first report. A [reviewed journey plan](../skills/build-production-website/references/short-briefs.md) blocks it and accepts the second. The planner cannot authenticate supplied measurements or detect intent omitted from a plan. Review the test itself.
+
 ## Version 1.0.0 results
 
 The local build `8f0c6d9884bf90b0` passed all six requirements with Chromium 158.0.8127.0. Each score below is the median of three mobile Lighthouse 13.9.1 loads on a local server. Run `npm run audit:examples` to repeat the experiment.

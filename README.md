@@ -56,6 +56,20 @@ Both submissions passed all 72 checks. This pilot found no advantage for either 
 
 [Compare the screenshots and results](https://imdyusuf.github.io/build-production-website/compare/) · [Replay the pilot or test your own pair](comparison/README.md)
 
+### What if the brief leaves out failure handling?
+
+A shorter [bike studio booking brief](comparison/booking/brief.md) supplied the service contract and left recovery to the engineer. Both submissions passed 14 behaviors at two widths. [View the browser evidence](https://imdyusuf.github.io/build-production-website/compare/booking/) or [replay the original pair](comparison/booking/README.md). The development preview has a separate retest.
+
+### Try the development preview
+
+The [journey planner](skills/build-production-website/references/short-briefs.md) on `main` turns a short brief into a reviewable test plan. For critical flows it binds the release check to the agreed route, browser time zone and expected observations. Try it in a fresh project. The stable commands above still install v1.0.0.
+
+```sh
+npx skills add imdyusuf/build-production-website@main --skill build-production-website -a codex
+```
+
+In a local checkout with browser dependencies installed, run `npm run proof:plan`. The test service saves a seat and drops the reply. A report checking only the banner passes the legacy rule. The reviewed plan blocks it until the test verifies the saved record and the restored confirmation.
+
 ## Built with the skill
 
 | [Alba Studio](https://imdyusuf.github.io/build-production-website/showcases/studio/) | [Form Archive](https://imdyusuf.github.io/build-production-website/showcases/objects/) | [Cadence](https://imdyusuf.github.io/build-production-website/showcases/desk/) |
@@ -99,10 +113,12 @@ These are local demonstrations. Reservations live in memory until the server res
 | --- | --- |
 | `npm run check` | Skill metadata, skills.sh listing configuration, local links, syntax, copy rules, workflow settings and an isolated installation |
 | `npm run test:agents` | Project installs for Codex, Claude Code and Cursor, file comparisons, stack detection, removal and overwrite protection |
+| `npm run compare:booking -- --verify` | Replay the short brief and compare each result with the published observations |
+| `npm run proof:plan` | Compare banner-only evidence with independent storage and reload observations |
 | `npm run compare` | Replay the paired pilot with 72 checks per condition |
 | `npm run benchmark` | Both sites at 390 and 1440 CSS pixels, four rendering comparisons, eight journey scenarios and a last-seat race |
 | `npm run audit:examples` | The benchmark plus an interaction audit and three mobile Lighthouse loads per site |
-| `npm test` | Package checks, 9 installation tests, 54 framework and quality tests, the booking proof, the benchmark and 10 comparison tests plus input verification |
+| `npm test` | Package checks, 9 installation tests, 54 framework and quality tests, the booking proof, the benchmark, 10 comparison tests, 14 planning and booking tests, the release evidence demo and input verification |
 
 See [benchmark protocol](docs/benchmarks.md) for expected results and limitations. Browser checks run in a trusted test workspace. Use `CHROMIUM_PATH` to point to a compatible installed Chromium if necessary.
 

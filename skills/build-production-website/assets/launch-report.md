@@ -16,6 +16,10 @@ List every required ID from the original scope. Mark missing or stale results as
 | --- | --- | --- | --- | --- |
 | [Primary task] | [Build ID] | [Observed result] | [Failure and retry result] | [Command or artifact, status] |
 
+## Unstated requirements
+
+[Which expectations followed from the visitor’s task? Cite the contract or business rule. Explain the highest-impact interruption tested, any assumptions and the remaining product decisions.]
+
 ## Visual review
 
 [Summarize the design intent and the main action. Include a meaningful state change. Check default and reduced motion where applicable.]

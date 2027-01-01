@@ -11,7 +11,10 @@ const root = join(import.meta.dirname, '..')
 const name = 'build-production-website'
 const source = join(root, 'skills', name)
 const { version } = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
-const repository = 'imdyusuf/' + name + '@v' + version
+// During development the public quick install still points at the latest stable tag.
+const stable = (await readFile(join(root, 'CHANGELOG.md'), 'utf8')).match(/^## (\d+\.\d+\.\d+)$/m)?.[1]
+assert.ok(stable && (version.includes('-') || version === stable))
+const repository = 'imdyusuf/' + name + '@v' + stable
 const cli = fileURLToPath(import.meta.resolve('skills/bin/cli.mjs'))
 const local = join(root, 'tools', 'install.mjs')
 
