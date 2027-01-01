@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Component kit | Build Production Website</title>
+  <meta name="description" content="Try six responsive frontend examples. Copy the markup and download the JavaScript, TypeScript declarations and CSS.">
+  <link rel="canonical" href="https://imdyusuf.github.io/build-production-website/components/">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./gallery.css">
+  <link rel="stylesheet" href="./components.css">
+  <script type="module" src="./gallery.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to component kit</a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="https://imdyusuf.github.io/build-production-website/">
+        <svg aria-hidden="true" width="33" height="33" viewBox="0 0 36 36" fill="none" stroke-width="4.5"><path d="M2 6H33M2 15H18M2 24H12" stroke="currentColor"/><path d="m17 24 5 5 12-13" stroke="#b0f954"/></svg>
+        Build Production Website
+      </a>
+      <a class="source" href="https://github.com/imdyusuf/build-production-website/tree/main/skills/build-production-website/assets/components">Source <span aria-hidden="true"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 14 14 2M3 2h11v11"/></svg></span></a>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="intro">
+      <h1>Component <span>kit</span></h1>
+      <p>Try six pieces of a print studio website. Copy the HTML and add the behavior you need.</p>
+    </div>
+    <p id="loading">Enable JavaScript to try the examples or <a href="https://github.com/imdyusuf/build-production-website/blob/main/skills/build-production-website/references/components.md">read the integration guide</a>.</p>
+    <div id="gallery" hidden>
+      <nav aria-label="Examples" id="picker">
+        <a href="#pricing">Pricing</a><a href="#form">Form</a><a href="#table">Table</a>
+        <a href="#navigation">Navigation</a><a href="#dialog">Dialog</a><a href="#layout">Layout</a>
+      </nav>
+      <div class="workspace">
+        <div class="preview">
+          <div class="toolbar">
+            <span class="indicator">Live preview</span>
+            <div class="controls">
+              <button type="button" id="phone" aria-pressed="false">Phone</button>
+              <button type="button" id="dark" aria-pressed="false">Dark</button>
+            </div>
+          </div>
+          <div class="backdrop">
+            <div id="stage" tabindex="-1">
+              <section hidden data-example="pricing" aria-labelledby="title-pricing"><h2 class="sr" id="title-pricing">pricing example</h2>
+<div class="bpw bpw-pricing" lang="en-US" data-currency="USD">
+  <p class="bpw-label">Imprint / Print studio</p>
+  <h3>Choose your studio pass</h3>
+  <fieldset data-periods disabled>
+    <legend>Billing period</legend>
+    <label><input type="radio" name="billing" value="month" checked> Monthly</label>
+    <label><input type="radio" name="billing" value="year"> Annual</label>
+  </fieldset>
+  <fieldset data-plans disabled>
+    <legend>Pass type</legend>
+    <label data-month="1800" data-year="18000">
+      <input type="radio" name="pass" value="maker" checked>
+      <span data-name>Maker</span>
+      <span data-price>$18.00 per month</span>
+      <span>Two studio visits each month, with access to shared tools.</span>
+    </label>
+    <label data-month="3600" data-year="36000">
+      <input type="radio" name="pass" value="resident">
+      <span data-name>Resident</span>
+      <span data-price>$36.00 per month</span>
+      <span>Six visits each month, plus a storage shelf for your work.</span>
+    </label>
+  </fieldset>
+  <p role="status"></p>
+</div>
+</section>
+<section hidden data-example="form" aria-labelledby="title-form"><h2 class="sr" id="title-form">form example</h2>
+<form class="bpw bpw-form" method="post">
+  <fieldset disabled>
+    <legend>Ask about a workshop</legend>
+    <label>Name
+      <input data-field name="name" required autocomplete="name" maxlength="80" aria-describedby="name-error">
+    </label>
+    <span id="name-error" class="bpw-error"></span>
+    <label>Email
+      <input data-field name="email" type="email" required autocomplete="email" maxlength="254" aria-describedby="email-error">
+    </label>
+    <span id="email-error" class="bpw-error"></span>
+    <button class="bpw-action" type="submit">Send inquiry</button>
+  </fieldset>
+  <p role="status">Form unavailable.</p>
+</form>
+</section>
+<section hidden data-example="table" aria-labelledby="title-table"><h2 class="sr" id="title-table">table example</h2>
+<div class="bpw bpw-table">
+  <label>Find a workshop
+    <input type="search" disabled placeholder="Search titles, dates or seats">
+  </label>
+  <div class="bpw-scroll" role="region" aria-label="Workshop schedule" tabindex="0">
+    <table>
+      <caption>February workshops</caption>
+      <thead><tr>
+        <th scope="col"><button type="button" disabled data-sort="text">Workshop</button></th>
+        <th scope="col"><button type="button" disabled data-sort="number">Date</button></th>
+        <th scope="col"><button type="button" disabled data-sort="number">Seats</button></th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row">Letterpress</th><td data-value="3">3 Feb</td><td>12</td></tr>
+        <tr><th scope="row">Block printing</th><td data-value="10">10 Feb</td><td>2</td></tr>
+        <tr><th scope="row">Risograph</th><td data-value="17">17 Feb</td><td>8</td></tr>
+        <tr><th scope="row">Book binding</th><td data-value="24">24 Feb</td><td>2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p data-empty hidden>No workshops match. Clear the search or try another term.</p>
+  <p role="status"></p>
+</div>
+</section>
+<section hidden data-example="navigation" aria-labelledby="title-navigation"><h2 class="sr" id="title-navigation">navigation example</h2>
+<nav class="bpw bpw-nav" aria-label="Studio">
+  <b>Imprint</b>
+  <button type="button" data-toggle hidden aria-expanded="false" aria-controls="imprint-links">Menu</button>
+  <div id="imprint-links" data-links>
+    <a href="#layout">Studio</a>
+    <a href="#table">Workshops</a>
+    <a href="#pricing">Membership</a>
+    <a href="#form">Contact</a>
+  </div>
+</nav>
+</section>
+<section hidden data-example="dialog" aria-labelledby="title-dialog"><h2 class="sr" id="title-dialog">dialog example</h2>
+<div class="bpw bpw-dialog">
+  <p class="bpw-label">Studio guide / 01</p>
+  <h3>Before your first print</h3>
+  <p>Check the materials list before coming to the studio.</p>
+  <button type="button" class="bpw-action" data-open aria-haspopup="dialog" disabled>View materials</button>
+  <dialog aria-labelledby="material-title" aria-describedby="material-description">
+    <h3 id="material-title">Materials for your first print</h3>
+    <p id="material-description">Bring a sketch and an apron. We provide the paper, ink and printing tools.</p>
+    <button type="button" class="bpw-action" data-close autofocus>Close</button>
+  </dialog>
+</div>
+</section>
+<section hidden data-example="layout" aria-labelledby="title-layout"><h2 class="sr" id="title-layout">layout example</h2>
+<article class="bpw bpw-layout">
+  <svg viewBox="0 0 340 310" aria-hidden="true" fill="var(--bpw-accent,#153bc0)">
+    <rect width="340" height="310"/>
+    <g fill="none" stroke="var(--bpw-on-accent,#fff)" stroke-width="13">
+      <circle cx="75" cy="85" r="201"/><circle cx="75" cy="85" r="176"/>
+      <circle cx="75" cy="85" r="151"/><circle cx="75" cy="85" r="126"/>
+      <circle cx="75" cy="85" r="101"/><circle cx="75" cy="85" r="76"/>
+      <circle cx="75" cy="85" r="51"/><circle cx="75" cy="85" r="26"/>
+    </g>
+    <path d="M170 310a170 170 0 0 1 170-170v170" fill="#ff693b" style="mix-blend-mode:multiply"/>
+  </svg>
+  <div>
+    <p class="bpw-label">Imprint / Open studio</p>
+    <h3>Make your first edition.</h3>
+    <p>Pick a technique, learn the tools and pull a print to take home.</p>
+    <a class="bpw-action" href="#table">See workshops</a>
+  </div>
+</article>
+</section>
+            </div>
+          </div>
+          <label id="simulation" hidden><input type="checkbox"> Simulate a failed submission</label>
+        </div>
+        <aside aria-label="Integration">
+          <span id="index"></span>
+          <h2 id="name" aria-live="polite"></h2>
+          <p id="hint"></p>
+          <div class="files">
+            <h3>Use in your project</h3>
+            <p id="setup"></p>
+            <button type="button" id="copy">Copy HTML <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="10" height="10" rx="1.5"/><path d="M3 12H2V2H12V3"/></svg></button>
+            <div class="downloads">
+              <a id="fragment" download>HTML</a>
+              <a href="./components.css" download>CSS</a>
+              <a href="./components.js" download>JS</a>
+              <a href="./components.d.ts" download>Types</a>
+            </div>
+            <p role="status" id="result"></p>
+            <a class="guide" href="https://github.com/imdyusuf/build-production-website/blob/main/skills/build-production-website/references/components.md">Integration guide <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+          </div>
+        </aside>
+      </div>
+      <details>
+        <summary>View HTML</summary>
+        <pre role="region" tabindex="0" aria-label="Example HTML"><code></code></pre>
+      </details>
+    </div>
+  </main>
+  <footer class="wrap"><span>Fictional studio · Form entries stay in this tab</span><a href="https://imdyusuf.github.io/build-production-website/design/">Open design lab <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 14 14 2M3 2h11v11"/></svg></a></footer>
+</body>
+</html>
