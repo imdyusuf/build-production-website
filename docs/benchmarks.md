@@ -12,7 +12,7 @@ Use the [test setup](install.md#browser-checks) first. Run the commands from the
 
 ## Can a weaker test pass the release gate?
 
-Run `npm run proof:plan` on `main`. An isolated server saves the reservation and Playwright interrupts the reply. The first report checks only the banner. The second checks the server count, the interrupted response and the restored reservation after reload. The older release format accepts the first report. A [reviewed journey plan](../skills/build-production-website/references/short-briefs.md) blocks it and accepts the second. The planner cannot authenticate supplied measurements or detect intent omitted from a plan. Review the test itself.
+Run `npm run proof:plan` in the v1.1.0 checkout. An isolated server saves the reservation and Playwright interrupts the reply. The first report checks only the banner. The second checks the server count, the interrupted response and the restored reservation after reload. The older release format accepts the first report. A [reviewed journey plan](../skills/build-production-website/references/short-briefs.md) blocks it and accepts the second. The planner cannot authenticate supplied measurements or detect intent omitted from a plan. Review the test itself.
 
 ## Can the release check detect visual changes?
 

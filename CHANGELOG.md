@@ -1,8 +1,22 @@
 # Release notes
 
+## 1.1.0
+
+Released January 2, 2027 under the MIT license.
+
+- Turn short briefs into [visitor journeys](skills/build-production-website/references/short-briefs.md) and check saved records, reloads and recovery after an interrupted reply.
+- Compare screenshots against an approved baseline and detect misplaced or obscured controls with [visual regression checks](skills/build-production-website/references/visual-regression.md).
+- Explore five layouts in the [design lab](https://imdyusuf.github.io/build-production-website/design/) and export reusable CSS variables.
+- Adapt six [native components](skills/build-production-website/references/components.md) with JavaScript and TypeScript declarations. [Try the examples](https://imdyusuf.github.io/build-production-website/components/).
+- Check keyboard focus after removing the last saved note in both success and retry scenarios at phone and desktop widths.
+- Add [local service instructions for Bash and PowerShell](showcases/README.md#boundaries-of-the-demos) from [#8](https://github.com/imdyusuf/build-production-website/pull/8) and two Astro detection tests from [#9](https://github.com/imdyusuf/build-production-website/pull/9).
+- Update the root test tools to Playwright 1.66.1 and TypeScript 7.1.2. Pin actions/checkout to v7.0.1. The separate showcase build keeps its own compiler.
+
+[Install or upgrade](docs/install.md#quick-install) using Node.js 24, npm and Git. Existing project paths still work. For browser checks, reinstall Chromium from the updated lockfile using the [browser setup](docs/install.md#browser-checks).
+
 ## 1.1.0-rc.1
 
-The v1.1 feature set is complete on `main`. The stable install remains v1.0.0.
+The release candidate completed the v1.1 feature set.
 
 - Build from [six reusable components](skills/build-production-website/references/components.md) with native controls, CSS variables, JavaScript modules and TypeScript declarations. No runtime package is required.
 - Try the [interactive kit](https://imdyusuf.github.io/build-production-website/components/) with keyboard controls, narrow containers, a dark theme and a simulated form failure. Copy or download the original files.
@@ -11,7 +25,7 @@ The v1.1 feature set is complete on `main`. The stable install remains v1.0.0.
 
 ## 1.1.0-dev.3
 
-Development preview on `main`. The latest tagged install remains v1.0.0.
+Development preview on `main` before the stable v1.1.0 release.
 
 - Translate a structured design brief into responsive layout guidance, a type scale, color pairs and reusable CSS variables.
 - Check the contrast of supplied colors before exporting CSS. Use the CLI or the typed JavaScript module.
@@ -19,7 +33,7 @@ Development preview on `main`. The latest tagged install remains v1.0.0.
 
 ## 1.1.0-dev.2
 
-Development preview on `main`. The latest tagged install remains v1.0.0.
+Development preview on `main` before the stable v1.1.0 release.
 
 - Compare full-page screenshots with a reviewed baseline and inspect changed pixels in an offline report.
 - Check required element positions, prohibited overlaps, covered controls and horizontal overflow across viewport widths.
@@ -28,7 +42,7 @@ Development preview on `main`. The latest tagged install remains v1.0.0.
 
 ## 1.1.0-dev.1
 
-Development preview on `main`. The latest tagged install remains v1.0.0.
+Development preview on `main` before the stable v1.1.0 release.
 
 - Turn a short brief into a reviewable browser test plan for bookings, inquiries, catalogs and saved selections.
 - Run a visitor journey in a specified browser time zone. Distinguish a rejected write from a saved record whose reply never arrived.
@@ -52,7 +66,7 @@ This first stable release covers the portable website skill, its project install
 
 Use Node.js 24, npm and Git. Browser tests use Chromium in a trusted workspace. The included examples use synthetic data. Live integrations, deployment authorization and real-user measurements remain specific to each site.
 
-Existing installations can keep their project paths. Follow the [upgrade steps](docs/install.md#upgrade-from-the-release-candidate). The skill directory now includes version metadata. The showcase build uses Astro 7, and the development tools use YAML 2.9.1.
+Existing installations can keep their project paths. Follow the [upgrade steps](docs/install.md#upgrade-an-existing-installation). The skill directory now includes version metadata. The showcase build uses Astro 7, and the development tools use YAML 2.9.1.
 
 ## 0.1.0-rc.1
 

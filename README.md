@@ -3,32 +3,32 @@
 [![Site checks](https://github.com/imdyusuf/build-production-website/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/imdyusuf/build-production-website/actions/workflows/ci.yml)
 [![Install count on skills.sh](https://skills.sh/b/imdyusuf/build-production-website)](https://skills.sh/imdyusuf/build-production-website)
 
-[Website](https://imdyusuf.github.io/build-production-website/) · [Watch 27 seconds](https://imdyusuf.github.io/build-production-website/watch/) · [Try the demo](https://imdyusuf.github.io/build-production-website/#demo) · [Design lab](https://imdyusuf.github.io/build-production-website/design/) · [Component kit](https://imdyusuf.github.io/build-production-website/components/) · [Showcases](showcases/README.md) · [Installation guide](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [v1.0.0](https://github.com/imdyusuf/build-production-website/releases/tag/v1.0.0)
+[Website](https://imdyusuf.github.io/build-production-website/) · [Watch 27 seconds](https://imdyusuf.github.io/build-production-website/watch/) · [Try the demo](https://imdyusuf.github.io/build-production-website/#demo) · [Design lab](https://imdyusuf.github.io/build-production-website/design/) · [Component kit](https://imdyusuf.github.io/build-production-website/components/) · [Showcases](showcases/README.md) · [Installation guide](docs/install.md) · [Benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md) · [v1.1.0](https://github.com/imdyusuf/build-production-website/releases/tag/v1.1.0)
 
 Build a responsive JavaScript or TypeScript website with **Codex, Claude Code or Cursor**. This open-source frontend skill takes a brief through design, implementation and Playwright tests. It checks whether a booking survives a reload and whether a failed submission can be retried without creating a duplicate.
 
 ## Install the skill
 
-Install [v1.0.0](CHANGELOG.md#100) in your project or [download just the skill](docs/install.md#install-just-the-skill-from-a-zip). Codex and Cursor share a single copy.
+Install [v1.1.0](CHANGELOG.md#110) in your project or [download just the skill](docs/install.md#install-just-the-skill-from-a-zip). Codex and Cursor share a single copy.
 
 [Inspect the skill and audits on skills.sh](https://skills.sh/imdyusuf/build-production-website/build-production-website) or [copy a starter prompt](https://imdyusuf.github.io/build-production-website/#install). Choose one command and run it in your project with Node.js 24, npm and Git.
 
 **Codex**
 
 ```sh
-npx skills add imdyusuf/build-production-website@v1.0.0 --skill build-production-website -a codex
+npx skills add imdyusuf/build-production-website@v1.1.0 --skill build-production-website -a codex
 ```
 
 **Claude Code**
 
 ```sh
-npx skills add imdyusuf/build-production-website@v1.0.0 --skill build-production-website -a claude-code
+npx skills add imdyusuf/build-production-website@v1.1.0 --skill build-production-website -a claude-code
 ```
 
 **Cursor**
 
 ```sh
-npx skills add imdyusuf/build-production-website@v1.0.0 --skill build-production-website -a cursor
+npx skills add imdyusuf/build-production-website@v1.1.0 --skill build-production-website -a cursor
 ```
 
 Start a new chat in the same project. Mention `$build-production-website` in Codex or select `/build-production-website` in Claude Code or Cursor. Then add this brief.
@@ -60,19 +60,15 @@ Both submissions passed all 72 checks. This pilot found no advantage for either 
 
 A shorter [bike studio booking brief](comparison/booking/brief.md) supplied the service contract and left recovery to the engineer. Both submissions passed 14 behaviors at two widths. [View the browser evidence](https://imdyusuf.github.io/build-production-website/compare/booking/) or [replay the original pair](comparison/booking/README.md). The development preview has a separate retest.
 
-### Try the v1.1 release candidate
+### What if a successful save loses its reply?
 
-The [journey planner](skills/build-production-website/references/short-briefs.md) on `main` turns a short brief into a reviewable test plan. For critical flows it binds the release check to the agreed route, browser time zone and expected observations. Try it in a fresh project. The stable commands above still install v1.0.0.
-
-```sh
-npx skills add imdyusuf/build-production-website#main --skill build-production-website -a codex
-```
+The [journey planner](skills/build-production-website/references/short-briefs.md) turns a short brief into a reviewable test plan. For critical flows it binds the release check to the agreed route, browser time zone and expected observations.
 
 In a local checkout with browser dependencies installed, run `npm run proof:plan`. The test service saves a seat and drops the reply. A report checking only the banner passes the legacy rule. The reviewed plan blocks it until the test verifies the saved record and the restored confirmation.
 
 ### What can I reuse?
 
-[Open the component kit](https://imdyusuf.github.io/build-production-website/components/). Switch billing periods, sort a table, or try a failed form submission and retry. Turn on **Phone** to try the menu with a keyboard. Each example uses the files installed by the command above.
+[Open the component kit](https://imdyusuf.github.io/build-production-website/components/). Switch billing periods, sort a table, or try a failed form submission and retry. Turn on **Phone** to try the menu with a keyboard. Each example uses the files included in v1.1.0.
 
 The [integration guide](skills/build-production-website/references/components.md) covers navigation, forms, tables, dialogs, pricing and responsive layouts. Copy only what you need. The JavaScript module ships with TypeScript declarations and uses native browser controls. Connect a real receiver before enabling a form.
 
@@ -80,7 +76,7 @@ The [integration guide](skills/build-production-website/references/components.md
 
 [Try the design lab](https://imdyusuf.github.io/build-production-website/design/). Select a festival workshop and switch to **Act first**. The schedule moves above the poster and your choice stays open. Explore five examples, try a brand color, then export the brief, design plan or CSS variables.
 
-Use the [design planner](skills/build-production-website/references/design-planner.md) on `main` with JavaScript or TypeScript. It accepts a structured brief, proposes a composition for each screen size and checks five color pairs. Use the included [festival brief](design/brief.json) to try it without additional dependencies.
+Use the [design planner](skills/build-production-website/references/design-planner.md) with JavaScript or TypeScript. It accepts a structured brief, proposes a composition for each screen size and checks five color pairs. Use the included [festival brief](design/brief.json) to try it without additional dependencies.
 
 ```sh
 node skills/build-production-website/scripts/plan-design.mjs --brief design/brief.json --css

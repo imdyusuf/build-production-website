@@ -2,7 +2,7 @@
 name: build-production-website
 license: MIT
 metadata:
-  version: "1.1.0-rc.1"
+  version: "1.1.0"
 description: Build a responsive JavaScript or TypeScript website from scratch and test real user flows with Playwright. Use for complete frontend development from a brief, design or prototype, including landing pages, portfolios, storefronts, SaaS dashboards and multi-page apps. Covers vanilla JS, React, Next.js, Angular, Vue, Nuxt, Svelte, SvelteKit and Astro. Design layouts, implement forms and integrations, verify saved state and failure recovery, check accessibility, performance and SEO, and prepare a production build. Skip isolated fixes, brainstorming and unrelated code reviews.
 ---
 
