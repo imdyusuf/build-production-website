@@ -69,6 +69,24 @@ async function checkProjects() {
     )
     await write('apps/web/package.json', { dependencies: { vue: '3', react: '19' } })
     check('Mixed frameworks flagged', (await inspectStack(root)).selection === 'mixed')
+    await write('apps/web/package.json', {
+      dependencies: { astro: '^5', react: '19', '@astrojs/react': '^4' },
+    })
+    scan = await inspectStack(root)
+    check(
+      'Astro with the React integration selects Astro',
+      scan.selection === 'astro' && scan.candidates.length === 1,
+    )
+    await write('apps/web/package.json', { dependencies: { astro: '^5', react: '19' } })
+    scan = await inspectStack(root)
+    check(
+      'Astro and React without the integration stay mixed',
+      scan.selection === 'mixed' &&
+        scan.candidates
+          .map((c) => c.name)
+          .sort()
+          .join() === 'astro,react',
+    )
     await write('apps/web/package.json', { dependencies: { vue: 'git+https://PRIVATE' } })
     scan = await inspectStack(root)
     check(

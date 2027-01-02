@@ -147,7 +147,7 @@ These are local demonstrations. Reservations live in memory until the server res
 | `npm run compare` | Replay the paired pilot with 72 checks per condition |
 | `npm run benchmark` | Both sites at 390 and 1440 CSS pixels, four rendering comparisons, eight journey scenarios and a last-seat race |
 | `npm run audit:examples` | The benchmark plus an interaction audit and three mobile Lighthouse loads per site |
-| `npm test` | Package checks, 9 installation tests, 54 framework and quality tests, the booking proof, the benchmark, 10 comparison tests, 14 planning and booking tests, 7 visual tests, 8 design tests, 11 component tests, the release evidence and visual demos, and input verification |
+| `npm test` | Package checks, 9 installation tests, 56 framework and quality tests, the booking proof, the benchmark, 10 comparison tests, 14 planning and booking tests, 7 visual tests, 8 design tests, 11 component tests, the release evidence and visual demos, and input verification |
 
 See [benchmark protocol](docs/benchmarks.md) for expected results and limitations. Browser checks run in a trusted test workspace. Use `CHROMIUM_PATH` to point to a compatible installed Chromium if necessary.
 
