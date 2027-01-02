@@ -125,7 +125,7 @@ Open [Overprint Studio](http://127.0.0.1:4173/) or [Margin](http://127.0.0.1:417
 | Example | What to try | What the automated tests verify |
 | --- | --- | --- |
 | [Overprint Studio](examples/press/index.html) · JavaScript | Select a time, book it, reload and cancel. Try the same seat in a second browser profile. | A failed request leaves no record. Two clients competing for the last seat get one success and one conflict. A repeated request creates no duplicate. |
-| [Margin](examples/margin/app.ts) · TypeScript | Save a note, filter the list, reload and remove the note. | A rejected storage write gives a retry. The saved ID, filtered view and removal survive reload or navigation as applicable. |
+| [Margin](examples/margin/app.ts) · TypeScript | Save a note, filter the list, reload and remove the note. | A rejected storage write gives a retry. The saved ID and filtered view survive reload. Removing the last saved note returns keyboard focus to the filter and the note stays removed after reload. |
 
 These are local demonstrations. Reservations live in memory until the server restarts. Saved notes stay in the current browser profile and origin. The server binds to loopback only.
 

@@ -63,7 +63,7 @@ Run `npm run benchmark`. The [harness](../tools/benchmark.mjs) compiles the read
 | Task | Independent observation | Deliberate failure |
 | --- | --- | --- |
 | Reserve, refresh and cancel | Inspect the number of reservations in the demo server | Return 503 once on a reservation request, verify zero new records and retry |
-| Save, filter, refresh and remove | Inspect the browser storage entry for the note | Reject one storage write, verify the entry is absent and retry |
+| Save, filter, refresh and remove | Check the storage entry and verify that focus returns to Saved only after removing the last note | Reject one storage write, verify the entry is absent and retry |
 
 The last-seat test runs two independent browser contexts against one fresh server. Both choose the morning session before either submits. One POST returns 201 and the other 409. Repeating the winner's request returns 200. Exactly one reservation must exist. This verifies the example's single-process behavior only.
 

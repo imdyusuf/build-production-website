@@ -76,6 +76,10 @@ async function bookmark(page, recovery) {
   const restored = (await page.getByRole('article').count()) === 1 && (await read(page)) === '1'
   await press(page, 'Remove Listen to the roller')
   await page.locator('#empty').waitFor()
+  assert.ok(
+    await page.locator('#filter').evaluate((filter) => document.activeElement === filter),
+    'Removing the last saved note should return keyboard focus to Saved only',
+  )
   await page.reload()
   await page.locator('#empty').waitFor()
   const removed = (await read(page)) === null
