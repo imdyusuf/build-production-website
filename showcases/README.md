@@ -61,13 +61,44 @@ Set `CHROMIUM_PATH` to an existing compatible executable if necessary. Set `CAPT
 
 On GitHub Pages, workshop and project records use local storage and Web Locks in a modern browser. Use fictional names. Clear your demo records using cancellation and removal. Clearing site storage also erases records. Public examples share no inventory across browsers.
 
-For the local team exercise, set `EDITOR_KEY` and `VIEWER_KEY` in the shell to distinct disposable values of at least 16 characters. Keep these out of source control. From the repository root after building, use the command below.
+For the local team exercise, follow [Run the suite](#run-the-suite) through the showcase tests. If the ordinary preview is running, stop it with Ctrl+C. From the repository root, choose one shell below. Use two distinct, disposable keys of at least 16 characters for this session. The examples are fictional. Keep your own values out of source control.
+
+**Bash**
 
 ```sh
+export EDITOR_KEY="demo-editor-key-0001"
+export VIEWER_KEY="demo-viewer-key-0002"
 npm --prefix showcases run preview -- --service
 ```
 
-Use two browser profiles on the printed 127.0.0.1 URLs. Race for a workshop seat or sign into Cadence with different roles. The preview uses Express sessions and in-memory SQLite with a unique constraint per slot. Access keys stay local. Reservations belong to the guest session, so ending the session removes access to that reference. Restarting the server discards the database and sessions. This loopback exercise has no hosted identity service, permanent database or production session store. Keep it off the public internet.
+**PowerShell**
+
+```powershell
+$env:EDITOR_KEY = "demo-editor-key-0001"
+$env:VIEWER_KEY = "demo-viewer-key-0002"
+npm --prefix showcases run preview -- --service
+```
+
+The server prints three URLs under `http://127.0.0.1:4174/build-production-website/showcases/`. Use two browser profiles to open the address ending in `desk/` for Cadence. Enter a key in **Local workspace key** and select **Sign in**.
+
+- With `VIEWER_KEY`, the profile and header show **Viewer**. Inspect the overview and project ledger. **New project** and **Remove** are hidden. The server rejects project changes with HTTP 403.
+- With `EDITOR_KEY`, the profile and header show **Editor**. Use **New project** to create a project, then remove it. The built-in sample projects stay fixed.
+
+Use **Sign out** in the sidebar to end the session. To test a race for one workshop seat, open the address ending in `studio/` in both profiles. The preview uses Express sessions and in-memory SQLite with a unique constraint per slot. Reservations belong to the guest session. Ending the session removes access to its booking reference. Restarting the server discards the database and sessions. Keep this exercise on loopback with fictional data.
+
+Stop the server with Ctrl+C. Clear both variables in the same shell.
+
+**Bash**
+
+```sh
+unset EDITOR_KEY VIEWER_KEY
+```
+
+**PowerShell**
+
+```powershell
+Remove-Item Env:EDITOR_KEY, Env:VIEWER_KEY
+```
 
 ## Verification
 
